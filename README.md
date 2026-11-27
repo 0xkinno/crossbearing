@@ -186,7 +186,7 @@ npx playwright install chromium firefox
 npm run test:e2e
 ```
 
-With your own Firebase project: copy `web/.env.example` to `web/.env.local`, fill it in, then `npm run build` and `npx firebase-tools deploy`. Enable AI Logic (Gemini Developer API), Anonymous sign in, Firestore and App Check.
+With your own Firebase project: copy `.env.example` to `.env` at the repository root, fill it in, then `npm run build` and `npx firebase-tools deploy`. Enable AI Logic (Gemini Developer API), Anonymous sign in, Firestore and App Check.
 
 Android: `cd android`, add `sdk.dir` and optionally `firebase.apiKey`, `firebase.appId`, `firebase.projectId` to `local.properties`, then `./gradlew :app:assembleDebug`. `./gradlew :core:test` needs no Android SDK when `local.properties` is absent.
 

@@ -30,7 +30,7 @@ export default defineConfig({
       url: "http://localhost:4173",
       reuseExistingServer: !process.env.CI,
       timeout: 240_000,
-      // These tests cover the build with no project, even where web/.env.local names one.
+      // These tests cover the build with no project, even where .env names one.
       env: { VITE_FIREBASE_API_KEY: "", VITE_FIREBASE_PROJECT_ID: "", VITE_FIREBASE_APP_ID: "", VITE_RECAPTCHA_SITE_KEY: "" },
     },
     // A build given a made-up project, so that the cloud path can be exercised against intercepted requests.

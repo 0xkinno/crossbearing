@@ -24,4 +24,4 @@ npm run dev
 `npm run findings` reproduces the router results, including a request leaving the browser in `ONLY_ON_DEVICE` mode. `cd android && ./gradlew :core:test` runs the Kotlin core against the same vectors.
 
 ## Local runs against a real project
-Copy `web/.env.example` to `web/.env.local`, fill it, set `VITE_APPCHECK_DEBUG=1`, and register the debug token printed in the console under App Check in the Firebase console.
+Copy `.env.example` to `.env` at the repository root, fill it, set `VITE_APPCHECK_DEBUG=1`, and register the debug token printed in the console under App Check in the Firebase console.
