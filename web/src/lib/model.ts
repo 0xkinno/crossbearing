@@ -67,12 +67,12 @@ export function parseSabotage(search: string): Sabotage {
 }
 
 function shiftMonth(printed: string, by: number): string {
+  const turn = (m: string) => String(((Number(m) - 1 + by + 12) % 12) + 1).padStart(2, "0");
+  const yearFirst = /\b(20\d{2})([\/.\-])(0?[1-9]|1[0-2])\b/;
+  if (yearFirst.test(printed)) return printed.replace(yearFirst, (_, y: string, sep: string, m: string) => `${y}${sep}${turn(m)}`);
   const numeric = /\b(0?[1-9]|1[0-2])([\/.\-])(\d{4}|\d{2})\b/;
   if (numeric.test(printed)) {
-    return printed.replace(numeric, (_, m: string, sep: string, y: string) => {
-      const month = ((Number(m) - 1 + by + 12) % 12) + 1;
-      return `${String(month).padStart(2, "0")}${sep}${y}`;
-    });
+    return printed.replace(numeric, (_, m: string, sep: string, y: string) => `${turn(m)}${sep}${y}`);
   }
   const names = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
   return printed.replace(new RegExp(`\\b(${names.join("|")})[A-Z]*`, "i"), (_, n: string) => {
