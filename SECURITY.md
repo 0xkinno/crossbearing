@@ -14,7 +14,7 @@ The device bearing sends nothing. This is enforced before the SDK is called (`ta
 
 ## Controls
 - App Check with reCAPTCHA Enterprise on the web; Play Integrity in release and debug tokens in debug builds on Android.
-- Firestore rules: members only, readings and ledger write once, closed key lists, server timestamps, default deny. 16 emulator tests (`npm run test:rules`).
+- Firestore rules: members only, readings and ledger write once, closed key lists, server timestamps, default deny. 16 rule tests and one two device sync test on the emulators (`npm run test:rules`).
 - Anonymous Authentication; joining needs a 10 character secret whose SHA-256 is stored.
 - No secret is committed. Firebase web keys identify a project and are not secrets, but they live in untracked env files anyway.
 

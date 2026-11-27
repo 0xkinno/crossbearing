@@ -143,7 +143,9 @@ input, select { font: 400 1rem var(--sans); color: var(--ink); background: var(-
 .arc li { --r: calc((var(--i) - 2.5)); transform: translateY(calc(var(--r) * var(--r) * 6px)) rotateY(calc(var(--r) * -5.6deg)) rotateZ(calc(var(--r) * 1.2deg)); }
 .artifact { height: 100%; background: var(--card); border: 1px solid var(--hairline); border-radius: 14px; padding: 14px 10px; display: grid; gap: 8px; justify-items: center; align-content: start; transition: transform 0.25s, box-shadow 0.25s; user-select: none; }
 .artifact:hover, .artifact:focus-visible { transform: translateZ(40px); box-shadow: -14px 10px 34px -14px var(--ember), 14px 10px 34px -14px var(--tide); border-left-color: var(--ember); border-right-color: var(--tide); }
-.artifact h3 { font-size: 1rem; margin: 0; }
+.artifact h2 { font-size: 1rem; margin: 0; }
+/* Keeps the footer from jumping while a screen loads. */
+#main { min-height: 100vh; }
 .artifact .mono { font-size: 0.75rem; margin: 0; }
 .item-art { width: 100%; max-width: 200px; height: auto; }
 

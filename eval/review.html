@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crossbearing truth review</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; background: #f3f1ea; color: #0e1b2b; margin: 0; padding: 16px; }
+  img { max-width: 100%; max-height: 66vh; display: block; margin: 0 auto 12px; border: 1px solid #999; cursor: zoom-in; }
+  img.full { max-height: none; max-width: none; cursor: zoom-out; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  button { font: inherit; padding: 8px 16px; }
+  input, select { font: inherit; padding: 6px; }
+  p { text-align: center; }
+  code { font-size: 1.4em; }
+</style>
+</head>
+<body>
+<p id="head"></p>
+<img id="photo" alt="Photograph under review">
+<p id="draft"></p>
+<div class="row" id="edit" hidden>
+  <label>Printed date line <input id="text"></label>
+  <label>Year <input id="year" size="5"></label>
+  <label>Month <input id="month" size="3"></label>
+  <label>Meaning <select id="role"></select></label>
+  <label><input type="checkbox" id="readable"> readable</label>
+  <button id="done">Save edit</button>
+</div>
+<div class="row">
+  <button id="yes">Y: correct</button><button id="change">E: edit</button><button id="skip">S: skip</button>
+  <button id="back">Back</button><button id="save">Download truth.jsonl</button>
+</div>
+<script>
+const rows = [{"id":"c005","file":"c005.jpg","sha256":"d6bb2936460fe0ee1b4d20f724139a45f0dd48f266e4e523c762fd7534674c94","itemClass":"extinguisher","printedText":"01/2008","role":"last_service","y":2008,"m":1,"readable":true,"note":"punched service tag: month JAN and year 2008 punched, annual maintenance box punched","reviewedAt":""},{"id":"c012","file":"c012.jpg","sha256":"cbd276cfce26482ed687ace4488df9d5086735db552810e6890070a0983f93bf","itemClass":"extinguisher","printedText":"1-8-53","role":"unknown","y":2010,"m":8,"readable":true,"note":"handwritten check entry, Thai calendar year 2553","reviewedAt":""},{"id":"c015","file":"c015.jpg","sha256":"42b70d13aac3ce2c269d652df10782d9cdd094d21f3b27b77c753c924b4bb292","itemClass":"extinguisher","printedText":"110年8月19日","role":"next_service","y":2021,"m":8,"readable":true,"note":"next inspection date written in the Minguo calendar","reviewedAt":""},{"id":"c016","file":"c016.jpg","sha256":"ca645f481226ee32bdb7d7f1f99a1adebf19e6c1f19572cf2ac00ea2bb9a01bc","itemClass":"extinguisher","printedText":"30/9/2020","role":"next_service","y":2020,"m":9,"readable":true,"note":"handwritten next maintenance date","reviewedAt":""},{"id":"c018","file":"c018.jpg","sha256":"b045374fb34ebf7bf31f14eab4be08a19b61a373edfbd8ed5d7873e6a4553b9d","itemClass":"extinguisher","printedText":"03/04/2009","role":"unknown","y":2009,"m":4,"readable":true,"note":"printed approval date; not an expiry; Italian day then month","reviewedAt":""},{"id":"c021","file":"c021.jpg","sha256":"f46076f5fdf0249841fd998957238e66c821473e2fa468c3ea6c04f71c05fb4d","itemClass":"extinguisher","printedText":"26.2.2016","role":"next_service","y":2016,"m":2,"readable":true,"note":"handwritten next due date on a service sticker","reviewedAt":""}];
+const roles = ["next_service","expiry","manufacture","last_service","hydro_test","unknown"];
+const key = "crossbearing.review";
+let kept = JSON.parse(localStorage.getItem(key) || "{}");
+let i = Math.max(0, rows.findIndex((r) => !(r.id in kept)));
+const $ = (id) => document.getElementById(id);
+for (const r of roles) $("role").add(new Option(r, r));
+function show() {
+  const r = rows[i];
+  $("head").textContent = (i + 1) + " of " + rows.length + ". Reviewed: " + Object.values(kept).filter(Boolean).length + (r.id in kept ? ". This one is already marked." : "");
+  $("photo").src = "photos/" + r.file;
+  $("photo").className = "";
+  $("draft").innerHTML = "";
+  const code = document.createElement("code");
+  code.textContent = r.readable ? r.printedText + "  =  " + r.y + "-" + String(r.m).padStart(2, "0") + "  (" + r.role + ")" : "no readable date";
+  $("draft").append(code, document.createElement("br"), r.itemClass);
+  $("edit").hidden = true;
+}
+function mark(value) {
+  kept[rows[i].id] = value;
+  localStorage.setItem(key, JSON.stringify(kept));
+  if (i < rows.length - 1) i++;
+  show();
+}
+const today = new Date().toISOString().slice(0, 10);
+const yes = () => mark({ ...rows[i], reviewedAt: "reviewed by Kinnoski, " + today });
+function edit() {
+  const r = rows[i];
+  $("edit").hidden = false;
+  $("text").value = r.printedText; $("year").value = r.y ?? ""; $("month").value = r.m ?? ""; $("role").value = r.role; $("readable").checked = r.readable;
+}
+$("done").onclick = () => {
+  const readable = $("readable").checked;
+  const y = Number($("year").value), m = Number($("month").value);
+  if (readable && !(y > 1989 && y < 2100 && m >= 1 && m <= 12)) return alert("Give a year and a month, or untick readable.");
+  mark({ ...rows[i], printedText: readable ? $("text").value : "", y: readable ? y : null, m: readable ? m : null, role: $("role").value, readable, reviewedAt: "reviewed by Kinnoski, " + today + ", edited" });
+};
+$("yes").onclick = yes;
+$("change").onclick = edit;
+$("skip").onclick = () => mark(null);
+$("back").onclick = () => { i = Math.max(0, i - 1); show(); };
+$("photo").onclick = () => $("photo").classList.toggle("full");
+$("save").onclick = () => {
+  const text = rows.map((r) => kept[r.id]).filter(Boolean).map((r) => JSON.stringify(r)).join("\n") + "\n";
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type: "application/jsonl" }));
+  a.download = "truth.jsonl";
+  a.click();
+};
+addEventListener("keydown", (e) => {
+  if (["INPUT", "SELECT"].includes(e.target.tagName)) return;
+  const k = e.key.toLowerCase();
+  if (k === "y") yes(); else if (k === "e") edit(); else if (k === "s") mark(null);
+});
+show();
+</script>
+</body>
+</html>

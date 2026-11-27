@@ -12,5 +12,5 @@
       { "source": "**", "headers": [{ "key": "X-Content-Type-Options", "value": "nosniff" }, { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }] }
     ]
   },
-  "emulators": { "firestore": { "port": 8089 }, "ui": { "enabled": false }, "singleProjectMode": true }
+  "emulators": { "auth": { "port": 9099 }, "firestore": { "port": 8089 }, "ui": { "enabled": false }, "singleProjectMode": true }
 }

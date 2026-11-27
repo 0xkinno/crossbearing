@@ -10,6 +10,7 @@ import {
   onSnapshot,
   serverTimestamp,
   setDoc,
+  updateDoc,
   writeBatch,
   type Unsubscribe,
 } from "firebase/firestore";
@@ -227,12 +228,12 @@ export function bump(counter: Counter): void {
   const s = start();
   if (!s.db) return;
   const ref = doc(s.db, "stats", "global");
+  const step = () => updateDoc(ref, { [counter]: increment(1) });
   quiet(
-    signIn().then(async () => {
-      const snap = await getDoc(ref);
-      if (snap.exists()) await setDoc(ref, { [counter]: increment(1) }, { merge: true });
-      else await setDoc(ref, { [counter]: 1, since: serverTimestamp() });
-    }),
+    signIn().then(() =>
+      // Step first. Only a missing document is created, and a lost race to create it steps again.
+      step().catch(() => setDoc(ref, { [counter]: 1, since: serverTimestamp() }).catch(step)),
+    ),
   );
 }
 

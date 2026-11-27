@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const result = spawnSync(
-  'npx --yes firebase-tools@13.35.1 emulators:exec --only firestore --project demo-crossbearing "npx vitest run -c rules/vitest.config.ts"',
+  'npx --yes firebase-tools@13.35.1 emulators:exec --only auth,firestore --project demo-crossbearing "npx vitest run -c rules/vitest.config.ts"',
   {
     cwd: root,
     shell: true,

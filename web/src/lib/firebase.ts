@@ -1,7 +1,7 @@
 import { initializeApp, type FirebaseApp } from "firebase/app";
 import { initializeAppCheck, ReCaptchaEnterpriseProvider, getToken, type AppCheck } from "firebase/app-check";
-import { getAuth, signInAnonymously, type Auth } from "firebase/auth";
-import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, type Firestore } from "firebase/firestore";
+import { connectAuthEmulator, getAuth, signInAnonymously, type Auth } from "firebase/auth";
+import { connectFirestoreEmulator, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, type Firestore } from "firebase/firestore";
 import { fetchAndActivate, getRemoteConfig, getValue, type RemoteConfig } from "firebase/remote-config";
 import { getAI, GoogleAIBackend, type AI } from "firebase/ai";
 import defaults from "../../remoteconfig.defaults.json";
@@ -58,11 +58,17 @@ export function start(): Services {
   if (cloud) {
     db = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) });
     auth = getAuth(app);
-    rc = getRemoteConfig(app);
-    rc.settings.minimumFetchIntervalMillis = env.DEV ? 0 : 3_600_000;
-    rc.defaultConfig = defaults;
-    // The first screen never waits on the network.
-    fetchAndActivate(rc).catch(() => undefined);
+    if (env.VITE_EMULATOR) {
+      // Integration tests only. Remote Config has no emulator, so defaults apply.
+      connectFirestoreEmulator(db, "127.0.0.1", 8089);
+      connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true });
+    } else {
+      rc = getRemoteConfig(app);
+      rc.settings.minimumFetchIntervalMillis = env.DEV ? 0 : 3_600_000;
+      rc.defaultConfig = defaults;
+      // The first screen never waits on the network.
+      fetchAndActivate(rc).catch(() => undefined);
+    }
   }
   services = { app, ai: getAI(app, { backend: new GoogleAIBackend() }), cloud, db, auth, rc, appCheck };
   return services;

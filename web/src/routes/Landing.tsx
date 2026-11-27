@@ -40,7 +40,7 @@ function Arc({ onAim }: { onAim: (a: number) => void }) {
           <li key={c.kind} style={{ "--i": i } as React.CSSProperties}>
             <article className="artifact" tabIndex={0} onMouseEnter={() => onAim(c.aim)} onFocus={() => onAim(c.aim)} onMouseLeave={() => onAim(0)} onBlur={() => onAim(0)}>
               <ItemArt kind={c.kind} />
-              <h3>{c.name}</h3>
+              <h2>{c.name}</h2>
               <p className="mono">
                 {c.line} {printed(Date.now(), c.offset, "slash")}
               </p>
@@ -165,7 +165,7 @@ export default function Landing() {
         <p className="micro">What stays on the phone</p>
         <h2>The photo is yours. The record is shared.</h2>
         <p>
-          Photos are kept in this browser. One copy goes to Gemini for the second bearing, after the app shows how many bytes it will send. Readings and decisions go to the voyage record. <Link to="/ledger">The ledger</Link> lists every call.
+          Photos are kept in this browser. One copy goes to Gemini for the second bearing, while the queue shows what is waiting and its size; you can hold it until port Wi-Fi. Readings and decisions go to the voyage record. <Link to="/ledger">The ledger</Link> lists every call.
         </p>
         <Totals_ />
       </motion.section>
