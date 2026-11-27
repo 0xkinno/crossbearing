@@ -1,0 +1,133 @@
+rules_version = '2';
+
+// Members only. Readings and ledger entries are write once. Counters move by one. Default deny.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+
+    function ship(shipId) {
+      return /databases/$(database)/documents/ships/$(shipId);
+    }
+
+    function isMember(shipId) {
+      return signedIn() && exists(/databases/$(database)/documents/ships/$(shipId)/members/$(request.auth.uid));
+    }
+
+    function isDemo(shipId) { return get(ship(shipId)).data.demo == true; }
+
+    // A practice ship can be read by anyone signed in and written by nobody.
+    function canRead(shipId) { return isMember(shipId) || (signedIn() && isDemo(shipId)); }
+    function canWrite(shipId) { return isMember(shipId) && !isDemo(shipId); }
+
+    function text(value, max) { return value is string && value.size() <= max; }
+
+    match /ships/{shipId} {
+      allow get: if canRead(shipId);
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['name', 'etaPort', 'eta', 'etaTime', 'joinCodeHash', 'createdBy', 'createdAt', 'demo'])
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.demo == false
+        && text(request.resource.data.name, 60)
+        && text(request.resource.data.etaPort, 60)
+        && request.resource.data.eta.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
+        && request.resource.data.joinCodeHash.matches('[0-9a-f]{64}');
+
+      match /members/{uid} {
+        allow get: if signedIn() && (request.auth.uid == uid || isMember(shipId));
+        // Joining needs the hash of the code's secret half. getAfter covers the creating batch.
+        allow create, update: if signedIn() && request.auth.uid == uid
+          && request.resource.data.keys().hasOnly(['role', 'codeHash', 'joinedAt'])
+          && request.resource.data.role in ['officer', 'bridge']
+          && request.resource.data.joinedAt == request.time
+          && getAfter(ship(shipId)).data.demo == false
+          && request.resource.data.codeHash == getAfter(ship(shipId)).data.joinCodeHash;
+        allow delete: if signedIn() && request.auth.uid == uid;
+      }
+
+      match /items/{itemId} {
+        function validItem() {
+          return request.resource.data.keys().hasOnly(['tag', 'itemClass', 'deck', 'location', 'photoSha', 'generation', 'replacedDate', 'createdBy', 'createdAt'])
+            && request.resource.data.itemClass in ['extinguisher', 'liferaft', 'hru', 'epirb', 'pyrotechnic', 'light']
+            && text(request.resource.data.tag, 20)
+            && text(request.resource.data.deck, 40)
+            && text(request.resource.data.location, 60)
+            && request.resource.data.generation is int
+            && request.resource.data.createdBy == request.auth.uid;
+        }
+        allow read: if canRead(shipId);
+        allow create: if canWrite(shipId) && validItem() && request.resource.data.generation >= 0;
+        // A replacement can only move forward.
+        allow update: if canWrite(shipId) && validItem() && request.resource.data.generation >= resource.data.generation;
+      }
+
+      match /readings/{readingId} {
+        allow read: if canRead(shipId);
+        allow create: if canWrite(shipId)
+          && request.resource.data.keys().hasOnly(['itemId', 'bearing', 'source', 'printedText', 'role', 'parsed', 'abstained', 'ms', 'bytesSent', 'model', 'photoSha256', 'generation', 'client', 'promptVersion', 'officer', 'uid', 'createdAt'])
+          && ((request.resource.data.bearing == 'device' && request.resource.data.source == 'on_device')
+            || (request.resource.data.bearing == 'cloud' && request.resource.data.source == 'in_cloud')
+            || (request.resource.data.bearing == 'officer' && request.resource.data.source == 'officer' && text(request.resource.data.officer, 60)))
+          && text(request.resource.data.printedText, 60)
+          && request.resource.data.role in ['next_service', 'expiry', 'manufacture', 'last_service', 'hydro_test', 'unknown']
+          && request.resource.data.abstained is bool
+          && request.resource.data.client in ['web', 'android']
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.createdAt == request.time;
+      }
+
+      match /ledger/{entryId} {
+        allow read: if canRead(shipId);
+        allow create: if canWrite(shipId)
+          && request.resource.data.keys().hasOnly(['itemId', 'task', 'mode', 'source', 'bytesSent', 'ms', 'ok', 'note', 'uid', 'createdAt'])
+          && request.resource.data.mode in ['ONLY_ON_DEVICE', 'ONLY_IN_CLOUD', 'PREFER_IN_CLOUD', 'PREFER_ON_DEVICE']
+          && request.resource.data.source in ['on_device', 'in_cloud', 'none']
+          && request.resource.data.ok is bool
+          && text(request.resource.data.note, 300)
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.createdAt == request.time;
+      }
+
+      match /fixes/{itemId} {
+        allow read: if canRead(shipId);
+        allow create, update: if canWrite(shipId)
+          && request.resource.data.keys().hasOnly(['status', 'readingIds', 'ruleId', 'officer', 'decidedAt'])
+          && request.resource.data.status in ['FIX', 'FIX_EXPIRES_BEFORE_ARRIVAL', 'FIX_EXPIRED', 'COCKED_HAT', 'ONE_BEARING', 'NO_DATE', 'CONFIRMED_BY_OFFICER', 'RECTIFIED']
+          && request.resource.data.decidedAt == request.time;
+      }
+    }
+
+    // Totals since launch. Any signed in client may add exactly one to exactly one counter.
+    match /stats/global {
+      function counters() { return ['onDevice', 'inCloud', 'fixes', 'cockedHats']; }
+      function stepped(key) {
+        return request.resource.data.diff(resource.data).affectedKeys().hasOnly([key])
+          && request.resource.data[key] == resource.data.get(key, 0) + 1;
+      }
+      allow get: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.keys().size() == 2
+        && request.resource.data.since == request.time
+        && request.resource.data.keys().hasAny(counters())
+        && request.resource.data.keys().hasOnly(['since', 'onDevice', 'inCloud', 'fixes', 'cockedHats'])
+        && request.resource.data.get('onDevice', 1) == 1
+        && request.resource.data.get('inCloud', 1) == 1
+        && request.resource.data.get('fixes', 1) == 1
+        && request.resource.data.get('cockedHats', 1) == 1;
+      allow update: if signedIn() && (stepped('onDevice') || stepped('inCloud') || stepped('fixes') || stepped('cockedHats'));
+    }
+
+    // Results of the platform probe page. Write only.
+    match /probes/{probeId} {
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['results', 'createdAt'])
+        && text(request.resource.data.results, 20000)
+        && request.resource.data.createdAt == request.time;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

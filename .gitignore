@@ -24,3 +24,4 @@ coverage/
 eval/photos-private/
 *.log
 web/dist-e2e/
+eval/candidates/
