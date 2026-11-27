@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Removes AI attribution lines. Fails if author identity is not 0xkinno.
+msg="$1"
+sed -i.bak -E '/^[[:space:]]*(Co-Authored-By:.*(Claude|Anthropic)|Claude-Session:|.*Generated with.*Claude Code)/Id' "$msg" && rm -f "$msg.bak"
+name="$(git config user.name)"
+if [ "$name" != "0xkinno" ]; then echo "commit blocked: user.name must be 0xkinno"; exit 1; fi
+author="${GIT_AUTHOR_NAME:-$name}"
+if [ "$author" != "0xkinno" ]; then echo "commit blocked: author must be 0xkinno"; exit 1; fi
