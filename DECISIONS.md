@@ -17,3 +17,4 @@ One line each, with the reason.
 13. Android builds without `google-services.json`: project values come from `local.properties`, so a clean clone compiles.
 14. Router findings were run on Playwright Chromium and Firefox: the installed Chrome 158 rejected a protocol call from Playwright 1.65.1.
 15. Emulator tests use `firebase-tools` 13: newer versions require Java 21 and this machine has 17.
+16. Author email set to the account noreply address on every unpushed commit before the first push; no commit was squashed or reordered.

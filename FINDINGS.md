@@ -1,7 +1,8 @@
 # Findings: how the hybrid router behaves
 
 Questions registered in [findings/QUESTIONS.md](findings/QUESTIONS.md), commit
-`df1db795408d3e84ea5ba9bb25f935656471fb44`, before any run.
+`f7e8346b450295a52e509821bd340ded42110cce`, before any run. (Before the first push the author email
+on all commits was set to the account address, which changes hashes; dates and content are unchanged.)
 
 Run: 27 November 2026. `firebase` 13.4.0 (`@firebase/ai` 3.1.0). Raw output:
 [findings/results/stubbed.json](findings/results/stubbed.json). Reproduce with `npm run findings`
