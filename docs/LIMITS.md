@@ -1,7 +1,7 @@
 # Limits
 
 ## Not done
-- No Firebase project is wired, so no cloud bearing, App Check, sync or deployment has run for real.
+- On the real project only the cloud reading, App Check, Remote Config and Hosting have run, on drawn labels. Anonymous sign in is not enabled yet, so shared voyages and counters have run only on the emulators.
 - Gemini Nano has not read a label in this project. Browser tests use a stub device model.
 - The Android app compiles and its core passes the shared vectors. It has not run on a phone.
 - The evaluation has not run and its photo set is 6, below the floor of 30.

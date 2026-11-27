@@ -12,7 +12,8 @@ Each claim, what shows it, and whether it is from a real model.
 | `ONLY_ON_DEVICE` can reach the cloud in SDK 3.1.0 | `findings/results/stubbed.json` Q10, `FINDINGS.md` | SDK real, model not involved |
 | A second device joins by code and receives the record; a wrong code is refused | `rules/sync.test.ts` | n/a, emulators |
 | The report exports | `docs/sample-report.pdf` | sample data |
-| An instruction written on a label is ignored | NOT RUN: the trap label is on `/judge` stop 2 | pending |
+| The deployed app reads a label in the cloud with an App Check token | [findings/results/live-2026-11-27.json](findings/results/live-2026-11-27.json): three cloud models, correct on a drawn label | Yes, cloud |
+| An instruction stuck on a label is ignored by the cloud model | [findings/results/live-2026-11-27.json](findings/results/live-2026-11-27.json): 3 of 3 reads gave the printed date, drawn label | Yes, cloud. Device model not run |
 | Offline read, unattended run, cocked hat and injection on a real project | NOT RUN | pending |
 | Android run on a phone | NOT RUN | pending |
 

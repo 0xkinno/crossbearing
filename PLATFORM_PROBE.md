@@ -1,6 +1,6 @@
 # Platform probe
 
-**Status: partly run.** Items that need the Firebase project, Gemini Nano or the phone are not run.
+**Status: partly run.** Cloud side run on the deployed app ([findings/results/live-2026-11-27.json](findings/results/live-2026-11-27.json)). Gemini Nano and the phone are not run.
 
 | Check | Result | Date |
 |---|---|---|
@@ -11,10 +11,12 @@
 | Android SDK build | `firebase-ai` 18.2.0, `firebase-ai-ondevice` 16.0.0-beta08, compileSdk 36: debug APK builds | 27 Nov 2026 |
 | Laptop Gemini Nano with image input | NOT RUN (the owner reports it works; not verified here) | |
 | Phone model, Android version, `FirebaseAIOnDevice.checkStatus()` | NOT RUN, no phone connected | |
-| Free tier cloud model answers | NOT RUN. Default `gemini-3.5-flash-lite`, listed in the docs | |
-| App Check token on hosted origin | NOT RUN | |
-| Anonymous Auth, Remote Config, Firestore offline sync on a real project | NOT RUN. Rules pass on the emulator | |
-| Server prompt template on Spark | NOT RUN. Docs list templates as unsupported for hybrid | |
+| Free tier cloud model answers | `gemini-3.5-flash-lite` 3.0 s, `gemini-3.8-flash` 15.5 s, `gemini-4-hydrogen` 5.4 s, all read the drawn label correctly | 27 Nov 2026 |
+| App Check token on hosted origin | issued | 27 Nov 2026 |
+| Anonymous Auth | FAILED: `auth/admin-restricted-operation`, not yet enabled in the console | 27 Nov 2026 |
+| Remote Config on the real project | template deployed (version 1); defaults read | 27 Nov 2026 |
+| Firestore on the real project | rules deployed; write refused without sign in, as the rules intend | 27 Nov 2026 |
+| Server prompt template | 404, none created; not used | 27 Nov 2026 |
 | Text to speech | not used, not probed | |
 
 The web probe is `/probe.html`; the Android probe is the **Probe** button. See `HUMAN_ONLY.md` items 4 and 5.

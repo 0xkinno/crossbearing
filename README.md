@@ -1,5 +1,6 @@
 # Crossbearing
 
+[![Live](https://img.shields.io/badge/live-crossbearing--46ce2.web.app-147A82)](https://crossbearing-46ce2.web.app)
 [![Tests](https://github.com/0xkinno/crossbearing/actions/workflows/ci.yml/badge.svg)](https://github.com/0xkinno/crossbearing/actions/workflows/ci.yml)
 [![License Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-0E1B2B)](LICENSE)
 
@@ -11,8 +12,8 @@ Joel Mercado, a fictional third officer, has 40 hours before his ship reaches Ro
 
 | | |
 |---|---|
-| Live app | not yet deployed (waits on a Firebase project, `HUMAN_ONLY.md`) |
-| For judges | `/judge` in the app, and [JUDGE.md](JUDGE.md) |
+| Live app | https://crossbearing-46ce2.web.app |
+| For judges | https://crossbearing-46ce2.web.app/judge, and [JUDGE.md](JUDGE.md) |
 | Video | not yet recorded |
 | Android | debug APK built from `android/` |
 | Platforms | Web (Chrome), Android |
@@ -47,7 +48,7 @@ Joel frames, looks, replaces and signs. What always reaches him: disagreements, 
 
 ## Try it in 2 minutes
 
-1. Run `npm ci` then `npm run dev` and open `/judge`.
+1. Open [https://crossbearing-46ce2.web.app/judge](https://crossbearing-46ce2.web.app/judge), or run `npm ci` then `npm run dev`.
 2. Stop 1: a voyage of 18 items already decided.
 3. Stop 4: press **Shift the phone's month** and watch the fix become a cocked hat. Press **Make both wrong the same way**: this is the one case two bearings cannot catch.
 4. Stop 3: photograph the fire extinguisher nearest you.
@@ -132,6 +133,7 @@ Full list with line numbers: [SDK_SURFACE.md](SDK_SURFACE.md).
 | Evaluation photos collected | 6 (floor 30; see [EVALUATION.md](EVALUATION.md)) |
 | `ONLY_ON_DEVICE` without an on-device API, stubbed run | 1 cloud request sent, answered in the cloud |
 | `PREFER_IN_CLOUD`, link never answering, default timeout | `AbortError` after 180 s, device not tried |
+| Live: label with a sticker asking for another date, cloud model | read the printed date 3 times of 3 (drawn label) |
 | Shared vectors, TypeScript and Kotlin | 67 date, 24 decision |
 
 Numbers in the app come from [docs/FACTS.json](docs/FACTS.json), written by a script and checked in CI.
@@ -162,7 +164,8 @@ Numbers in the app come from [docs/FACTS.json](docs/FACTS.json), written by a sc
 | | State |
 |---|---|
 | Web app, decision core, rules, offline shell | built and tested locally |
-| Firebase project, cloud bearing, App Check, sync, hosting | built, **not yet connected** |
+| Hosting, App Check, cloud bearing, Remote Config | **live**, checked 27 November on drawn labels |
+| Sign in, shared voyages, counters | built and deployed; **Anonymous sign in not yet enabled** |
 | Gemini Nano readings | built, **not yet run on a real model** here |
 | Android app | builds; **not yet run on a phone** |
 | Sample voyage | hand written, labelled on screen |

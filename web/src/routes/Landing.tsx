@@ -56,7 +56,7 @@ function Arc({ onAim }: { onAim: (a: number) => void }) {
 function Totals_() {
   const [totals, setTotals] = useState<Totals | null>(null);
   useEffect(() => watchTotals(setTotals), []);
-  if (!totals) return <p className="micro">Live counters appear here on a build connected to Firebase.</p>;
+  if (!totals) return <p className="micro">Live counters appear here once the app can reach its Firebase project.</p>;
   return (
     <dl className="counters">
       {[

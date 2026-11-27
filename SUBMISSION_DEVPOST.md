@@ -43,7 +43,7 @@ Primary: **Web (Chrome)**. Also: Android.
 
 ## Links
 - Repository: https://github.com/0xkinno/crossbearing
-- Live app: PENDING
+- Live app: https://crossbearing-46ce2.web.app
 - Video: PENDING
 
 ## New or existing

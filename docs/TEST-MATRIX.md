@@ -16,4 +16,5 @@ All dates 2026. "Stub" means a stand-in device model and intercepted cloud reque
 | Android build and Kotlin core | n/a | n/a | n/a | 27 Nov | debug APK builds; shared vectors pass |
 | Firestore rules, emulator | n/a | n/a | n/a | 27 Nov | 16 tests pass |
 | Voyage sync, two devices, Auth and Firestore emulators | hand made | hand made | online | 27 Nov | pass, after fixing a counter race |
+| Deployed web, embedded Chromium | unavailable, nothing sent | real, drawn labels | online | 27 Nov | pass: cloud reads correct, App Check ok; sign in not enabled |
 | iOS | | | | | not built |

@@ -1,12 +1,12 @@
 # Red team log
 
-The five role red team is defined on the **deployed** URL. Nothing is deployed, so no round has been run and none is claimed clean.
+The five role red team is defined on the **deployed** URL. The app is deployed; no full round has been run yet and none is claimed clean.
 
-## Self review before deployment, 27 November 2026 (local build, by the build agent)
+## Self review, 27 November 2026 (by the build agent)
 
 | # | Severity | Finding | State |
 |---|---|---|---|
-| 1 | high | No cloud call, App Check or sync has run against a real project | open, `HUMAN_ONLY.md` 2 and 3 |
+| 1 | high | Anonymous sign in is off on the real project, so shared voyages and counters fail | open, `HUMAN_ONLY.md` first item. Cloud reading and App Check now verified live |
 | 2 | high | No headline number; the evaluation set is 6 photos | open, `HUMAN_ONLY.md` 6 and 7 |
 | 3 | high | The judge walk shows hand written readings, labelled, instead of a recorded run | open, `HUMAN_ONLY.md` 8 |
 | 4 | high | No video | open, `HUMAN_ONLY.md` 9 |

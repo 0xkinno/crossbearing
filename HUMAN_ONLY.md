@@ -8,43 +8,29 @@ Blocking rule (the build instruction, 5.1): whether this laptop or the phone can
 
 ---
 
-## 1. GitHub repository (3 minutes). Unblocks: push, CI, submission
+## Done on 27 November
+Repository created and pushed. Firebase project `crossbearing-46ce2`, web and Android apps, reCAPTCHA key and deploy sign in. Site deployed to https://crossbearing-46ce2.web.app.
 
-1. Open https://github.com/new while signed in as `0xkinno`.
-2. Name `crossbearing`. Public. Leave "Add a README", ".gitignore" and "license" all **off**. Create.
-3. Open https://github.com/settings/emails. Tick "Keep my email addresses private". Copy the address that looks like `12345678+0xkinno@users.noreply.github.com`.
-4. Send both in chat: the repository URL and that address.
+Before submitting: make the repository **public** (GitHub > Settings > General > Danger Zone > Change visibility) and check the About panel shows Apache-2.0.
 
-The agent then rewrites the author address on the unpushed commits (so GitHub credits them to you) and pushes. A browser window may ask you to sign in to GitHub once.
+## 1. Enable Anonymous sign in (2 minutes). Unblocks: shared voyages, counters, join codes
 
-## 2. Firebase project (15 minutes). Unblocks: cloud bearing, App Check, sync, deploy, evaluation
+The live probe returned `auth/admin-restricted-operation`.
 
-1. https://console.firebase.google.com then **Create a project**. Name `crossbearing`. Google Analytics **off**. Stay on the free **Spark** plan.
-2. Project overview, the **Web** icon `</>`. Nickname `web`. Tick **Also set up Firebase Hosting**. Register. Copy the `firebaseConfig` block.
-3. Left menu **AI Services > AI Logic > Get started**. Choose **Gemini Developer API**. Enable.
-4. **Build > Authentication > Get started > Sign-in method > Anonymous > Enable > Save**.
-5. **Build > Firestore Database > Create database**. Location `eur3`. **Production mode**. Create.
-6. reCAPTCHA key: https://console.cloud.google.com/security/recaptcha (top bar: pick the same project). **Create key**. Name `crossbearing-web`. Platform **Website**. Add domains `YOUR-PROJECT-ID.web.app`, `YOUR-PROJECT-ID.firebaseapp.com`, `localhost`. Leave checkbox challenge off. Create. Copy the **key ID**.
-7. Firebase console **Build > App Check > Apps** tab. Click the web app, choose **reCAPTCHA Enterprise**, paste the key ID, Save.
-8. Project overview, **Add app > Android**. Package name `app.crossbearing`. Register. Skip the `google-services.json` step but copy the **App ID** (starts `1:...:android:...`) from Project settings.
+1. Open https://console.firebase.google.com/project/crossbearing-46ce2/authentication/providers
+2. If you see **Get started**, press it.
+3. **Sign-in method** tab > **Anonymous** > switch **Enable** > **Save**.
+4. Say "anonymous on".
 
-Send in chat: `apiKey`, `authDomain`, `projectId`, web `appId`, the reCAPTCHA key ID, the Android App ID.
+If the database was never created, also open https://console.firebase.google.com/project/crossbearing-46ce2/firestore and check a database exists.
 
-## 3. Let this computer deploy (2 minutes). Unblocks: the live URL
-
-Run this and sign in in the browser window that opens:
-
-```powershell
-cd C:\Users\hp\Downloads\CROSSBEARING; $env:XDG_CONFIG_HOME="$PWD\.tools\config"; npx --yes firebase-tools@13.35.1 login
-```
-
-Then say "logged in". The agent deploys rules, Remote Config and Hosting and checks every route.
+---
 
 ## 4. Gemini Nano in Chrome on the laptop (10 minutes plus a download). Unblocks: PLATFORM_PROBE, real findings, evaluation
 
 1. In Chrome open `chrome://flags/#optimization-guide-on-device-model`, set **Enabled BypassPerfRequirement**.
 2. Open `chrome://flags/#prompt-api-for-gemini-nano-multimodal-input`, set **Enabled**. Relaunch Chrome.
-3. After item 2 is done and the agent says the site is live, open `https://YOUR-PROJECT-ID.web.app/probe.html`, press **Run the probe**, wait for the download, press **Download results**.
+3. Open `https://crossbearing-46ce2.web.app/probe.html`, press **Run the probe**, wait for the download, press **Download results**.
 4. The first time, App Check may refuse a localhost run. On the live site it should pass.
 5. Move the downloaded `crossbearing-probe.json` into `C:\Users\hp\Downloads\CROSSBEARING\findings\results\`.
 
@@ -70,7 +56,7 @@ Do not run item 7 before that commit.
 
 ## 7. Evaluation run (10 to 20 minutes, unattended). Needs 2, 4 and 6
 
-1. Open `https://YOUR-PROJECT-ID.web.app/eval.html` in Chrome.
+1. Open `https://crossbearing-46ce2.web.app/eval.html` in Chrome.
 2. Press 1, choose every photo (button 2) from `eval\photos` and `eval\own`, press 3, leave the tab in front.
 3. Press 4 and move the downloaded `run-*.json` into `C:\Users\hp\Downloads\CROSSBEARING\eval\runs\`. Say "run saved".
 

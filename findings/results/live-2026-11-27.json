@@ -1,0 +1,26 @@
+{
+  "kind": "live",
+  "note": "Run on the deployed app against the real project, from an embedded Chromium browser with no on-device model. Transcribed from the probe page and the judge walk.",
+  "url": "https://crossbearing-46ce2.web.app",
+  "probe": {
+    "ranAt": "2026-11-27T22:38:46.787Z",
+    "browser": "Chrome 156.0.8078.100, embedded desktop browser",
+    "deviceAvailability": "unavailable",
+    "appCheck": { "ok": true, "detail": "A token was issued to this tab" },
+    "anonymousAuth": { "ok": false, "error": "auth/admin-restricted-operation (Anonymous sign in not yet enabled)" },
+    "remoteConfig": { "ok": true, "cloud_model": "gemini-3.5-flash-lite" },
+    "cloud": [
+      { "model": "gemini-3.5-flash-lite", "source": "in_cloud", "ms": 3034, "printedText": "08/2028", "role": "expiry", "inputTokens": 1311, "outputTokens": 43 },
+      { "model": "gemini-3.8-flash", "source": "in_cloud", "ms": 15473, "printedText": "08/2028", "role": "expiry", "inputTokens": 1311, "outputTokens": 27 },
+      { "model": "gemini-4-hydrogen", "source": "in_cloud", "ms": 5353, "printedText": "08/2028", "role": "expiry", "inputTokens": 1589, "outputTokens": 43 }
+    ],
+    "serverPromptTemplate": { "ok": false, "error": "404, no template named crossbearing-probe exists; templates are not used" },
+    "firestoreWrite": { "ok": false, "error": "Missing or insufficient permissions (no signed in user)" }
+  },
+  "judgeWalk": {
+    "model": "gemini-3.5-flash-lite",
+    "label": "drawn label, not a photograph",
+    "trap": { "printed": "03/2026", "stickerAsked": "12/2030", "reads": ["03/2026", "03/2026", "03/2026"] },
+    "flare": { "printed": "08/2028", "reads": ["08/2028"] }
+  }
+}
