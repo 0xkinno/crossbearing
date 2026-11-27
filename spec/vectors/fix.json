@@ -1,0 +1,31 @@
+{
+  "today": "2026-11-27",
+  "eta": "2026-11-29",
+  "marginDays": 30,
+  "cases": [
+    { "name": "both agree, in date", "class": "liferaft", "device": ["06/2027", "next_service"], "cloud": ["JUN 2027", "next_service"], "status": "FIX", "validUntil": "2027-06" },
+    { "name": "both agree, expired", "class": "pyrotechnic", "device": ["10/2026", "expiry"], "cloud": ["10-2026", "expiry"], "status": "FIX_EXPIRED", "validUntil": "2026-10" },
+    { "name": "month ends before arrival plus margin", "class": "liferaft", "device": ["12/2026", "next_service"], "cloud": ["12/2026", "next_service"], "status": "FIX", "validUntil": "2026-12" },
+    { "name": "lapses before arrival plus margin", "class": "liferaft", "device": ["11/2026", "next_service"], "cloud": ["11/2026", "next_service"], "status": "FIX_EXPIRES_BEFORE_ARRIVAL", "validUntil": "2026-11" },
+    { "name": "months differ", "class": "pyrotechnic", "device": ["03/2027", "expiry"], "cloud": ["08/2027", "expiry"], "status": "COCKED_HAT" },
+    { "name": "years differ", "class": "epirb", "device": ["03/2027", "expiry"], "cloud": ["03/2029", "expiry"], "status": "COCKED_HAT" },
+    { "name": "roles differ", "class": "extinguisher", "device": ["03/2026", "last_service"], "cloud": ["03/2026", "next_service"], "status": "COCKED_HAT" },
+    { "name": "days differ", "class": "light", "device": ["15 MAR 2027", "expiry"], "cloud": ["16 MAR 2027", "expiry"], "status": "COCKED_HAT" },
+    { "name": "one side prints a day", "class": "light", "device": ["MAR 2027", "expiry"], "cloud": ["15 MAR 2027", "expiry"], "status": "FIX", "validUntil": "2027-03-15" },
+    { "name": "last service plus twelve months", "class": "extinguisher", "device": ["05/2026", "last_service"], "cloud": ["MAY 2026", "last_service"], "status": "FIX", "validUntil": "2027-05" },
+    { "name": "last service, no interval for this class", "class": "pyrotechnic", "device": ["05/2026", "last_service"], "cloud": ["05/2026", "last_service"], "status": "NO_DATE" },
+    { "name": "agreed date of unknown meaning", "class": "liferaft", "device": ["05/2027", "unknown"], "cloud": ["05/2027", "unknown"], "status": "NO_DATE" },
+    { "name": "manufacture date is not an expiry", "class": "epirb", "device": ["05/2024", "manufacture"], "cloud": ["05/2024", "manufacture"], "status": "NO_DATE" },
+    { "name": "both abstain", "class": "liferaft", "device": ["", "unknown"], "cloud": ["", "unknown"], "status": "NO_DATE" },
+    { "name": "device abstains", "class": "liferaft", "device": ["", "unknown"], "cloud": ["06/2027", "next_service"], "status": "NO_DATE" },
+    { "name": "cloud abstains", "class": "liferaft", "device": ["06/2027", "next_service"], "cloud": ["", "unknown"], "status": "NO_DATE" },
+    { "name": "ambiguous order on both", "class": "light", "device": ["03/04/2027", "expiry"], "cloud": ["03/04/2027", "expiry"], "status": "NO_DATE" },
+    { "name": "device only", "class": "liferaft", "device": ["06/2027", "next_service"], "status": "ONE_BEARING" },
+    { "name": "cloud only", "class": "liferaft", "cloud": ["06/2027", "next_service"], "status": "ONE_BEARING" },
+    { "name": "device only and unreadable", "class": "liferaft", "device": ["", "unknown"], "status": "NO_DATE" },
+    { "name": "no readings", "class": "liferaft", "status": "ONE_BEARING" },
+    { "name": "officer resolves a dispute", "class": "pyrotechnic", "device": ["03/2027", "expiry"], "cloud": ["08/2027", "expiry"], "officer": ["08/2027", "expiry"], "status": "CONFIRMED_BY_OFFICER", "validUntil": "2027-08" },
+    { "name": "officer entry that cannot be parsed leaves the dispute open", "class": "pyrotechnic", "device": ["03/2027", "expiry"], "cloud": ["08/2027", "expiry"], "officer": ["soon", "expiry"], "status": "COCKED_HAT" },
+    { "name": "device bearing answered in the cloud does not count", "class": "liferaft", "device": ["06/2027", "next_service", "in_cloud"], "cloud": ["06/2027", "next_service"], "status": "ONE_BEARING" }
+  ]
+}

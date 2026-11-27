@@ -1,0 +1,32 @@
+{
+  "name": "crossbearing",
+  "private": true,
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "type": "module",
+  "workspaces": [
+    "core",
+    "web"
+  ],
+  "scripts": {
+    "test": "vitest run --sequence.shuffle",
+    "coverage": "vitest run --coverage",
+    "typecheck": "tsc -p core && tsc -p web",
+    "dev": "npm run dev -w web",
+    "build": "npm run build -w web",
+    "preview": "npm run preview -w web",
+    "test:rules": "node scripts/rules_test.mjs",
+    "test:e2e": "playwright test",
+    "findings": "playwright test -c findings/playwright.config.ts",
+    "check:copy": "node scripts/check_copy.mjs",
+    "facts": "node scripts/facts.mjs",
+    "facts:check": "node scripts/facts.mjs --check",
+    "check": "npm run typecheck && npm test && npm run check:copy && npm run facts:check"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "@vitest/coverage-v8": "^4.1.12",
+    "typescript": "~5.9",
+    "vitest": "^4.1.12"
+  }
+}
