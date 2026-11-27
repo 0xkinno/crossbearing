@@ -1,0 +1,275 @@
+{
+  "kind": "stubbed",
+  "ranAt": "2026-11-27T17:20:40.913Z",
+  "browser": "Playwright Chromium 159.0.8154.6",
+  "firebase": "13.4.0",
+  "firebaseAi": "3.1.0",
+  "results": {
+    "Q1": {
+      "stub": {
+        "availability": "available"
+      },
+      "cloud": "down",
+      "options": {
+        "mode": "PREFER_IN_CLOUD"
+      },
+      "answer": {
+        "ok": true,
+        "source": "on_device",
+        "errorName": null,
+        "errorCode": null,
+        "errorMessage": null,
+        "ms": 16
+      },
+      "cloudRequests": 1,
+      "bytesSentToCloud": 102,
+      "device": {
+        "creates": 1,
+        "prompts": 1
+      }
+    },
+    "Q2": {
+      "stub": {
+        "availability": "available"
+      },
+      "cloud": "hold",
+      "options": {
+        "mode": "PREFER_IN_CLOUD"
+      },
+      "answer": {
+        "ok": false,
+        "source": null,
+        "errorName": "AbortError",
+        "errorCode": 20,
+        "errorMessage": "Timeout has expired.",
+        "ms": 180015
+      },
+      "cloudRequests": 1,
+      "bytesSentToCloud": 102,
+      "device": {
+        "creates": 0,
+        "prompts": 0
+      }
+    },
+    "Q3": {
+      "stub": {
+        "availability": "available"
+      },
+      "cloud": "hold",
+      "options": {
+        "mode": "PREFER_IN_CLOUD",
+        "timeout": 8000
+      },
+      "answer": {
+        "ok": false,
+        "source": null,
+        "errorName": "AbortError",
+        "errorCode": 20,
+        "errorMessage": "Timeout has expired.",
+        "ms": 8011
+      },
+      "cloudRequests": 1,
+      "bytesSentToCloud": 102,
+      "device": {
+        "creates": 0,
+        "prompts": 0
+      }
+    },
+    "Q4": {
+      "stub": {
+        "availability": "available"
+      },
+      "cloud": 429,
+      "options": {
+        "mode": "PREFER_IN_CLOUD"
+      },
+      "answer": {
+        "ok": true,
+        "source": "on_device",
+        "errorName": null,
+        "errorCode": null,
+        "errorMessage": null,
+        "ms": 16
+      },
+      "cloudRequests": 1,
+      "bytesSentToCloud": 102,
+      "device": {
+        "creates": 1,
+        "prompts": 1
+      }
+    },
+    "Q5": {
+      "stub": {
+        "availability": "available"
+      },
+      "cloud": 403,
+      "options": {
+        "mode": "PREFER_IN_CLOUD"
+      },
+      "answer": {
+        "ok": true,
+        "source": "on_device",
+        "errorName": null,
+        "errorCode": null,
+        "errorMessage": null,
+        "ms": 14
+      },
+      "cloudRequests": 1,
+      "bytesSentToCloud": 102,
+      "device": {
+        "creates": 1,
+        "prompts": 1
+      }
+    },
+    "Q6": {
+      "stub": {
+        "availability": "available"
+      },
+      "cloud": "ok",
+      "options": {
+        "mode": "PREFER_ON_DEVICE",
+        "image": "image/webp"
+      },
+      "answer": {
+        "ok": true,
+        "source": "in_cloud",
+        "errorName": null,
+        "errorCode": null,
+        "errorMessage": null,
+        "ms": 13
+      },
+      "cloudRequests": 1,
+      "bytesSentToCloud": 251,
+      "device": {
+        "creates": 0,
+        "prompts": 0
+      }
+    },
+    "Q7": {
+      "stub": {
+        "availability": "downloadable"
+      },
+      "cloud": "ok",
+      "options": {
+        "mode": "PREFER_ON_DEVICE"
+      },
+      "answer": {
+        "ok": true,
+        "source": "in_cloud",
+        "errorName": null,
+        "errorCode": null,
+        "errorMessage": null,
+        "ms": 14
+      },
+      "cloudRequests": 1,
+      "bytesSentToCloud": 102,
+      "device": {
+        "creates": 0,
+        "prompts": 0
+      }
+    },
+    "Q8": {
+      "stub": {
+        "availability": "available",
+        "throwOnPrompt": true
+      },
+      "cloud": "ok",
+      "options": {
+        "mode": "PREFER_ON_DEVICE"
+      },
+      "answer": {
+        "ok": false,
+        "source": null,
+        "errorName": "QuotaExceededError",
+        "errorCode": 22,
+        "errorMessage": "input too large",
+        "ms": 2
+      },
+      "cloudRequests": 0,
+      "bytesSentToCloud": 0,
+      "device": {
+        "creates": 1,
+        "prompts": 1
+      }
+    },
+    "Q9": {
+      "stub": {
+        "availability": "available"
+      },
+      "device": {
+        "creates": 2,
+        "prompts": 2
+      },
+      "cloudRequests": 0
+    },
+    "Q10": {
+      "stub": {
+        "availability": "absent"
+      },
+      "cloud": "ok",
+      "options": {
+        "mode": "ONLY_ON_DEVICE",
+        "image": "image/jpeg"
+      },
+      "answer": {
+        "ok": true,
+        "source": "in_cloud",
+        "errorName": null,
+        "errorCode": null,
+        "errorMessage": null,
+        "ms": 18
+      },
+      "cloudRequests": 1,
+      "bytesSentToCloud": 251,
+      "device": {
+        "creates": 0,
+        "prompts": 0
+      }
+    },
+    "Q10_firefox": {
+      "stub": {
+        "availability": "untouched"
+      },
+      "cloud": "ok",
+      "options": {
+        "mode": "ONLY_ON_DEVICE",
+        "image": "image/jpeg"
+      },
+      "answer": {
+        "ok": true,
+        "source": "in_cloud",
+        "errorName": null,
+        "errorCode": null,
+        "errorMessage": null,
+        "ms": 170
+      },
+      "cloudRequests": 1,
+      "bytesSentToCloud": 251,
+      "device": null,
+      "browser": "Firefox 159.0"
+    },
+    "Q11": {
+      "stub": {
+        "availability": "unavailable"
+      },
+      "cloud": "ok",
+      "options": {
+        "mode": "ONLY_ON_DEVICE"
+      },
+      "answer": {
+        "ok": false,
+        "source": null,
+        "errorName": "FirebaseError",
+        "errorCode": "api-not-enabled",
+        "errorMessage": "AI: Local LanguageModel API not available in this environment. (AI/api-not-enabled)",
+        "ms": 2
+      },
+      "cloudRequests": 0,
+      "bytesSentToCloud": 0,
+      "device": {
+        "creates": 0,
+        "prompts": 0
+      }
+    }
+  }
+}

@@ -24,8 +24,10 @@
     "check": "npm run typecheck && npm test && npm run check:copy && npm run facts:check"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.1",
     "@types/node": "^24.19.4",
     "@vitest/coverage-v8": "^4.1.12",
+    "esbuild": "^0.28.2",
     "typescript": "~5.9",
     "vitest": "^4.1.12"
   }
