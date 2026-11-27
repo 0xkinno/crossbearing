@@ -1,0 +1,10 @@
+{
+  "cloud_model": "gemini-3.5-flash-lite",
+  "cloud_timeout_ms": 12000,
+  "eta_margin_days": 30,
+  "link_probe_max_ms": 2500,
+  "second_bearing_enabled": true,
+  "wording_timeout_ms": 6000,
+  "judge_daily_cap": 40,
+  "judge_visitor_cap": 8
+}

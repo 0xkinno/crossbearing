@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Crossbearing probe</title>
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main class="sheet">
+      <p class="micro">Platform probe</p>
+      <h1>What this browser and this project can do.</h1>
+      <p>Press the button once. It checks the on-device model, the cloud models, App Check, Authentication, Remote Config and Firestore, then offers the results as a file.</p>
+      <p><button type="button" class="button" id="run">Run the probe</button> <button type="button" class="button ghost" id="save" disabled>Download results</button></p>
+      <pre id="out" class="card" style="white-space: pre-wrap; overflow-wrap: anywhere">Not run.</pre>
+    </main>
+    <script type="module" src="/src/probe.ts"></script>
+  </body>
+</html>

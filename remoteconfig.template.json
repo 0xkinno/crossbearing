@@ -1,0 +1,52 @@
+{
+  "parameters": {
+    "cloud_model": {
+      "defaultValue": {
+        "value": "gemini-3.5-flash-lite"
+      },
+      "valueType": "STRING"
+    },
+    "cloud_timeout_ms": {
+      "defaultValue": {
+        "value": "12000"
+      },
+      "valueType": "NUMBER"
+    },
+    "eta_margin_days": {
+      "defaultValue": {
+        "value": "30"
+      },
+      "valueType": "NUMBER"
+    },
+    "link_probe_max_ms": {
+      "defaultValue": {
+        "value": "2500"
+      },
+      "valueType": "NUMBER"
+    },
+    "second_bearing_enabled": {
+      "defaultValue": {
+        "value": "true"
+      },
+      "valueType": "BOOLEAN"
+    },
+    "wording_timeout_ms": {
+      "defaultValue": {
+        "value": "6000"
+      },
+      "valueType": "NUMBER"
+    },
+    "judge_daily_cap": {
+      "defaultValue": {
+        "value": "40"
+      },
+      "valueType": "NUMBER"
+    },
+    "judge_visitor_cap": {
+      "defaultValue": {
+        "value": "8"
+      },
+      "valueType": "NUMBER"
+    }
+  }
+}

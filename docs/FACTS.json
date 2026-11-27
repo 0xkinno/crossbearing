@@ -1,0 +1,28 @@
+{
+  "dataset": {
+    "photos": 0,
+    "reviewed": 0
+  },
+  "heldout": null,
+  "router": {
+    "questions": 11,
+    "onlyOnDeviceWithoutApi": {
+      "requests": 1,
+      "source": "in_cloud"
+    },
+    "slowLink": {
+      "errorName": "AbortError",
+      "ms": 180015
+    },
+    "networkDown": {
+      "source": "on_device",
+      "ms": 16
+    }
+  },
+  "tests": {
+    "vectors": {
+      "dates": 68,
+      "fix": 24
+    }
+  }
+}

@@ -1,0 +1,122 @@
+import { useEffect, useState } from "react";
+import facts from "../../../docs/FACTS.json";
+import { watchTotals, type Totals } from "../lib/sync.ts";
+import type { Facts } from "../lib/facts.ts";
+
+const F = facts as Facts;
+
+export function Headline() {
+  const h = F.heldout;
+  if (!h) {
+    return (
+      <div className="notrun" data-testid="headline">
+        <p className="verbatim">NOT RUN</p>
+        <p>
+          The held-out evaluation has not been run yet. {F.dataset.photos} real label photos are collected; the truth labels wait for a person's review before any model sees them. No number is shown until a script produces one.
+        </p>
+      </div>
+    );
+  }
+  return (
+    <div className="tablewrap" data-testid="headline">
+      <table>
+        <thead>
+          <tr>
+            <th>Held-out photos: {h.photos}</th>
+            <th>One bearing, device alone</th>
+            <th>Two bearings</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Wrong dates reaching the officer unflagged</th>
+            <td className="big">{h.single.wrongUnflagged}</td>
+            <td className="big">{h.cross.silentErrors}</td>
+          </tr>
+          <tr>
+            <th scope="row">Disagreements that caught a wrong reading</th>
+            <td>none possible</td>
+            <td>{h.cross.caught}</td>
+          </tr>
+          <tr>
+            <th scope="row">False disputes, the device was right</th>
+            <td>0</td>
+            <td>{h.cross.falseDisputes}</td>
+          </tr>
+          <tr>
+            <th scope="row">Sent back as unreadable</th>
+            <td>{h.single.abstained}</td>
+            <td>{h.cross.noDate}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+export default function Proof() {
+  const [totals, setTotals] = useState<Totals | null>(null);
+  useEffect(() => watchTotals(setTotals), []);
+  return (
+    <div className="sheet">
+      <p className="micro">Proof</p>
+      <h1>What was measured, and what was not.</h1>
+      <h2>Headline</h2>
+      <Headline />
+
+      <h2>Router behaviour, measured on stubbed runs</h2>
+      <p>
+        {F.router.questions} questions were registered before any run. Cloud requests were intercepted and the device model was a stub, so these show what the SDK routing code does, not what a model answers.
+      </p>
+      <div className="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Case</th>
+              <th>Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>ONLY_ON_DEVICE in a browser with no on-device model API</td>
+              <td>
+                {F.router.onlyOnDeviceWithoutApi.requests} cloud request sent, answered {F.router.onlyOnDeviceWithoutApi.source}
+              </td>
+            </tr>
+            <tr>
+              <td>PREFER_IN_CLOUD on a link that never answers, default timeout</td>
+              <td>
+                {F.router.slowLink.errorName} after {(F.router.slowLink.ms / 1000).toFixed(0)} s, device not tried
+              </td>
+            </tr>
+            <tr>
+              <td>PREFER_IN_CLOUD, network down</td>
+              <td>
+                fell back, answered {F.router.networkDown.source} in {F.router.networkDown.ms} ms
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Totals since launch</h2>
+      {totals ? (
+        <p className="mono">
+          since {totals.since}: {totals.onDevice} device readings, {totals.inCloud} cloud readings, {totals.fixes} fixes, {totals.cockedHats} cocked hats
+        </p>
+      ) : (
+        <p>This build is not connected to a Firebase project, so there are no totals to show.</p>
+      )}
+
+      <h2>Dataset</h2>
+      <p>
+        {F.dataset.photos} real label photos from Wikimedia Commons, each with its licence and author in <span className="mono">eval/photos/LICENSES.csv</span>. Reviewed truth rows: {F.dataset.reviewed}.
+      </p>
+      <h2>Tests</h2>
+      <p>
+        {F.tests.vectors.dates} date vectors and {F.tests.vectors.fix} decision vectors are shared between the TypeScript and Kotlin cores.
+      </p>
+      <p className="micro">Every number on this page is read from docs/FACTS.json, which a script writes and CI checks.</p>
+    </div>
+  );
+}
