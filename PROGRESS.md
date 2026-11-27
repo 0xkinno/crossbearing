@@ -14,16 +14,18 @@
 - Pushed to GitHub. Deployed to https://crossbearing-46ce2.web.app: Hosting, rules, indexes, Remote Config; all routes answer.
 - Live: App Check token, cloud reading on three models, sticker trap read correctly 3 of 3.
 
+- Live after sign in was enabled: two browsers shared one voyage; counters running.
+
 ### In progress
 - Evaluation: six photos with draft truth; review page ready.
 
 ### Blockers (each needs a person, `HUMAN_ONLY.md`)
-Enable Anonymous sign in; Gemini Nano probe (blocking rule not yet checked); phone; truth review and more photos; evaluation run; recorded voyage; video; Devpost.
+Gemini Nano probe (blocking rule not yet checked); phone; truth review and more photos; evaluation run; recorded voyage; video; Devpost.
 
 ### Self judge, 1 to 5
 | Criterion | Score | What holds it below 5 | Fixed by |
 |---|---|---|---|
-| Technological Implementation | 3 | no device model run; sign in off, so sync is not live | items 1, 4, 5 |
+| Technological Implementation | 3 | no device model has read a label; no measured result | items 4, 5, 7 |
 | Design | 4 | no recorded run or real photographs in the walk | item 8 |
 | Potential Impact | 3 | no practitioner quote, no measured result | items 6, 7, optional quote |
 | Quality of the Idea | 4 | the cross check is not yet shown to catch real errors | item 7 |

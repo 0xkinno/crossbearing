@@ -13,16 +13,7 @@ Repository created and pushed. Firebase project `crossbearing-46ce2`, web and An
 
 Before submitting: make the repository **public** (GitHub > Settings > General > Danger Zone > Change visibility) and check the About panel shows Apache-2.0.
 
-## 1. Enable Anonymous sign in (2 minutes). Unblocks: shared voyages, counters, join codes
-
-The live probe returned `auth/admin-restricted-operation`.
-
-1. Open https://console.firebase.google.com/project/crossbearing-46ce2/authentication/providers
-2. If you see **Get started**, press it.
-3. **Sign-in method** tab > **Anonymous** > switch **Enable** > **Save**.
-4. Say "anonymous on".
-
-If the database was never created, also open https://console.firebase.google.com/project/crossbearing-46ce2/firestore and check a database exists.
+Anonymous sign in was enabled and verified live the same day. Items 1 to 3 are complete; the list continues at 4.
 
 ---
 

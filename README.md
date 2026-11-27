@@ -165,7 +165,7 @@ Numbers in the app come from [docs/FACTS.json](docs/FACTS.json), written by a sc
 |---|---|
 | Web app, decision core, rules, offline shell | built and tested locally |
 | Hosting, App Check, cloud bearing, Remote Config | **live**, checked 27 November on drawn labels |
-| Sign in, shared voyages, counters | built and deployed; **Anonymous sign in not yet enabled** |
+| Anonymous sign in, shared voyages, join codes, counters | **live**, checked 27 November with two browsers |
 | Gemini Nano readings | built, **not yet run on a real model** here |
 | Android app | builds; **not yet run on a phone** |
 | Sample voyage | hand written, labelled on screen |

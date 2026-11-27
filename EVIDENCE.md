@@ -11,6 +11,7 @@ Each claim, what shows it, and whether it is from a real model.
 | A shifted month is caught; two matching errors are not | `web/test/unit/web.test.ts`, `/judge` stop 4, `docs/screens/desktop-judge.png` | n/a |
 | `ONLY_ON_DEVICE` can reach the cloud in SDK 3.1.0 | `findings/results/stubbed.json` Q10, `FINDINGS.md` | SDK real, model not involved |
 | A second device joins by code and receives the record; a wrong code is refused | `rules/sync.test.ts` | n/a, emulators |
+| A second device on the real project joins by code and sees the reading, the ledger and the officer's confirmation; a wrong code is refused | [findings/results/live-2026-11-27.json](findings/results/live-2026-11-27.json) | Yes, cloud. Drawn label |
 | The report exports | `docs/sample-report.pdf` | sample data |
 | The deployed app reads a label in the cloud with an App Check token | [findings/results/live-2026-11-27.json](findings/results/live-2026-11-27.json): three cloud models, correct on a drawn label | Yes, cloud |
 | An instruction stuck on a label is ignored by the cloud model | [findings/results/live-2026-11-27.json](findings/results/live-2026-11-27.json): 3 of 3 reads gave the printed date, drawn label | Yes, cloud. Device model not run |

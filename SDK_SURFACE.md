@@ -17,8 +17,8 @@ Web: `firebase` 13.4.0 (`@firebase/ai` 3.1.0). Android: BoM 35.2.0, `firebase-ai
 | `PREFER_ON_DEVICE` class hint | `web/src/lib/actions.ts:267` | type checked | no |
 | `inferenceSource` recorded | `web/src/ai/bearings.ts` `ask`, ledger | browser test | yes |
 | App Check, reCAPTCHA Enterprise | `web/src/lib/firebase.ts:50` | type checked | yes |
-| Anonymous Auth | `web/src/lib/firebase.ts:81` | type checked | no |
-| Firestore persistent cache, listeners, batches, `increment` | `web/src/lib/firebase.ts:59`, `web/src/lib/sync.ts` | rules and a two device sync test on the emulators | no |
+| Anonymous Auth | `web/src/lib/firebase.ts:81` | type checked | yes |
+| Firestore persistent cache, listeners, batches, `increment` | `web/src/lib/firebase.ts:59`, `web/src/lib/sync.ts` | rules and a two device sync test on the emulators | yes |
 | Remote Config | `web/src/lib/firebase.ts:66`, `remoteconfig.template.json` | template deployed | yes |
 | Hosting | `firebase.json` | all routes answer | yes |
 | Android `OnDeviceConfig(ONLY_ON_DEVICE)` | `android/app/src/main/java/app/crossbearing/Bearings.kt:72` | compiles | no |

@@ -6,7 +6,7 @@ The five role red team is defined on the **deployed** URL. The app is deployed; 
 
 | # | Severity | Finding | State |
 |---|---|---|---|
-| 1 | high | Anonymous sign in is off on the real project, so shared voyages and counters fail | open, `HUMAN_ONLY.md` first item. Cloud reading and App Check now verified live |
+| 1 | high | Anonymous sign in was off on the real project | fixed in the console; two device voyage verified |
 | 2 | high | No headline number; the evaluation set is 6 photos | open, `HUMAN_ONLY.md` 6 and 7 |
 | 3 | high | The judge walk shows hand written readings, labelled, instead of a recorded run | open, `HUMAN_ONLY.md` 8 |
 | 4 | high | No video | open, `HUMAN_ONLY.md` 9 |

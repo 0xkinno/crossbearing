@@ -18,8 +18,7 @@ Ticked only when done and verified. Items that wait on a person point to HUMAN_O
 - [x] `THESIS.md` (Section 3)
 
 ### Phase 2. Probe and findings (G5)
-- [ ] Firebase project wired; App Check debug token registered; Anonymous Auth; Firestore; Remote Config
-  Open: wired, App Check and Remote Config live; enable Anonymous sign in (HUMAN_ONLY).
+- [x] Firebase project wired; App Check debug token registered; Anonymous Auth; Firestore; Remote Config
 - [ ] `probe.html` and Android probe screen built; results captured automatically
   Open: both built, not run on real hardware (HUMAN_ONLY 4, 5).
 - [ ] `PLATFORM_PROBE.md` complete on laptop and phone (5.1); blocking rule checked

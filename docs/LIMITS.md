@@ -1,7 +1,7 @@
 # Limits
 
 ## Not done
-- On the real project only the cloud reading, App Check, Remote Config and Hosting have run, on drawn labels. Anonymous sign in is not enabled yet, so shared voyages and counters have run only on the emulators.
+- On the real project the cloud reading, App Check, sign in, a two device voyage, Remote Config and Hosting have run, all on drawn labels. Offline sync and the unattended queue have not been run against it.
 - Gemini Nano has not read a label in this project. Browser tests use a stub device model.
 - The Android app compiles and its core passes the shared vectors. It has not run on a phone.
 - The evaluation has not run and its photo set is 6, below the floor of 30.

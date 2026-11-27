@@ -11,11 +11,11 @@
 | Android SDK build | `firebase-ai` 18.2.0, `firebase-ai-ondevice` 16.0.0-beta08, compileSdk 36: debug APK builds | 27 Nov 2026 |
 | Laptop Gemini Nano with image input | NOT RUN (the owner reports it works; not verified here) | |
 | Phone model, Android version, `FirebaseAIOnDevice.checkStatus()` | NOT RUN, no phone connected | |
-| Free tier cloud model answers | `gemini-3.5-flash-lite` 3.0 s, `gemini-3.8-flash` 15.5 s, `gemini-4-hydrogen` 5.4 s, all read the drawn label correctly | 27 Nov 2026 |
+| Free tier cloud model answers | `gemini-3.5-flash-lite` 2.2 to 3.0 s, `gemini-4-hydrogen` 3.0 to 5.4 s; `gemini-3.8-flash` 15.5 s once and over 30 s (`AbortError`) once | 27 Nov 2026 |
 | App Check token on hosted origin | issued | 27 Nov 2026 |
-| Anonymous Auth | FAILED: `auth/admin-restricted-operation`, not yet enabled in the console | 27 Nov 2026 |
+| Anonymous Auth | signed in | 27 Nov 2026 |
 | Remote Config on the real project | template deployed (version 1); defaults read | 27 Nov 2026 |
-| Firestore on the real project | rules deployed; write refused without sign in, as the rules intend | 27 Nov 2026 |
+| Firestore on the real project | write accepted when signed in; two device voyage synced. Offline sync on the real project not run | 27 Nov 2026 |
 | Server prompt template | 404, none created; not used | 27 Nov 2026 |
 | Text to speech | not used, not probed | |
 
