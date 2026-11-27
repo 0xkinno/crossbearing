@@ -5,13 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <title>Crossbearing evaluation runner</title>
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
   </head>
   <body>
-    <main>
-      <h1>Evaluation runner</h1>
-      <p>Driven by eval/run.spec.ts. It reads one photo under four configurations.</p>
-      <p><button type="button" id="prepare">Prepare the on-device model</button></p>
-      <pre id="state">idle</pre>
+    <main class="sheet">
+      <p class="micro">Evaluation runner</p>
+      <h1>Four readings of every photo.</h1>
+      <p>Open this in Chrome with Gemini Nano, on a build connected to Firebase. Choose the photographs in eval/photos, run, and save the file into eval/runs.</p>
+      <p><button type="button" class="button" id="prepare">1. Prepare the on-device model</button></p>
+      <label class="field">2. Choose the photographs <input type="file" id="files" accept="image/*" multiple /></label>
+      <p><button type="button" class="button" id="run">3. Run all four configurations</button> <button type="button" class="button ghost" id="save" disabled>4. Download the run</button></p>
+      <pre id="state" class="card" style="white-space: pre-wrap">idle</pre>
     </main>
     <script type="module" src="/src/eval.ts"></script>
   </body>

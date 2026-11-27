@@ -1,56 +1,87 @@
+/** Reads each photo under four configurations and saves the raw outputs. Scored by eval/score.ts. */
+import "@fontsource/instrument-serif/400.css";
+import "@fontsource-variable/geist";
+import "@fontsource-variable/geist-mono";
+import "./styles.css";
 import { getGenerativeModel, InferenceMode } from "firebase/ai";
 import { PLAIN_PROMPT, PROMPT_VERSION, readLabelPrompt } from "@crossbearing/core";
 import { cloudModel, deviceModel, deviceState, prepareDevice, takeCloudBearing, takeDeviceBearing, LANGUAGES, type BearingResult } from "./ai/bearings.ts";
 import { toJpeg } from "./ai/jpeg.ts";
 import { setting, start } from "./lib/firebase.ts";
 
-export type Configuration = "nano-plain" | "nano-crossbearing" | "cloud-plain" | "cloud-crossbearing";
+const CONFIGURATIONS = ["nano-plain", "nano-crossbearing", "cloud-plain", "cloud-crossbearing"] as const;
+type Configuration = (typeof CONFIGURATIONS)[number];
 
-async function read(configuration: Configuration, dataUrl: string) {
+async function read(configuration: Configuration, jpegBase64: string): Promise<BearingResult> {
   const s = start();
   const name = setting("cloud_model");
-  const jpeg = await toJpeg(await (await fetch(dataUrl)).blob());
   const plain = configuration.endsWith("plain");
   const prompt = plain ? PLAIN_PROMPT : readLabelPrompt();
-  let result: BearingResult;
   if (configuration.startsWith("nano")) {
-    result = await takeDeviceBearing(
+    return takeDeviceBearing(
       () =>
         plain
-          ? getGenerativeModel(s.ai, {
-              mode: InferenceMode.ONLY_ON_DEVICE,
-              inCloudParams: { model: name },
-              onDeviceParams: { createOptions: LANGUAGES as never },
-            })
+          ? getGenerativeModel(s.ai, { mode: InferenceMode.ONLY_ON_DEVICE, inCloudParams: { model: name }, onDeviceParams: { createOptions: LANGUAGES as never } })
           : deviceModel(s.ai, name),
-      jpeg.base64,
-      prompt,
-    );
-  } else {
-    result = await takeCloudBearing(
-      () => (plain ? getGenerativeModel(s.ai, { mode: InferenceMode.ONLY_IN_CLOUD, inCloudParams: { model: name } }) : cloudModel(s.ai, name)),
-      jpeg.base64,
-      60_000,
+      jpegBase64,
       prompt,
     );
   }
-  return {
-    ...result,
-    model: configuration.startsWith("nano") ? "gemini-nano" : name,
-    photoSha256: jpeg.sha256,
-    promptVersion: plain ? "plain" : PROMPT_VERSION,
-  };
+  return takeCloudBearing(
+    () => (plain ? getGenerativeModel(s.ai, { mode: InferenceMode.ONLY_IN_CLOUD, inCloudParams: { model: name } }) : cloudModel(s.ai, name)),
+    jpegBase64,
+    60_000,
+    prompt,
+  );
 }
 
-const state = document.getElementById("state")!;
-document.getElementById("prepare")!.addEventListener("click", async () => {
+const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+const state = el("state");
+const rows: unknown[] = [];
+const say = (t: string) => (state.textContent = t);
+
+el("prepare").addEventListener("click", async () => {
   try {
-    await prepareDevice(start().ai, setting("cloud_model"), (p) => (state.textContent = `downloading ${Math.round(p * 100)}%`));
-    state.textContent = await deviceState();
+    await prepareDevice(start().ai, setting("cloud_model"), (p) => say(`downloading ${Math.round(p * 100)}%`));
+    say(`on-device model: ${await deviceState()}`);
   } catch (e) {
-    state.textContent = (e as Error).message;
+    say((e as Error).message);
   }
 });
 
-Object.assign(window, { runEval: read, deviceState, cloudConfigured: () => start().cloud });
-state.textContent = "ready";
+el("run").addEventListener("click", async () => {
+  const files = [...(el<HTMLInputElement>("files").files ?? [])].sort((a, b) => a.name.localeCompare(b.name));
+  const nano = (await deviceState()) === "available";
+  if (!files.length) return say("Choose the photographs first.");
+  if (!nano || !start().cloud) return say(`Not ready. On-device model available: ${nano}. Firebase project in this build: ${start().cloud}.`);
+  rows.length = 0;
+  for (const [i, file] of files.entries()) {
+    const jpeg = await toJpeg(file);
+    const id = file.name.replace(/\.[a-z]+$/i, "");
+    for (const configuration of CONFIGURATIONS) {
+      say(`photo ${i + 1} of ${files.length}: ${id}, ${configuration}`);
+      const t0 = performance.now();
+      try {
+        const r = await read(configuration, jpeg.base64);
+        rows.push({ id, configuration, reading: r.reading, raw: r.raw, source: r.source, ms: r.ms, bytesSent: r.bytesSent, tokens: r.tokens, photoSha256: jpeg.sha256 });
+      } catch (e) {
+        rows.push({ id, configuration, reading: null, error: (e as Error).message, ms: Math.round(performance.now() - t0), bytesSent: 0, tokens: null, photoSha256: jpeg.sha256 });
+      }
+      // The free tier limits requests per minute.
+      if (configuration.startsWith("cloud")) await new Promise((r) => setTimeout(r, 4500));
+    }
+  }
+  say(`Done: ${rows.length} readings. Download the run.`);
+  el<HTMLButtonElement>("save").disabled = false;
+});
+
+el("save").addEventListener("click", () => {
+  const record = { ranAt: new Date().toISOString(), userAgent: navigator.userAgent, cloudModel: setting("cloud_model"), promptVersion: PROMPT_VERSION, rows };
+  const url = URL.createObjectURL(new Blob([JSON.stringify(record, null, 2)], { type: "application/json" }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `run-${record.ranAt.slice(0, 10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+});
+say("ready");

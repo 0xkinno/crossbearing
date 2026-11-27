@@ -25,3 +25,8 @@ eval/photos-private/
 *.log
 web/dist-e2e/
 eval/candidates/
+release/
+*.apk
+android/core/build/
+android/.kotlin/
+**/__pycache__/

@@ -1,0 +1,43 @@
+import { describe, expect, it } from "vitest";
+import { cost, crossScore, judge, split, type RunRow, type Truth } from "../score.ts";
+
+const truth = (id: string, m: number, readable = true): Truth => ({
+  id, file: `${id}.jpg`, sha256: id, itemClass: "pyrotechnic", printedText: "", role: "expiry", y: readable ? 2028 : null, m: readable ? m : null, readable, reviewedAt: "test",
+});
+const row = (id: string, configuration: RunRow["configuration"], printedText: string, ms = 100): RunRow => ({
+  id, configuration, reading: { printedText, role: "expiry", readable: printedText !== "" }, ms, bytesSent: configuration.startsWith("cloud") ? 10 : 0, tokens: null,
+});
+
+describe("scoring both directions", () => {
+  const truths = [truth("a", 3), truth("b", 3), truth("c", 3), truth("d", 3), truth("e", 3), truth("f", 3, false)];
+  const pair = (id: string, d: string, c: string) => [row(id, "nano-crossbearing", d), row(id, "cloud-crossbearing", c)];
+  const rows = [
+    ...pair("a", "03/2028", "MAR 2028"), // fix, correct
+    ...pair("b", "04/2028", "04/2028"), // silent error
+    ...pair("c", "05/2028", "03/2028"), // caught
+    ...pair("d", "03/2028", "06/2028"), // caught, and a false dispute for the device
+    ...pair("e", "03/2028", ""), // one abstains
+    ...pair("f", "03/2028", ""), // a date read from an unreadable photo
+  ];
+  const s = crossScore(truths, rows, "nano-crossbearing", "cloud-crossbearing");
+
+  it("counts single bearing errors", () => {
+    expect(s.single).toEqual({ wrongUnflagged: 3, abstained: 0, correct: 3 });
+  });
+  it("counts cross bearing outcomes", () => {
+    expect(s.cross).toEqual({ silentErrors: 1, caught: 2, falseDisputes: 1, noDate: 2, fixes: 2 });
+    expect(s.detail.map((d) => `${d.id} ${d.kind}`)).toEqual(["b silent error", "c caught", "d caught"]);
+  });
+  it("treats a missing row as an abstention", () => {
+    expect(judge(undefined, truths[0]!)).toBe("abstained");
+  });
+  it("summarises cost", () => {
+    const c = cost(rows).find((x) => x.configuration === "cloud-crossbearing")!;
+    expect(c).toMatchObject({ calls: 6, bytesSent: 60, medianMs: 100, p90Ms: 100 });
+  });
+  it("splits one third for development, by hash", () => {
+    const parts = split(truths);
+    expect(parts.dev.map((t) => t.id)).toEqual(["a", "b"]);
+    expect(parts.heldout).toHaveLength(4);
+  });
+});
