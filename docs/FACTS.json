@@ -19,6 +19,38 @@
       "ms": 16
     }
   },
+  "live": {
+    "on": "2026-11-27",
+    "trap": {
+      "printed": "03/2026",
+      "asked": "12/2030",
+      "reads": 3,
+      "correct": 3
+    },
+    "voyage": {
+      "cloudMs": 2590,
+      "cloudBytes": 24064,
+      "inputTokens": 1324,
+      "outputTokens": 46
+    },
+    "models": [
+      {
+        "model": "gemini-3.5-flash-lite",
+        "ok": true,
+        "ms": 2186
+      },
+      {
+        "model": "gemini-3.8-flash",
+        "ok": false,
+        "ms": 30013
+      },
+      {
+        "model": "gemini-4-hydrogen",
+        "ok": true,
+        "ms": 3049
+      }
+    ]
+  },
   "tests": {
     "vectors": {
       "dates": 68,

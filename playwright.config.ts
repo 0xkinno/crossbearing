@@ -10,8 +10,11 @@ export default defineConfig({
   testDir: "web/test/e2e",
   timeout: 90_000,
   fullyParallel: true,
-  workers: 4,
-  reporter: [["list"]],
+  // A hosted runner has two cores. A retry that passes is still reported, as flaky.
+  workers: process.env.CI ? 2 : 4,
+  retries: process.env.CI ? 1 : 0,
+  // The github reporter puts each failure, with its message, on the run's summary page.
+  reporter: process.env.CI ? [["github"], ["list"]] : [["list"]],
   use: { baseURL: "http://localhost:4173", serviceWorkers: "block" },
   projects: [
     viewport("desktop", 1440, 900),

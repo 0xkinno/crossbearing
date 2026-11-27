@@ -192,3 +192,16 @@ test("the shell opens with no network once visited", async ({ browser }) => {
   await expect(page.locator(".eta h1")).toContainText("to pilot");
   await context.close();
 });
+
+test("a live read in the judge's walk is listed in the ledger", async ({ page, context }) => {
+  await noDevice(context);
+  await stubCloud(context, "08/2028");
+  await page.goto(`${STUB}/ledger`);
+  await expect(page.getByRole("link", { name: "Read a label now" })).toBeVisible();
+  await page.goto(`${STUB}/judge`);
+  await page.getByRole("button", { name: "Read this label" }).first().click();
+  await expect(page.getByTestId("live-result")).toContainText("08/2028", { timeout: 20_000 });
+  await page.locator(".navlinks").getByRole("link", { name: "Ledger" }).click();
+  await expect(page.locator('tr[data-source="in_cloud"]')).toHaveCount(1);
+  await expect(page.locator('tr[data-source="none"]')).toHaveCount(1);
+});

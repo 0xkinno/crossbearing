@@ -23,6 +23,8 @@ export interface State {
   own: Voyage | null;
   settings: Settings;
   queue: QueueState;
+  /** Model calls this tab made outside any voyage, such as the judge walk's live reads. */
+  visit: LedgerEntry[];
 }
 
 /** Hooks the sync layer fills in once a ship is joined. */
@@ -47,6 +49,16 @@ function savedSettings(): Settings {
   }
 }
 
+const VISIT = "crossbearing.visit";
+
+function savedVisit(): LedgerEntry[] {
+  try {
+    return JSON.parse(sessionStorage.getItem(VISIT) ?? "[]");
+  } catch {
+    return [];
+  }
+}
+
 let state: State = {
   ready: false,
   source: "sample",
@@ -54,6 +66,7 @@ let state: State = {
   own: null,
   settings: savedSettings(),
   queue: { running: false, message: "" },
+  visit: savedVisit(),
 };
 
 const listeners = new Set<() => void>();
@@ -156,6 +169,16 @@ export function addReading(reading: StoredReading, remote = false): void {
 export function putLedger(entry: LedgerEntry, remote = false): void {
   change((v) => ({ ...v, ledger: upsert(v.ledger, entry) }));
   if (!remote && entry.ok !== null) mirrored()?.ledger(state.voyage.ship.id, entry);
+}
+
+export function putVisit(entry: LedgerEntry): void {
+  const visit = upsert(state.visit, entry);
+  try {
+    sessionStorage.setItem(VISIT, JSON.stringify(visit));
+  } catch {
+    /* private window */
+  }
+  emit({ visit });
 }
 
 export const savePhoto = (sha: string, blob: Blob): Promise<void> => set(`photo:${sha}`, blob);

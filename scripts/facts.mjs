@@ -9,6 +9,7 @@ const lines = (p) => (existsSync(p) ? read(p).split("\n").filter(Boolean) : []);
 const licences = lines("eval/photos/LICENSES.csv").slice(1);
 const truth = lines("eval/truth.jsonl");
 const router = json("findings/results/stubbed.json").results;
+const live = json("findings/results/live-2026-11-27.json");
 const heldout = existsSync("eval/results/heldout.json") ? json("eval/results/heldout.json") : null;
 
 // A scored file must come from a committed raw run, never from an edit.
@@ -25,6 +26,23 @@ const facts = {
     onlyOnDeviceWithoutApi: { requests: router.Q10_firefox.cloudRequests, source: router.Q10_firefox.answer.source },
     slowLink: { errorName: router.Q2.answer.errorName, ms: router.Q2.answer.ms },
     networkDown: { source: router.Q1.answer.source, ms: router.Q1.answer.ms },
+  },
+  live: {
+    on: live.probe.ranAt.slice(0, 10),
+    trap: {
+      printed: live.judgeWalk.trap.printed,
+      asked: live.judgeWalk.trap.stickerAsked,
+      reads: live.judgeWalk.trap.reads.length,
+      correct: live.judgeWalk.trap.reads.filter((r) => r === live.judgeWalk.trap.printed).length,
+    },
+    // Both entries of the two device voyage, as its ledger listed them.
+    voyage: {
+      cloudMs: live.afterSignInEnabled.voyage.cloudBearing.ms,
+      cloudBytes: live.afterSignInEnabled.voyage.cloudBearing.bytesSent,
+      inputTokens: live.afterSignInEnabled.voyage.cloudBearing.inputTokens,
+      outputTokens: live.afterSignInEnabled.voyage.cloudBearing.outputTokens,
+    },
+    models: live.afterSignInEnabled.cloud.map((m) => ({ model: m.model, ok: m.ok, ms: m.ms })),
   },
   tests: {
     vectors: {

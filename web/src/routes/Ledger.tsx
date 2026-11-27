@@ -1,18 +1,21 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { useStore } from "../lib/store.ts";
 import { watchTotals, type Totals } from "../lib/sync.ts";
 import { probeAppCheck, type AppCheckState } from "../lib/firebase.ts";
 import { formatBytes } from "../lib/model.ts";
 
 export default function Ledger() {
-  const { voyage, source } = useStore();
+  const { voyage, source, visit } = useStore();
   const [totals, setTotals] = useState<Totals | null>(null);
   const [check, setCheck] = useState<AppCheckState | null>(null);
   useEffect(() => watchTotals(setTotals), []);
   useEffect(() => {
     void probeAppCheck().then(setCheck);
   }, []);
-  const entries = [...voyage.ledger].sort((a, b) => b.createdAt - a.createdAt);
+  // The sample voyage has no calls of its own, so it shows what this tab really did.
+  const own = source === "own";
+  const entries = [...(own ? voyage.ledger : visit)].sort((a, b) => b.createdAt - a.createdAt);
   const sent = entries.reduce((n, e) => n + e.bytesSent, 0);
   return (
     <div className="sheet wide">
@@ -20,7 +23,7 @@ export default function Ledger() {
         <p className="micro">Ledger</p>
         <h1>What left this ship.</h1>
         <p>
-          Every model call from this voyage: which mode asked, which brain answered, how many bytes went out and how it ended. Calls are listed before they are made, so failures show too.
+          Every model call {own ? "from this voyage" : "made in this tab"}: which mode asked, which brain answered, how many bytes went out and how it ended. Calls are listed before they are made, so failures show too.
         </p>
         <p className="mono">
           {entries.length} calls, {formatBytes(sent)} sent. App Check: {check ? `${check.state}. ${check.detail}` : "checking"}
@@ -32,11 +35,23 @@ export default function Ledger() {
         )}
       </header>
       {entries.length === 0 ? (
-        <p className="empty">
-          {source === "sample"
-            ? "The sample voyage made no model call, so its ledger is empty. Nothing is invented here."
-            : "No call yet. Photograph a label."}
-        </p>
+        <div className="empty">
+          <p>
+            {own
+              ? "No call yet. Photograph a label."
+              : "No call has been made in this tab yet. The sample voyage was written by hand, so it has none. Make a real one and it is listed here."}
+          </p>
+          {!own && (
+            <p className="row center">
+              <Link to="/judge#s2" className="button">
+                Read a label now
+              </Link>
+              <Link to="/join" className="button ghost">
+                Start a voyage
+              </Link>
+            </p>
+          )}
+        </div>
       ) : (
         <div className="tablewrap">
           <table className="log">
@@ -67,7 +82,7 @@ export default function Ledger() {
           </table>
         </div>
       )}
-      {entries.length > 0 && (
+      {own && entries.length > 0 && (
         <p>
           <button
             type="button"

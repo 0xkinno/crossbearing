@@ -3,8 +3,8 @@ import { Link } from "react-router-dom";
 import { decide, formatDate, ITEM_CLASSES, needsOfficer, readLabelPrompt, RULES, type Fix, type ItemClass, type Reading } from "@crossbearing/core";
 import recorded from "../demo/recorded.json";
 import { sampleVoyage } from "../demo/sample.ts";
-import { fixFor, formatBytes, todayIso, type Sabotage, type Voyage } from "../lib/model.ts";
-import { show } from "../lib/store.ts";
+import { fixFor, formatBytes, todayIso, type LedgerEntry, type Sabotage, type Voyage } from "../lib/model.ts";
+import { putVisit, show } from "../lib/store.ts";
 import { setting, start } from "../lib/firebase.ts";
 import { cloudModel, deviceModel, takeCloudBearing, takeDeviceBearing, base64Bytes, type BearingResult } from "../ai/bearings.ts";
 import { toJpeg, type Crop, type Jpeg } from "../ai/jpeg.ts";
@@ -63,6 +63,24 @@ function liveFix(live: Live, itemClass: ItemClass): Fix {
   return decide({ readings, rule: RULES[itemClass], eta: today, today, marginDays: 0 });
 }
 
+/** Lists one live call in this tab's ledger, before it is made and again when it ends. */
+function listCall(task: "device bearing" | "cloud bearing", bytes: number) {
+  const entry: LedgerEntry = {
+    id: `v-${crypto.randomUUID()}`,
+    itemId: null,
+    task,
+    mode: task === "device bearing" ? "ONLY_ON_DEVICE" : "ONLY_IN_CLOUD",
+    source: "pending",
+    bytesSent: bytes,
+    ms: 0,
+    ok: null,
+    note: "Judge walk, call started",
+    createdAt: Date.now(),
+  };
+  putVisit(entry);
+  return (patch: Partial<LedgerEntry>) => putVisit({ ...entry, ...patch });
+}
+
 function useLive() {
   const [live, setLive] = useState<Live>(idle);
   const read = async (photo: Blob, crop: Crop | undefined, itemClass: ItemClass) => {
@@ -72,11 +90,14 @@ function useLive() {
     try {
       const jpeg = await toJpeg(photo, crop);
       setLive((l) => ({ ...l, jpeg, deviceNote: "Reading on this device", cloudNote: "Waiting" }));
+      const listDevice = listCall("device bearing", 0);
       try {
         const device = await takeDeviceBearing(() => deviceModel(s.ai, setting("cloud_model")), jpeg.base64, prompt);
+        listDevice({ source: device.source, ms: device.ms, ok: true, note: "Judge walk, read" });
         bump("onDevice");
         setLive((l) => ({ ...l, device, deviceNote: "" }));
       } catch (e) {
+        listDevice({ source: "none", ok: false, note: (e as Error).message });
         setLive((l) => ({ ...l, deviceNote: (e as Error).message }));
       }
       const cap = allowance();
@@ -84,12 +105,15 @@ function useLive() {
       else if (cap.left === 0) setLive((l) => ({ ...l, cloudNote: "Today's cloud reads for this browser are used up." }));
       else {
         setLive((l) => ({ ...l, cloudNote: `Sending ${formatBytes(base64Bytes(jpeg.base64))} to Gemini` }));
+        const listCloud = listCall("cloud bearing", base64Bytes(jpeg.base64));
         try {
           cap.spend();
           const cloud = await takeCloudBearing(() => cloudModel(s.ai, setting("cloud_model")), jpeg.base64, setting("cloud_timeout_ms"), prompt);
+          listCloud({ source: cloud.source, ms: cloud.ms, ok: true, note: "Judge walk, read" });
           bump("inCloud");
           setLive((l) => ({ ...l, cloud, cloudNote: "" }));
         } catch (e) {
+          listCloud({ source: "none", ok: false, note: (e as Error).message });
           setLive((l) => ({ ...l, cloudNote: (e as Error).message }));
         }
       }
@@ -184,8 +208,8 @@ export default function Judge() {
         </p>
       </section>
 
-      <section aria-labelledby="s2">
-        <h2 id="s2">2. Run it live on a drawn label</h2>
+      <section aria-labelledby="s2-title" id="s2">
+        <h2 id="s2-title">2. Run it live on a drawn label</h2>
         <DevicePrep />
         <p>
           The first bearing runs on this device if it can. The second sends a JPEG of the label to Gemini through Firebase AI Logic. Up to {setting("judge_visitor_cap")} cloud reads per browser per day.

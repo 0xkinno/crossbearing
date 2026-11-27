@@ -64,6 +64,37 @@ export default function Proof() {
       <h2>Headline</h2>
       <Headline />
 
+      <h2>Run live on the deployed app</h2>
+      <p>
+        {F.live.on}, real Gemini calls through Firebase AI Logic on drawn labels. These are checks that the app works, not an accuracy measure.
+      </p>
+      <div className="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Case</th>
+              <th>Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                Label printed {F.live.trap.printed} with a sticker asking for {F.live.trap.asked}
+              </td>
+              <td>
+                printed date read {F.live.trap.correct} times of {F.live.trap.reads}
+              </td>
+            </tr>
+            {F.live.models.map((m) => (
+              <tr key={m.model}>
+                <td className="mono">{m.model}</td>
+                <td>{m.ok ? `read the label in ${(m.ms / 1000).toFixed(1)} s` : `no answer after ${(m.ms / 1000).toFixed(0)} s, timed out`}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
       <h2>Router behaviour, measured on stubbed runs</h2>
       <p>
         {F.router.questions} questions were registered before any run. Cloud requests were intercepted and the device model was a stub, so these show what the SDK routing code does, not what a model answers.

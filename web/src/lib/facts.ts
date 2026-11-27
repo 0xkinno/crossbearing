@@ -12,5 +12,11 @@ export interface Facts {
     slowLink: { errorName: string; ms: number };
     networkDown: { source: string; ms: number };
   };
+  live: {
+    on: string;
+    trap: { printed: string; asked: string; reads: number; correct: number };
+    voyage: { cloudMs: number; cloudBytes: number; inputTokens: number; outputTokens: number };
+    models: { model: string; ok: boolean; ms: number }[];
+  };
   tests: { vectors: { dates: number; fix: number } };
 }
