@@ -27,7 +27,7 @@
 ### In progress
 - Evaluation: six photos with draft truth; review page ready.
 
-### Blockers (each needs a person, `HUMAN_ONLY.md`)
+### Blockers (each needs a person)
 Video; make the repository public; Devpost. Optional: photographs of real labels for the next measurement.
 
 ### Self judge, 1 to 5

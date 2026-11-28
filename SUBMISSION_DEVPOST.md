@@ -1,6 +1,6 @@
 # Devpost submission
 
-Written against the standard Devpost fields and the rules. **Match it to the live form before pasting** (`HUMAN_ONLY.md` item 3). Add the video link.
+Written against the standard Devpost fields and the rules. **Match it to the live form before pasting**. Add the video link.
 
 ## Project name
 Crossbearing

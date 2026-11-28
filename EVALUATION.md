@@ -52,7 +52,7 @@ How many wrong dates reach the officer unflagged with one bearing (device alone)
 ## Dataset
 - 6 photos from Wikimedia Commons under CC0 or CC BY-SA, each listed with author, licence and hash in `eval/photos/LICENSES.csv`.
 - 150 search results were listed, 105 downloaded before the host rate limited further requests, and each of those was looked at. Only photos with a printed or handwritten date legible at full size were kept.
-- **6 is far below the floor of 30.** A held-out set drawn from it would be 4 photos. No claim should rest on that; `HUMAN_ONLY.md` lists it as an optional step.
+- **6 is far below the floor of 30.** A held-out set drawn from it would be 4 photos. No claim should rest on that; it is an optional next step.
 - All six are fire extinguisher labels. No liferaft, release unit, EPIRB, flare or light label with a legible date was kept.
 - They are hard cases on purpose where they happen to be: a punched tag, a Thai calendar year, a Minguo calendar date that the parser does not read, handwritten dates, and an approval date that is not an expiry.
 

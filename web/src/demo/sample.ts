@@ -1,7 +1,7 @@
 /**
  * The sample voyage. Every reading here was written by hand to show the screens and the decision
  * rules. It is NOT a recorded model run, and the app says so on every screen that shows it. A
- * recorded run replaces it when `recorded.json` holds one (see HUMAN_ONLY.md).
+ * recorded run replaces it when `recorded.json` holds one.
  */
 import { PROMPT_VERSION, type DateRole, type ItemClass } from "@crossbearing/core";
 import type { Item, StoredReading, Voyage } from "../lib/model.ts";

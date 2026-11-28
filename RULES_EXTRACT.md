@@ -26,7 +26,7 @@ Stage One is pass or fail: all submission requirements, a challenge reasonably a
 | Public repository, open source licence visible in About | Apache-2.0, `LICENSE` |
 | Firebase AI Logic demonstrably called at runtime in code | the two files above |
 | Text description: how Firebase AI Logic is used, features, value | `SUBMISSION_DEVPOST.md` |
-| Video, 3 minutes or less, public on YouTube, English | `HUMAN_ONLY.md` |
+| Video, 3 minutes or less, public on YouTube, English | owner step before submission |
 | Summary of what was built in the period, disclosure of other code | `README.md` Disclosures |
 | Platform selection on the form | Web (Chrome) |
 | Testing access, free until judging ends | hosted URL and `JUDGE.md` |
@@ -37,4 +37,4 @@ Constraints that shape the build: no third party advertising, logos or trademark
 
 ## Live form fields
 
-Not read: the Devpost submission form needs the entrant's own sign in. `HUMAN_ONLY.md` asks for them; `SUBMISSION_DEVPOST.md` is written against the standard Devpost fields and the rules above, and must be matched to the live form before submitting.
+Not read: the Devpost submission form needs the entrant's own sign in. `SUBMISSION_DEVPOST.md` is written against the standard Devpost fields and the rules above, and must be matched to the live form before submitting.
