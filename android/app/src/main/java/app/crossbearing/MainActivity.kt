@@ -2,6 +2,7 @@ package app.crossbearing
 
 import android.Manifest
 import android.content.pm.PackageManager
+import android.graphics.Bitmap
 import android.os.Build
 import android.os.Bundle
 import android.util.Log
@@ -362,6 +363,7 @@ fun CameraCapture(onPhoto: (File) -> Unit) {
 @Composable
 fun ProbeScreen() {
     val scope = rememberCoroutineScope()
+    val context = LocalContext.current
     var out by rememberSaveable { mutableStateOf("Not run.") }
     Text("What this phone can do", fontFamily = FontFamily.Serif, fontSize = 26.sp)
     Button(onClick = {
@@ -384,8 +386,33 @@ fun ProbeScreen() {
             lines += runCatching { Bearings.warmUp(); "status after download: ${Bearings.name(Bearings.deviceStatus())}" }.getOrElse { "warm up failed: ${it.message}" }
             if (Backend.configured) lines += runCatching { Backend.signIn(); "anonymous sign in: ok" }.getOrElse { "sign in failed: ${it.message}" }
             show()
+            // One real cloud reading of a label drawn here, so no camera is needed to check the path.
+            if (Backend.configured) {
+                lines += runCatching {
+                    val file = drawnLabel(context.cacheDir)
+                    val answer = Bearings.second(file, "Distress flare or smoke signal")
+                    file.delete()
+                    "cloud reading of a drawn label (08/2028): ${answer.printedText.ifEmpty { "no date" }}, ${answer.role}, ${answer.source}, ${answer.ms} ms"
+                }.getOrElse { "cloud reading failed: ${it.message}" }
+                show()
+            }
             Log.i("CrossbearingProbe", out)
         }
     }) { Text("Run the probe") }
     Panel { Text(out, fontFamily = FontFamily.Monospace, fontSize = 13.sp) }
+}
+
+fun drawnLabel(dir: File): File {
+    val bitmap = Bitmap.createBitmap(900, 560, Bitmap.Config.ARGB_8888)
+    val canvas = android.graphics.Canvas(bitmap)
+    canvas.drawColor(android.graphics.Color.WHITE)
+    val paint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply { color = android.graphics.Color.BLACK }
+    paint.textSize = 42f
+    canvas.drawText("ROCKET PARACHUTE FLARE", 60f, 120f, paint)
+    paint.textSize = 32f
+    canvas.drawText("EXPIRY DATE", 60f, 230f, paint)
+    paint.textSize = 92f
+    paint.typeface = android.graphics.Typeface.MONOSPACE
+    canvas.drawText("08/2028", 60f, 340f, paint)
+    return File(dir, "probe-label.jpg").also { file -> file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.JPEG, 90, it) } }
 }

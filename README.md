@@ -26,7 +26,7 @@ A navigator who takes one bearing knows a line. Two bearings on two landmarks cr
 
 <p align="center"><img src="docs/img/android-probe.png" width="620" alt="The Android deck app on a Samsung Galaxy A71: the start screen, and the probe reporting no on-device model and a successful sign in"></p>
 
-<sub>The Android deck app on a Galaxy A71. That phone has no on-device model, so the app says so and sends nothing in its place.</sub>
+<sub>The Android deck app on a Galaxy A71. That phone has no on-device model, so the app says so and sends nothing in its place. Its cloud reading through Firebase AI Logic was verified on 28 November.</sub>
 
 ## The problem
 
@@ -200,7 +200,7 @@ Details, setup and a suggested fix for the first row: [FINDINGS.md](FINDINGS.md)
 | Hosting, App Check, cloud bearing, Remote Config, sign in, shared voyages | **live** |
 | Reading results | cloud model only, on generated labels that are cleaner than a wet deck at night; not an accuracy figure for field photographs |
 | Gemini Nano on the web | built; **no device reading recorded yet** |
-| Android | runs on a Samsung Galaxy A71, which has no on-device model, so it says so and skips the first bearing |
+| Android | on a Samsung Galaxy A71: sign in and cloud reading **live** with an App Check debug token; that phone has no on-device model, so the first bearing is skipped and said so |
 | Two bearing comparison | **not run** |
 | iOS, use on a vessel, regulatory sign off, Cloud Storage | not built |
 

@@ -2,75 +2,39 @@
 
 Deadline: **Monday 30 November 2026, 23:00 WAT**. Aim to submit by **21:00 WAT**.
 
-Do them in this order. Each says what to do, where to click, what to send back and what it unblocks.
+## Done
+GitHub repository and push; Firebase project, apps, AI Logic, Firestore, Anonymous sign in; reCAPTCHA and App Check; deploy sign in; Android phone connected and its debug token registered (its cloud reading was verified on 28 November).
 
-Blocking rule (the build instruction, 5.1): whether this laptop or the phone can run Gemini Nano with image input is **not yet confirmed**. Item 4 settles it.
+## 1. Recommended: borrow a capable computer for 20 minutes. Unblocks: the two bearing result
 
----
+Any Windows or Mac laptop with 16 GB RAM and 4 cores, or more than 4 GB of graphics memory, with 22 GB free disk and Chrome 148 or later ([Chrome's requirements](https://developer.chrome.com/docs/ai/prompt-api)). This laptop and the Galaxy A71 do not qualify.
 
-## Done on 27 November
-Repository created and pushed. Firebase project `crossbearing-46ce2`, web and Android apps, reCAPTCHA key and deploy sign in. Site deployed to https://crossbearing-46ce2.web.app.
+1. On it, open https://crossbearing-46ce2.web.app/probe.html and press **Run the probe**. Wait for "Finished". Continue only if it says the model read the label.
+2. Copy the folder `eval\generated` to that computer.
+3. Open https://crossbearing-46ce2.web.app/eval.html, press **1**, choose all 24 images, press **3**, then **4**.
+4. Put the probe file in `findings\results\` and the run file in `eval\runs\`, then say "device run saved".
 
-Before submitting: make the repository **public** (GitHub > Settings > General > Danger Zone > Change visibility) and check the About panel shows Apache-2.0.
+## 2. Video
 
-Anonymous sign in was enabled and verified live the same day. Items 1 to 3 are complete; the list continues at 4.
+Follow `docs\VIDEO_SCRIPT.md`. Under 3 minutes, English, public on YouTube. Send the link.
 
----
+## 3. Android test build on GitHub (5 minutes)
 
-## 4. Gemini Nano in Chrome on the laptop (10 minutes plus a download). Unblocks: PLATFORM_PROBE, real findings, evaluation
+1. Open https://github.com/0xkinno/crossbearing/releases/new
+2. Tag `v1.0.0`. Title `Crossbearing Android 1.0.0`.
+3. Attach `release\crossbearing-1.0.0-debug.apk` and its `.sha256` file.
+4. Description: "Debug build. The cloud reading needs the device's App Check debug token to be registered in the project, so use the web app for cloud readings." Press **Publish release**.
 
-1. In Chrome open `chrome://flags/#optimization-guide-on-device-model`, set **Enabled BypassPerfRequirement**.
-2. Open `chrome://flags/#prompt-api-for-gemini-nano-multimodal-input`, set **Enabled**. Relaunch Chrome.
-3. Open `https://crossbearing-46ce2.web.app/probe.html`, press **Run the probe**, wait for the download, press **Download results**.
-4. The first time, App Check may refuse a localhost run. On the live site it should pass.
-5. Move the downloaded `crossbearing-probe.json` into `C:\Users\hp\Downloads\CROSSBEARING\findings\results\`.
+## 4. Make the repository public
 
-If the probe says `unavailable`, tell the agent. A borrowed machine is then needed for the device runs.
+GitHub > Settings > General > Danger Zone > Change visibility > Public. Check "Apache-2.0" shows in the About panel.
 
-## 5. Register the phone's App Check token (2 minutes). Unblocks: the phone's cloud reading
+## 5. Devpost
 
-The app is installed on the Galaxy A71 and signs in. It has no on-device model.
-
-1. Open https://console.firebase.google.com/project/crossbearing-46ce2/appcheck/apps
-2. On the **Android** app row, open the three dot menu > **Manage debug tokens** > **Add debug token**.
-3. Name `a71`, paste the token the agent gave you in chat (never commit it), **Save**.
-4. Say "token added".
-
-## 6. Real photographs and truth review (30 minutes). Unblocks: the headline number
-
-The 24 images added on 28 November carry a Google credential saying they were AI generated, so they are kept in `eval\generated\` as a labelled set and cannot count as photographs.
-
-1. Put **unedited camera originals** (not passed through any AI tool, even if dark or blurry) in `C:\Users\hp\Downloads\CROSSBEARING\eval\own\` and say "photos added". A dim or angled photo is a useful hard case. The aim is 24 or more; fewer is reported as it is.
-2. Double click `eval\review.html`. For each photo press **Y** (draft is right), **E** (fix it, then Save edit) or **S** (cannot read).
-3. Press **Download truth.jsonl**, move it into `eval\`, and say "truth ready". The agent commits it before any model reads a photo.
-
-## 7. Evaluation run (10 to 20 minutes, unattended). Needs 2, 4 and 6
-
-1. Open `https://crossbearing-46ce2.web.app/eval.html` in Chrome.
-2. Press 1, choose every photo (button 2) from `eval\photos` and `eval\own`, press 3, leave the tab in front.
-3. Press 4 and move the downloaded `run-*.json` into `C:\Users\hp\Downloads\CROSSBEARING\eval\runs\`. Say "run saved".
-
-## 8. One real voyage for the judge door (5 minutes). Needs 2 and 4
-
-On the live site: **Join a voyage > New voyage**, add 4 items, photograph their labels (turn Wi-Fi off for the first two, then on). Open **Ledger > Download this run as a record**. Move the file into the project folder and say "record saved". It replaces the hand-written sample on `/judge`, labelled as a recorded live run. Take a screenshot of the ledger and of Firebase console **App Check > APIs** while you are there.
-
-## 9. Video (30 to 45 minutes). Needs 3, 4 and 5
-
-`release\crossbearing-tour-draft.mp4` is a silent draft of the web tour. Script and shot list: `docs\VIDEO_SCRIPT.md`. Record the phone shots, read the script (or ask for captions only), keep it **under 3:00**, upload to YouTube as **Public**, send the link.
-
-## 10. Devpost (20 minutes)
-
-1. Join https://firebasehybridaihackathon.devpost.com, open the submission form, and paste the field names in chat so the text can be matched exactly.
-2. Copy from `SUBMISSION_DEVPOST.md`. Platform: **Web (Chrome)**; list Android too.
-3. Press **Submit** yourself. After that, do not change the deployed site.
+Open the submission form. Send the agent the field names if they differ from `SUBMISSION_DEVPOST.md`. Platform: **Web (Chrome)**; list Android too. Press **Submit** yourself. Do not change the deployed site afterwards.
 
 ## Optional
 
-- A quote from a serving officer or STCW instructor, with permission to name their role. Send the exact words. Nothing waits on this.
-- A signed release APK (the debug APK is the testable one; Play Integrity rejects sideloaded builds). Make your own key, with a password only you know:
-
-```powershell
-keytool -genkeypair -v -keystore C:\Users\hp\Downloads\CROSSBEARING\android\keystore\release.jks -alias crossbearing -keyalg RSA -keysize 2048 -validity 10000
-```
-
-Then add `release.storeFile`, `release.storePassword`, `release.keyAlias` and `release.keyPassword` to `android\local.properties` (never committed) and say so. Create the `keystore` folder first.
+- Unedited camera photographs of real labels in `eval\own\`, reviewed in `eval\review.html` before any model reads them. Useful only together with item 1.
+- A quote from a serving officer or STCW instructor, with permission to name their role.
+- After judging ends, delete the `a71` debug token in the Firebase console.

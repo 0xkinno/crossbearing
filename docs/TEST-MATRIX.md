@@ -12,7 +12,7 @@ All dates 2026. "Stub" means a stand-in device model and intercepted cloud reque
 | Web, service worker | n/a | n/a | offline reload | 27 Nov | pass |
 | SDK router, Chromium and Firefox | stub | intercepted | various | 27 Nov | 11 questions recorded |
 | Web, Chrome with Gemini Nano | real | real | | | NOT RUN |
-| Samsung Galaxy A71, Android 12, debug APK | unavailable, skipped and said so | NOT RUN until the debug token is registered | online | 28 Nov | pass: installs, opens, probe runs, sign in ok |
+| Samsung Galaxy A71, Android 12, debug APK | unavailable, skipped and said so | real, drawn label | online | 28 Nov | pass: sign in, cloud reading, start voyage, add item, open item. Camera capture and the background queue not yet exercised |
 | Android build and Kotlin core | n/a | n/a | n/a | 27 Nov | debug APK builds; shared vectors pass |
 | Firestore rules, emulator | n/a | n/a | n/a | 27 Nov | 16 tests pass |
 | Voyage sync, two devices, Auth and Firestore emulators | hand made | hand made | online | 27 Nov | pass, after fixing a counter race |

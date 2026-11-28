@@ -12,7 +12,7 @@
 | Laptop against Chrome's published requirements | i7-8650U, 4 cores, 15.4 GB RAM reported, Intel UHD 620 (1 GB), 71.9 GB free. Chrome asks for more than 4 GB of GPU memory, or 16 GB RAM with 4 cores. No model files in the Chrome profile folder. Source: https://developer.chrome.com/docs/ai/prompt-api | 28 Nov 2026 |
 | Laptop Gemini Nano with image input | no probe record yet; unlikely on the figures above | |
 | Galaxy S24 Ultra | not in Google's published device list for the Prompt API (Samsung entries start at the S25 line): https://developers.google.com/ml-kit/genai . Not tested | 28 Nov 2026 |
-| Phone model, Android version, `FirebaseAIOnDevice.checkStatus()` | Samsung SM-A715F (Galaxy A71), Android 12 (API 31), 5.4 GB RAM, no AICore package: `UNAVAILABLE`. Anonymous sign in ok | 28 Nov 2026 |
+| Phone model, Android version, `FirebaseAIOnDevice.checkStatus()` | Samsung SM-A715F (Galaxy A71), Android 12 (API 31), 5.4 GB RAM, no AICore package: `UNAVAILABLE`. Anonymous sign in ok. Cloud reading of a drawn label: 08/2028 read correctly in the cloud in 4.6 s, `inferenceSource` in_cloud | 28 Nov 2026 |
 | Free tier cloud model answers | `gemini-3.5-flash-lite` 2.2 to 3.0 s, `gemini-4-hydrogen` 3.0 to 5.4 s; `gemini-3.8-flash` 15.5 s once and over 30 s (`AbortError`) once | 27 Nov 2026 |
 | App Check token on hosted origin | issued | 27 Nov 2026 |
 | Anonymous Auth | signed in | 27 Nov 2026 |

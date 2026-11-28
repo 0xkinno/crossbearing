@@ -2,6 +2,15 @@
 
 The five role red team is defined on the **deployed** URL. The app is deployed; no full round has been run yet and none is claimed clean.
 
+## Round 1 on the deployed site and repository, 28 November 2026 (self, not the five role round)
+
+| # | Severity | Finding | State |
+|---|---|---|---|
+| A | high | The headline idea, two bearings, has no run with a real device model | open, `HUMAN_ONLY.md` item 1 |
+| B | medium | A judge installing the debug APK cannot take a cloud reading without a registered token | disclosed; web is the primary platform |
+| C | medium | The repository is private | open, `HUMAN_ONLY.md` item 4 |
+| D | low | All 14 routes answer; relative links in the main documents resolve | passed |
+
 ## Self review, 27 November 2026 (by the build agent)
 
 | # | Severity | Finding | State |

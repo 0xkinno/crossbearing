@@ -14,6 +14,9 @@ A navigator never trusts one bearing. A third officer with 40 hours before arriv
 ## What it does
 The officer photographs each safety label. Gemini Nano reads it on the phone at once, with no signal. When the link allows, Gemini in the cloud reads the same photo again. Code parses both verbatim strings and fixes a date only where month and meaning agree, then checks it against the arrival date and a sourced item rule. Disagreements and unreadable labels go back to the officer, who looks again, replaces what has expired, re-photographs the spare and exports a pre-arrival report with Paris MoU deficiency codes.
 
+## What has run
+Live on the web and on an Android phone: the cloud bearing with App Check, sign in, shared voyages. The on-device bearing is built and tested against a stand-in; no Gemini Nano reading has been recorded, because the hardware available does not meet the published requirements. Update this paragraph if a device run is made.
+
 ## How we built it (Firebase AI Logic)
 - `ONLY_ON_DEVICE` for the first bearing with a JSON constraint (`web/src/ai/bearings.ts`; Android `Bearings.kt` with `OnDeviceConfig`).
 - `ONLY_IN_CLOUD` for the second bearing with a response schema and a per request timeout, run from a queue (web) and WorkManager (Android).

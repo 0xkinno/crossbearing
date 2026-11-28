@@ -20,6 +20,8 @@
 
 - Android debug APK installed on a Galaxy A71: no on-device model there; sign in works. All GitHub Actions runs green from Tests #3 on.
 
+- Phone cloud reading verified; start voyage, add item and item screen work on the phone. All checks green: 158 unit, 17 emulator, 81 browser.
+
 ### In progress
 - Evaluation: six photos with draft truth; review page ready.
 
@@ -29,7 +31,7 @@ Gemini Nano probe (blocking rule not yet checked); phone; truth review and more 
 ### Self judge, 1 to 5
 | Criterion | Score | What holds it below 5 | Fixed by |
 |---|---|---|---|
-| Technological Implementation | 3 | no device model has read a label; no measured result | items 4, 5, 7 |
+| Technological Implementation | 3 | no device model has read a label, so the two bearing result does not exist | HUMAN_ONLY 1 |
 | Design | 4 | no recorded run or real photographs in the walk | item 8 |
 | Potential Impact | 3 | no practitioner quote, no measured result | items 6, 7, optional quote |
 | Quality of the Idea | 4 | the cross check is not yet shown to catch real errors | item 7 |
