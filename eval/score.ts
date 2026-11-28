@@ -120,7 +120,47 @@ export function split(truths: Truth[]): { dev: Truth[]; heldout: Truth[] } {
   return { dev: ordered.slice(0, cut), heldout: ordered.slice(cut) };
 }
 
-if (process.argv[1]?.endsWith("score.ts")) {
+/** One brain alone. Where no month can be known, abstaining is the right answer. */
+export function alone(truths: Truth[], rows: RunRow[], configuration: RunRow["configuration"]) {
+  const out = { configuration, photos: truths.length, correct: 0, wrong: 0, missed: 0, rightlyAbstained: 0, failedCalls: 0 };
+  const misses: { id: string; outcome: string; truth: string; read: string }[] = [];
+  for (const t of truths) {
+    const row = rows.find((r) => r.id === t.id && r.configuration === configuration);
+    if (!row || row.error) out.failedCalls++;
+    const verdict = judge(row, t);
+    const truth = t.readable ? `${t.y}-${t.m}` : "no knowable month";
+    const read = row?.reading?.printedText ?? row?.error ?? "";
+    if (verdict === "correct") out.correct++;
+    else if (verdict === "abstained" && !t.readable) out.rightlyAbstained++;
+    else {
+      if (verdict === "wrong") out.wrong++;
+      else out.missed++;
+      misses.push({ id: t.id, outcome: verdict, truth, read });
+    }
+  }
+  return { ...out, misses };
+}
+
+const truthFile = (p: string) => readFileSync(p, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l) as Truth);
+
+if (process.argv[1]?.endsWith("score.ts") && process.argv[2] === "generated") {
+  const runPath = process.argv[3]!;
+  const record = JSON.parse(readFileSync(runPath, "utf8")) as { rows: RunRow[]; ranAt: string; cloudModel: string; promptVersion: string };
+  const truths = truthFile("eval/generated/truth.jsonl");
+  const result = {
+    set: "generated images, not photographs",
+    run: runPath.replace(/\\/g, "/"),
+    ranAt: record.ranAt,
+    cloudModel: record.cloudModel,
+    promptVersion: record.promptVersion,
+    plain: alone(truths, record.rows, "cloud-plain"),
+    crossbearing: alone(truths, record.rows, "cloud-crossbearing"),
+    cost: cost(record.rows).filter((c) => c.calls > 0),
+  };
+  mkdirSync("eval/results", { recursive: true });
+  writeFileSync("eval/results/generated.json", JSON.stringify(result, null, 2) + "\n");
+  console.log(JSON.stringify(result, null, 2));
+} else if (process.argv[1]?.endsWith("score.ts")) {
   const [which, runPath] = process.argv.slice(2);
   if ((which !== "dev" && which !== "heldout") || !runPath || !existsSync("eval/truth.jsonl")) {
     console.error("usage: node eval/score.ts dev|heldout eval/runs/<file>.json  (needs eval/truth.jsonl)");

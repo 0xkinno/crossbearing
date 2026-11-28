@@ -51,14 +51,17 @@ el("prepare").addEventListener("click", async () => {
 
 el("run").addEventListener("click", async () => {
   const files = [...(el<HTMLInputElement>("files").files ?? [])].sort((a, b) => a.name.localeCompare(b.name));
+  // ?bearings=cloud measures the cloud reading alone, for a machine with no on-device model.
+  const cloudOnly = new URLSearchParams(location.search).get("bearings") === "cloud";
   const nano = (await deviceState()) === "available";
   if (!files.length) return say("Choose the photographs first.");
-  if (!nano || !start().cloud) return say(`Not ready. On-device model available: ${nano}. Firebase project in this build: ${start().cloud}.`);
+  if ((!nano && !cloudOnly) || !start().cloud) return say(`Not ready. On-device model available: ${nano}. Firebase project in this build: ${start().cloud}.`);
+  const chosen = cloudOnly ? CONFIGURATIONS.filter((c) => c.startsWith("cloud")) : CONFIGURATIONS;
   rows.length = 0;
   for (const [i, file] of files.entries()) {
     const jpeg = await toJpeg(file);
     const id = file.name.replace(/\.[a-z]+$/i, "");
-    for (const configuration of CONFIGURATIONS) {
+    for (const configuration of chosen) {
       say(`photo ${i + 1} of ${files.length}: ${id}, ${configuration}`);
       const t0 = performance.now();
       try {

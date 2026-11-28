@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cost, crossScore, judge, split, type RunRow, type Truth } from "../score.ts";
+import { alone, cost, crossScore, judge, split, type RunRow, type Truth } from "../score.ts";
 
 const truth = (id: string, m: number, readable = true): Truth => ({
   id, file: `${id}.jpg`, sha256: id, itemClass: "pyrotechnic", printedText: "", role: "expiry", y: readable ? 2028 : null, m: readable ? m : null, readable, reviewedAt: "test",
@@ -39,5 +39,12 @@ describe("scoring both directions", () => {
     const parts = split(truths);
     expect(parts.dev.map((t) => t.id)).toEqual(["a", "b"]);
     expect(parts.heldout).toHaveLength(4);
+  });
+  it("counts an abstention as right only where no month can be known", () => {
+    const a = alone(truths, rows, "cloud-crossbearing");
+    expect(a).toMatchObject({ correct: 2, wrong: 2, missed: 1, rightlyAbstained: 1, failedCalls: 0 });
+    const b = alone([truth("z", 1, false)], [row("z", "cloud-plain", "")], "cloud-plain");
+    expect(b).toMatchObject({ rightlyAbstained: 1, wrong: 0, missed: 0 });
+    expect(alone([truth("q", 1)], [], "cloud-plain")).toMatchObject({ missed: 1, failedCalls: 1 });
   });
 });
