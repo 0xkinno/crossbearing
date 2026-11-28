@@ -54,6 +54,77 @@ export function Headline() {
   );
 }
 
+/** One brain, two instructions, on generated images. It is not the two bearing headline. */
+export function Generated() {
+  const g = F.generated;
+  if (!g) return null;
+  const rows = [
+    ["Month and year read correctly", g.plain.correct, g.crossbearing.correct],
+    ["Wrong date", g.plain.wrong, g.crossbearing.wrong],
+    ["Answer code could not use", g.plain.missed, g.crossbearing.missed],
+    ["Rightly sent back, month cannot be known", g.plain.rightlyAbstained, g.crossbearing.rightlyAbstained],
+  ] as const;
+  return (
+    <>
+      <div className="tablewrap" data-testid="generated">
+        <table>
+          <thead>
+            <tr>
+              <th>{g.photos} generated label images</th>
+              <th>Plain question</th>
+              <th>Crossbearing instruction</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map(([name, a, b]) => (
+              <tr key={name}>
+                <th scope="row">{name}</th>
+                <td className="big">{a}</td>
+                <td className="big">{b}</td>
+              </tr>
+            ))}
+            <tr>
+              <th scope="row">Median time</th>
+              <td>{(g.plain.medianMs / 1000).toFixed(1)} s</td>
+              <td>{(g.crossbearing.medianMs / 1000).toFixed(1)} s</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p className="micro">
+        Cloud reading only, {g.model}, {g.on}. Images made by a generator, not photographs. Truth registered before the run.
+      </p>
+    </>
+  );
+}
+
+function Gallery() {
+  const g = F.generated;
+  if (!g) return null;
+  return (
+    <ul className="gallery">
+      {g.items.map((i) => (
+        <li key={i.id} className="card">
+          <img src={`/generated/${i.id}.jpg`} width={800} height={436} loading="lazy" alt={`Generated label image: ${i.note}`} />
+          <p className="micro">{i.note}</p>
+          <dl>
+            <dt>Printed</dt>
+            <dd className="mono">{i.printed}</dd>
+            <dt>Plain question</dt>
+            <dd>
+              <span className="mono">{i.plain || "nothing"}</span> <em className={`v-${i.plainVerdict.split(" ")[0]}`}>{i.plainVerdict}</em>
+            </dd>
+            <dt>Crossbearing</dt>
+            <dd>
+              <span className="mono">{i.ours || "nothing"}</span> <em className={`v-${i.oursVerdict.split(" ")[0]}`}>{i.oursVerdict}</em>
+            </dd>
+          </dl>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default function Proof() {
   const [totals, setTotals] = useState<Totals | null>(null);
   useEffect(() => watchTotals(setTotals), []);
@@ -63,6 +134,16 @@ export default function Proof() {
       <h1>What was measured, and what was not.</h1>
       <h2>Headline</h2>
       <Headline />
+
+      <h2>The instruction, measured on generated images</h2>
+      <p>
+        The same cloud model read the same images twice: once with a plain question, once with the instruction this app uses. Code parsed both. This measures how the reading is asked, with one brain. It does not measure two bearings.
+      </p>
+      <Generated />
+      <details>
+        <summary className="button ghost">Show every image and both answers</summary>
+        <Gallery />
+      </details>
 
       <h2>Run live on the deployed app</h2>
       <p>

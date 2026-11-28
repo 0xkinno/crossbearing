@@ -1,0 +1,920 @@
+{
+  "ranAt": "2026-11-28T04:48:32.574Z",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Claude/6.28899.6 Chrome/156.0.8078.100 Safari/537.36 MSIX",
+  "cloudModel": "gemini-3.5-flash-lite",
+  "promptVersion": "666048ad",
+  "rows": [
+    {
+      "id": "Extinguisher_1",
+      "configuration": "cloud-plain",
+      "reading": {
+        "printedText": "FIRE EXTINGUISHER SERVICE RECORD ANNUAL INSPECTION HOME SAFE",
+        "role": "unknown",
+        "itemGuess": "Fire extinguisher inspection label",
+        "readable": true
+      },
+      "raw": "```json\n{\n  \"printedText\": \"FIRE EXTINGUISHER SERVICE RECORD ANNUAL INSPECTION HOME SAFETY CHECK\\n\\nNEXT SERVICE: 14 MAR 2027\\n\\nDATE INSPECTED: 14 MAR 2026\\nINSPECTOR: J. MILLER\\nCOMPANY: SAFEGUARD FIRE SYSTEMS\",\n  \"role\": \"Fire Extinguisher Service Record\",\n  \"itemGuess\": \"Fire extinguisher inspection label\",\n  \"readable\": true\n}\n```",
+      "source": "in_cloud",
+      "ms": 5875,
+      "bytesSent": 98088,
+      "tokens": {
+        "input": 1108,
+        "output": 110
+      },
+      "photoSha256": "56d7b7b1eabeab263c0f9426851db53ca2e26e2fd32c65be1178fecd44577b9b"
+    },
+    {
+      "id": "Extinguisher_1",
+      "configuration": "cloud-crossbearing",
+      "reading": {
+        "printedText": "14 MAR 2027",
+        "role": "next_service",
+        "itemGuess": "fire extinguisher",
+        "readable": true
+      },
+      "raw": "{\n  \"printedText\": \"14 MAR 2027\",\n  \"role\": \"next_service\",\n  \"itemGuess\": \"fire extinguisher\",\n  \"readable\": true\n}",
+      "source": "in_cloud",
+      "ms": 1405,
+      "bytesSent": 98088,
+      "tokens": {
+        "input": 1299,
+        "output": 45
+      },
+      "photoSha256": "56d7b7b1eabeab263c0f9426851db53ca2e26e2fd32c65be1178fecd44577b9b"
+    },
+    {
+      "id": "Extinguisher_2",
+      "configuration": "cloud-plain",
+      "reading": {
+        "printedText": "HOTEL FIRE SAFETY - INSPECTION RECORD\nANNUAL MAINTENANCE\nPRO",
+        "role": "unknown",
+        "itemGuess": "fire extinguisher inspection tag",
+        "readable": true
+      },
+      "raw": "```json\n{\n  \"printedText\": \"HOTEL FIRE SAFETY - INSPECTION RECORD\\nANNUAL MAINTENANCE\\nPROPERTY MANAGEMENT GROUP\\nNEXT SERVICE: 30 APR 2027\\nLAST INSPECTED: 30 APR 2026\\nINSPECTOR: A. CHEN\\nCOMPANY: PREMIER SAFETY SERVICES\",\n  \"role\": \"inspection record tag\",\n  \"itemGuess\": \"fire extinguisher inspection tag\",\n  \"readable\": true\n}\n```",
+      "source": "in_cloud",
+      "ms": 2604,
+      "bytesSent": 109111,
+      "tokens": {
+        "input": 1108,
+        "output": 109
+      },
+      "photoSha256": "b11b8efeb538358b1f1c3bba55efc55a920692a9e208bbe3b92e14010d2efe65"
+    },
+    {
+      "id": "Extinguisher_2",
+      "configuration": "cloud-crossbearing",
+      "reading": {
+        "printedText": "30 APR 2027",
+        "role": "next_service",
+        "itemGuess": "fire extinguisher",
+        "readable": true
+      },
+      "raw": "{\n  \"printedText\": \"30 APR 2027\",\n  \"role\": \"next_service\",\n  \"itemGuess\": \"fire extinguisher\",\n  \"readable\": true\n}",
+      "source": "in_cloud",
+      "ms": 1321,
+      "bytesSent": 109111,
+      "tokens": {
+        "input": 1299,
+        "output": 45
+      },
+      "photoSha256": "b11b8efeb538358b1f1c3bba55efc55a920692a9e208bbe3b92e14010d2efe65"
+    },
+    {
+      "id": "Extinguisher_3",
+      "configuration": "cloud-plain",
+      "reading": {
+        "printedText": "FIRE EXTINGUISHER INSPECTION RECORD\nST. MATTHEW'S CHURCH, ES",
+        "role": "unknown",
+        "itemGuess": "Fire extinguisher inspection tag attache",
+        "readable": true
+      },
+      "raw": "```json\n{\n  \"printedText\": \"FIRE EXTINGUISHER INSPECTION RECORD\\nST. MATTHEW'S CHURCH, EST. 1954\\nNEXT INSPECTION: 22 JUN 2027\\nLAST INSPECTED: 22 JUN 2026\\nINSPECTOR: D. A. MACKAY\\nCOMPANY: CHURCH SAFETY SOLUTIONS\\nJAN\\nFEB\\nMAR\\nAPR\\nMAY\\nJUN\\nJUL\\nAUG\\nSEP\\nOCT\\nNOV\\nDEC\",\n  \"role\": \"Fire Extinguisher Inspection Record Tag\",\n  \"itemGuess\": \"Fire extinguisher inspection tag attached to a red fire extinguisher\",\n  \"readable\": true\n}\n```",
+      "source": "in_cloud",
+      "ms": 1818,
+      "bytesSent": 104488,
+      "tokens": {
+        "input": 1108,
+        "output": 166
+      },
+      "photoSha256": "40e452786a228a5f5badb5b595e3d0e59451a1f130a265c42daa50f0bcf31285"
+    },
+    {
+      "id": "Extinguisher_3",
+      "configuration": "cloud-crossbearing",
+      "reading": {
+        "printedText": "22 JUN 2027",
+        "role": "next_service",
+        "itemGuess": "fire extinguisher inspection tag",
+        "readable": true
+      },
+      "raw": "{\n  \"printedText\": \"22 JUN 2027\",\n  \"role\": \"next_service\",\n  \"itemGuess\": \"fire extinguisher inspection tag\",\n  \"readable\": true\n}",
+      "source": "in_cloud",
+      "ms": 1529,
+      "bytesSent": 104488,
+      "tokens": {
+        "input": 1299,
+        "output": 48
+      },
+      "photoSha256": "40e452786a228a5f5badb5b595e3d0e59451a1f130a265c42daa50f0bcf31285"
+    },
+    {
+      "id": "Extinguisher_4",
+      "configuration": "cloud-plain",
+      "reading": {
+        "printedText": "AUTOMOTIVE FIRE EXTINGUISHER - SERVICE RECORD\nVEHICLE SAFETY",
+        "role": "unknown",
+        "itemGuess": "Automotive fire extinguisher",
+        "readable": true
+      },
+      "raw": "```json\n{\n  \"printedText\": \"AUTOMOTIVE FIRE EXTINGUISHER - SERVICE RECORD\\nVEHICLE SAFETY COMPLIANCE\\nSERVICE DUE: 17 MAY 2027\\nLAST INSPECTED: 17 MAY 2026\\nINSPECTOR: A. KHAN\\nCOMPANY: ROADSAFE VEHICLE SOLUTIONS\",\n  \"role\": \"Service and compliance label for a fire extinguisher\",\n  \"itemGuess\": \"Automotive fire extinguisher\",\n  \"readable\": true\n}\n```",
+      "source": "in_cloud",
+      "ms": 3480,
+      "bytesSent": 104008,
+      "tokens": {
+        "input": 1108,
+        "output": 117
+      },
+      "photoSha256": "127f51c5879795b9a06a994ef332c809a53c1c58f59ce4a21b0156821f215e75"
+    },
+    {
+      "id": "Extinguisher_4",
+      "configuration": "cloud-crossbearing",
+      "reading": {
+        "printedText": "17 MAY 2027",
+        "role": "next_service",
+        "itemGuess": "fire extinguisher",
+        "readable": true
+      },
+      "raw": "{\n  \"printedText\": \"17 MAY 2027\",\n  \"role\": \"next_service\",\n  \"itemGuess\": \"fire extinguisher\",\n  \"readable\": true\n}",
+      "source": "in_cloud",
+      "ms": 1422,
+      "bytesSent": 104008,
+      "tokens": {
+        "input": 1299,
+        "output": 45
+      },
+      "photoSha256": "127f51c5879795b9a06a994ef332c809a53c1c58f59ce4a21b0156821f215e75"
+    },
+    {
+      "id": "Extinguisher_5",
+      "configuration": "cloud-plain",
+      "reading": {
+        "printedText": "FILL STATION FIRE SAFETY - SERVICE RECORD\nEXPIRY DATE: 12 DE",
+        "role": "unknown",
+        "itemGuess": "fire extinguisher service tag",
+        "readable": true
+      },
+      "raw": "```json\n{\n  \"printedText\": \"FILL STATION FIRE SAFETY - SERVICE RECORD\\nEXPIRY DATE: 12 DEC 2026\\nLAST SERVICED: 12 DEC 2025\\nINSPECTOR: R. KHAN\\nCOMPANY: PETRO-SAFE SOLUTIONS\",\n  \"role\": \"inspection record tag\",\n  \"itemGuess\": \"fire extinguisher service tag\",\n  \"readable\": true\n}\n```",
+      "source": "in_cloud",
+      "ms": 1788,
+      "bytesSent": 101646,
+      "tokens": {
+        "input": 1108,
+        "output": 101
+      },
+      "photoSha256": "03483c5d2ae666fed8839bfff164e1e2c3f4939fbf2095c9c9c9c5323756b369"
+    },
+    {
+      "id": "Extinguisher_5",
+      "configuration": "cloud-crossbearing",
+      "reading": {
+        "printedText": "12 DEC 2026",
+        "role": "expiry",
+        "itemGuess": "fire extinguisher tag",
+        "readable": true
+      },
+      "raw": "{\n  \"printedText\": \"12 DEC 2026\",\n  \"role\": \"expiry\",\n  \"itemGuess\": \"fire extinguisher tag\",\n  \"readable\": true\n}",
+      "source": "in_cloud",
+      "ms": 1414,
+      "bytesSent": 101646,
+      "tokens": {
+        "input": 1299,
+        "output": 44
+      },
+      "photoSha256": "03483c5d2ae666fed8839bfff164e1e2c3f4939fbf2095c9c9c9c5323756b369"
+    },
+    {
+      "id": "Extinguisher_6",
+      "configuration": "cloud-plain",
+      "reading": {
+        "printedText": "SCHOOL FIRE SAFETY - SERVICE RECORD\nANNUAL INSPECTION\nCAMPUS",
+        "role": "unknown",
+        "itemGuess": "Fire extinguisher",
+        "readable": true
+      },
+      "raw": "```json\n{\n  \"printedText\": \"SCHOOL FIRE SAFETY - SERVICE RECORD\\nANNUAL INSPECTION\\nCAMPUS FACILITY CHECK\\nSERVICE DUE: 05 FEB 2027\\nLAST INSPECTED: 05 FEB 2026\\nINSPECTOR: J. ANDREWS\\nCOMPANY: ACME FIRE & SAFETY INC.\",\n  \"role\": \"Fire Extinguisher Service Record Label\",\n  \"itemGuess\": \"Fire extinguisher\",\n  \"readable\": true\n}\n```",
+      "source": "in_cloud",
+      "ms": 2039,
+      "bytesSent": 107485,
+      "tokens": {
+        "input": 1108,
+        "output": 117
+      },
+      "photoSha256": "aba0a317655dc8c97c06e51a8314043a6484b768895a6ff1f7ffe8022b2f6301"
+    },
+    {
+      "id": "Extinguisher_6",
+      "configuration": "cloud-crossbearing",
+      "reading": {
+        "printedText": "05 FEB 2027",
+        "role": "next_service",
+        "itemGuess": "fire extinguisher",
+        "readable": true
+      },
+      "raw": "{\n  \"printedText\": \"05 FEB 2027\",\n  \"role\": \"next_service\",\n  \"itemGuess\": \"fire extinguisher\",\n  \"readable\": true\n}",
+      "source": "in_cloud",
+      "ms": 1421,
+      "bytesSent": 107485,
+      "tokens": {
+        "input": 1299,
+        "output": 46
+      },
+      "photoSha256": "aba0a317655dc8c97c06e51a8314043a6484b768895a6ff1f7ffe8022b2f6301"
+    },
+    {
+      "id": "Extinguisher_7",
+      "configuration": "cloud-plain",
+      "reading": {
+        "printedText": "FIRE EXTINGUISHER SERVICE RECORD\nANNUAL INSPECTION\nHOME SAFE",
+        "role": "unknown",
+        "itemGuess": "fire extinguisher maintenance tag",
+        "readable": true
+      },
+      "raw": "```json\n{\n  \"printedText\": \"FIRE EXTINGUISHER SERVICE RECORD\\nANNUAL INSPECTION\\nHOME SAFETY CHECK\\nSERVICED: 08/10/2026\",\n  \"role\": \"inspection record tag\",\n  \"itemGuess\": \"fire extinguisher maintenance tag\",\n  \"readable\": true\n}\n```",
+      "source": "in_cloud",
+      "ms": 1664,
+      "bytesSent": 90398,
+      "tokens": {
+        "input": 1108,
+        "output": 79
+      },
+      "photoSha256": "414315994a1cfe6ce449eb0ac78bf6f136466a50f8019ed9a5eef89e2423e4a4"
+    },
+    {
+      "id": "Extinguisher_7",
+      "configuration": "cloud-crossbearing",
+      "reading": {
+        "printedText": "08/10/2026",
+        "role": "unknown",
+        "itemGuess": "fire extinguisher",
+        "readable": true
+      },
+      "raw": "{\n  \"printedText\": \"08/10/2026\",\n  \"role\": \"unknown\",\n  \"itemGuess\": \"fire extinguisher\",\n  \"readable\": true\n}",
+      "source": "in_cloud",
+      "ms": 4033,
+      "bytesSent": 90398,
+      "tokens": {
+        "input": 1299,
+        "output": 45
+      },
+      "photoSha256": "414315994a1cfe6ce449eb0ac78bf6f136466a50f8019ed9a5eef89e2423e4a4"
+    },
+    {
+      "id": "Extinguisher_8",
+      "configuration": "cloud-plain",
+      "reading": {
+        "printedText": "FIRE EXTINGUISHER MAINTENANCE RECORD\nBANK SECURITY SYSTEMS C",
+        "role": "unknown",
+        "itemGuess": "fire extinguisher maintenance tag",
+        "readable": true
+      },
+      "raw": "```json\n{\n  \"printedText\": \"FIRE EXTINGUISHER MAINTENANCE RECORD\\nBANK SECURITY SYSTEMS CORP. - Est. 1970\\nLAST SERVICED: 19 SEP 2026\\nNEXT SERVICE DUE: SEP 2027\\nINSPECTOR ID: 472\\nLOCATION: BRANCH 03 - LOBBY\",\n  \"role\": \"maintenance record tag\",\n  \"itemGuess\": \"fire extinguisher maintenance tag\",\n  \"readable\": true\n}\n```",
+      "source": "in_cloud",
+      "ms": 1852,
+      "bytesSent": 101772,
+      "tokens": {
+        "input": 1108,
+        "output": 117
+      },
+      "photoSha256": "ef096341b3db6b26b1e059fc336b28396b9f8055ae88bd602beffc600e539824"
+    },
+    {
+      "id": "Extinguisher_8",
+      "configuration": "cloud-crossbearing",
+      "reading": {
+        "printedText": "SEP 2027",
+        "role": "next_service",
+        "itemGuess": "fire extinguisher",
+        "readable": true
+      },
+      "raw": "{\n  \"printedText\": \"SEP 2027\",\n  \"role\": \"next_service\",\n  \"itemGuess\": \"fire extinguisher\",\n  \"readable\": true\n}",
+      "source": "in_cloud",
+      "ms": 1441,
+      "bytesSent": 101772,
+      "tokens": {
+        "input": 1299,
+        "output": 43
+      },
+      "photoSha256": "ef096341b3db6b26b1e059fc336b28396b9f8055ae88bd602beffc600e539824"
+    },
+    {
+      "id": "Gas_Cylinder_1",
+      "configuration": "cloud-plain",
+      "reading": {
+        "printedText": "GAS CYLINDER INSPECTION RECORD\nCERTIFIED DATE: 11/2025\nNEXT ",
+        "role": "unknown",
+        "itemGuess": "Gas cylinder inspection label",
+        "readable": true
+      },
+      "raw": "```json\n{\n  \"printedText\": \"GAS CYLINDER INSPECTION RECORD\\nCERTIFIED DATE: 11/2025\\nNEXT TEST: 11/2027\\nINSPECTOR ID: 87A\\nLOCATION: PLANT 4\",\n  \"role\": \"inspection record label for a gas cylinder\",\n  \"itemGuess\": \"Gas cylinder inspection label\",\n  \"readable\": true\n}\n```",
+      "source": "in_cloud",
+      "ms": 1820,
+      "bytesSent": 106907,
+      "tokens": {
+        "input": 1108,
+        "output": 100
+      },
+      "photoSha256": "68a41d45d43140df8cd6d1739361e677666793be5cdd5fd4940878e6317c3fba"
+    },
+    {
+      "id": "Gas_Cylinder_1",
+      "configuration": "cloud-crossbearing",
+      "reading": {
+        "printedText": "11/2027",
+        "role": "next_service",
+        "itemGuess": "gas cylinder",
+        "readable": true
+      },
+      "raw": "{\n  \"printedText\": \"11/2027\",\n  \"role\": \"next_service\",\n  \"itemGuess\": \"gas cylinder\",\n  \"readable\": true\n}",
+      "source": "in_cloud",
+      "ms": 1365,
+      "bytesSent": 106907,
+      "tokens": {
+        "input": 1299,
+        "output": 44
+      },
+      "photoSha256": "68a41d45d43140df8cd6d1739361e677666793be5cdd5fd4940878e6317c3fba"
+    },
+    {
+      "id": "Gas_Cylinder_2",
+      "configuration": "cloud-plain",
+      "reading": {
+        "printedText": "RETEST DATE: 09/2028",
+        "role": "unknown",
+        "itemGuess": "Gas cylinder",
+        "readable": true
+      },
+      "raw": "```json\n{\n  \"printedText\": \"RETEST DATE: 09/2028\",\n  \"role\": \"Indicates when the gas cylinder must be retested for safety certification.\",\n  \"itemGuess\": \"Gas cylinder\",\n  \"readable\": true\n}\n```",
+      "source": "in_cloud",
+      "ms": 2174,
+      "bytesSent": 114823,
+      "tokens": {
+        "input": 1108,
+        "output": 64
+      },
+      "photoSha256": "dce6a08b5b9444a0c43857a7da4345cf580a3f5c0a6386502169e66a85dca61c"
+    },
+    {
+      "id": "Gas_Cylinder_2",
+      "configuration": "cloud-crossbearing",
+      "reading": {
+        "printedText": "RETEST DATE: 09/2028",
+        "role": "hydro_test",
+        "itemGuess": "gas cylinder",
+        "readable": true
+      },
+      "raw": "{\n  \"printedText\": \"RETEST DATE: 09/2028\",\n  \"role\": \"hydro_test\",\n  \"itemGuess\": \"gas cylinder\",\n  \"readable\": true\n}",
+      "source": "in_cloud",
+      "ms": 1355,
+      "bytesSent": 114823,
+      "tokens": {
+        "input": 1299,
+        "output": 49
+      },
+      "photoSha256": "dce6a08b5b9444a0c43857a7da4345cf580a3f5c0a6386502169e66a85dca61c"
+    },
+    {
+      "id": "Gas_Cylinder_3",
+      "configuration": "cloud-plain",
+      "reading": {
+        "printedText": "TESTED: 06/2025",
+        "role": "unknown",
+        "itemGuess": "Compressed gas cylinder / Gas tank",
+        "readable": true
+      },
+      "raw": "```json\n{\n  \"printedText\": \"TESTED: 06/2025\",\n  \"role\": \"Indicates the date when the compressed gas cylinder was last tested and inspected.\",\n  \"itemGuess\": \"Compressed gas cylinder / Gas tank\",\n  \"readable\": true\n}\n```",
+      "source": "in_cloud",
+      "ms": 1647,
+      "bytesSent": 113599,
+      "tokens": {
+        "input": 1108,
+        "output": 68
+      },
+      "photoSha256": "9d9de0044ab0b15bdd94cbfc619ccf08f94e7e5889bb86d585d96c579ecb8ad5"
+    },
+    {
+      "id": "Gas_Cylinder_3",
+      "configuration": "cloud-crossbearing",
+      "reading": {
+        "printedText": "TESTED: 06/2025",
+        "role": "hydro_test",
+        "itemGuess": "gas cylinder",
+        "readable": true
+      },
+      "raw": "{\n  \"printedText\": \"TESTED: 06/2025\",\n  \"role\": \"hydro_test\",\n  \"itemGuess\": \"gas cylinder\",\n  \"readable\": true\n}",
+      "source": "in_cloud",
+      "ms": 1400,
+      "bytesSent": 113599,
+      "tokens": {
+        "input": 1299,
+        "output": 48
+      },
+      "photoSha256": "9d9de0044ab0b15bdd94cbfc619ccf08f94e7e5889bb86d585d96c579ecb8ad5"
+    },
+    {
+      "id": "Gas_Cylinder_4",
+      "configuration": "cloud-plain",
+      "reading": {
+        "printedText": "GAS CYLINDER TEST RECORD\nINSPECTION: ANNUAL\nCERTIFIED DATE: ",
+        "role": "unknown",
+        "itemGuess": "gas cylinder",
+        "readable": true
+      },
+      "raw": "```json\n{\n  \"printedText\": \"GAS CYLINDER TEST RECORD\\nINSPECTION: ANNUAL\\nCERTIFIED DATE: 18 MAR 2026\\nNEXT DUE: 18 MAR 2027\\nINSPECTOR: K. LEE\\nTESTED 2026 TESTED\",\n  \"role\": \"certification label\",\n  \"itemGuess\": \"gas cylinder\",\n  \"readable\": true\n}\n```",
+      "source": "in_cloud",
+      "ms": 2912,
+      "bytesSent": 113460,
+      "tokens": {
+        "input": 1108,
+        "output": 103
+      },
+      "photoSha256": "6f89a57ff3cc169257e38374e56ee3a4e251c8b77a1ee6fe559ef7fdb1f4a445"
+    },
+    {
+      "id": "Gas_Cylinder_4",
+      "configuration": "cloud-crossbearing",
+      "reading": {
+        "printedText": "18 MAR 2027",
+        "role": "next_service",
+        "itemGuess": "gas cylinder",
+        "readable": true
+      },
+      "raw": "{\n  \"printedText\": \"18 MAR 2027\",\n  \"role\": \"next_service\",\n  \"itemGuess\": \"gas cylinder\",\n  \"readable\": true\n}",
+      "source": "in_cloud",
+      "ms": 1214,
+      "bytesSent": 113460,
+      "tokens": {
+        "input": 1299,
+        "output": 45
+      },
+      "photoSha256": "6f89a57ff3cc169257e38374e56ee3a4e251c8b77a1ee6fe559ef7fdb1f4a445"
+    },
+    {
+      "id": "Life_jacket",
+      "configuration": "cloud-plain",
+      "reading": {
+        "printedText": "BATTERY\nEXPIRES: 08/2028\nLIFEJACKET LIGHT - MODEL LL-300\nUSC",
+        "role": "unknown",
+        "itemGuess": "lifejacket light battery",
+        "readable": true
+      },
+      "raw": "```json\n{\n  \"printedText\": \"BATTERY\\nEXPIRES: 08/2028\\nLIFEJACKET LIGHT - MODEL LL-300\\nUSCG APPROVAL NO: 161.112/43/0\\nSOLAS COMPLIANT\",\n  \"role\": \"expiration date and specification label\",\n  \"itemGuess\": \"lifejacket light battery\",\n  \"readable\": true\n}\n```",
+      "source": "in_cloud",
+      "ms": 1719,
+      "bytesSent": 123104,
+      "tokens": {
+        "input": 1108,
+        "output": 103
+      },
+      "photoSha256": "b6a976803bce8668f1b65bc65aee968da1bd3d856d08b7f82a9ab7fe5bd8dc75"
+    },
+    {
+      "id": "Life_jacket",
+      "configuration": "cloud-crossbearing",
+      "reading": {
+        "printedText": "08/2028",
+        "role": "expiry",
+        "itemGuess": "lifejacket light battery",
+        "readable": true
+      },
+      "raw": "{\n  \"printedText\": \"08/2028\",\n  \"role\": \"expiry\",\n  \"itemGuess\": \"lifejacket light battery\",\n  \"readable\": true\n}",
+      "source": "in_cloud",
+      "ms": 1533,
+      "bytesSent": 123104,
+      "tokens": {
+        "input": 1299,
+        "output": 44
+      },
+      "photoSha256": "b6a976803bce8668f1b65bc65aee968da1bd3d856d08b7f82a9ab7fe5bd8dc75"
+    },
+    {
+      "id": "med_bottle",
+      "configuration": "cloud-plain",
+      "reading": {
+        "printedText": "ANTISEPTIC SOLUTION\nSTERILE - FOR EXTERNAL USE\n\nEXPIRY: 15 J",
+        "role": "unknown",
+        "itemGuess": "Antiseptic solution bottle",
+        "readable": true
+      },
+      "raw": "```json\n{\n  \"printedText\": \"ANTISEPTIC SOLUTION\\nSTERILE - FOR EXTERNAL USE\\n\\nEXPIRY: 15 JAN 2027\\n\\nLOT: 998877\\nCONTENTS: 50ml\",\n  \"role\": \"expiry date and product label\",\n  \"itemGuess\": \"Antiseptic solution bottle\",\n  \"readable\": true\n}\n```",
+      "source": "in_cloud",
+      "ms": 1710,
+      "bytesSent": 88229,
+      "tokens": {
+        "input": 1108,
+        "output": 98
+      },
+      "photoSha256": "dab5254453cc06349fa6af6983e5f9c809b069f3d9d7c7ce40e64327c5138521"
+    },
+    {
+      "id": "med_bottle",
+      "configuration": "cloud-crossbearing",
+      "reading": {
+        "printedText": "15 JAN 2027",
+        "role": "expiry",
+        "itemGuess": "antiseptic solution",
+        "readable": true
+      },
+      "raw": "{\n  \"printedText\": \"15 JAN 2027\",\n  \"role\": \"expiry\",\n  \"itemGuess\": \"antiseptic solution\",\n  \"readable\": true\n}",
+      "source": "in_cloud",
+      "ms": 1363,
+      "bytesSent": 88229,
+      "tokens": {
+        "input": 1299,
+        "output": 45
+      },
+      "photoSha256": "dab5254453cc06349fa6af6983e5f9c809b069f3d9d7c7ce40e64327c5138521"
+    },
+    {
+      "id": "Med_kit_2",
+      "configuration": "cloud-plain",
+      "reading": {
+        "printedText": "MARINE DISTRESS FLARE\nRED HANDHELD\nEXPIRY: 11/2027\nLOT: 1948",
+        "role": "unknown",
+        "itemGuess": "Marine distress flare (red handheld)",
+        "readable": true
+      },
+      "raw": "```json\n{\n  \"printedText\": \"MARINE DISTRESS FLARE\\nRED HANDHELD\\nEXPIRY: 11/2027\\nLOT: 19483\\nUSCG APPROVAL NO: 160.021/55/0\\nSOLAS 74/88\\nINSTRUCTIONS:\\nREMOVE CAP. PULL TAB. C\\n\",\n  \"role\": \"safety/regulatory information label\",\n  \"itemGuess\": \"Marine distress flare (red handheld)\",\n  \"readable\": true\n}\n```",
+      "source": "in_cloud",
+      "ms": 1877,
+      "bytesSent": 110766,
+      "tokens": {
+        "input": 1108,
+        "output": 129
+      },
+      "photoSha256": "be89f274db6b8e773b576d7d951d473fe13ed28f2c82d2c7e1d536e84b7a63d0"
+    },
+    {
+      "id": "Med_kit_2",
+      "configuration": "cloud-crossbearing",
+      "reading": {
+        "printedText": "11/2027",
+        "role": "expiry",
+        "itemGuess": "marine distress flare",
+        "readable": true
+      },
+      "raw": "{\n  \"printedText\": \"11/2027\",\n  \"role\": \"expiry\",\n  \"itemGuess\": \"marine distress flare\",\n  \"readable\": true\n}",
+      "source": "in_cloud",
+      "ms": 1583,
+      "bytesSent": 110766,
+      "tokens": {
+        "input": 1299,
+        "output": 43
+      },
+      "photoSha256": "be89f274db6b8e773b576d7d951d473fe13ed28f2c82d2c7e1d536e84b7a63d0"
+    },
+    {
+      "id": "Med_kit",
+      "configuration": "cloud-plain",
+      "reading": {
+        "printedText": "STERILE WOUND DRESSING\nLOT: 24567\nMFG: 06/2025\nEXP: 06/2027",
+        "role": "expiry",
+        "itemGuess": "First aid sterile wound dressing",
+        "readable": true
+      },
+      "raw": "```json\n{\n  \"printedText\": \"STERILE WOUND DRESSING\\nLOT: 24567\\nMFG: 06/2025\\nEXP: 06/2027\",\n  \"role\": \"expiry\",\n  \"itemGuess\": \"First aid sterile wound dressing\",\n  \"readable\": true\n}\n```",
+      "source": "in_cloud",
+      "ms": 1540,
+      "bytesSent": 92080,
+      "tokens": {
+        "input": 1108,
+        "output": 85
+      },
+      "photoSha256": "c021e2570cee34ab387edf386391a6508e67645e59d947e252e7d8e51e2fd665"
+    },
+    {
+      "id": "Med_kit",
+      "configuration": "cloud-crossbearing",
+      "reading": {
+        "printedText": "06/2027",
+        "role": "expiry",
+        "itemGuess": "sterile wound dressing",
+        "readable": true
+      },
+      "raw": "{\n  \"printedText\": \"06/2027\",\n  \"role\": \"expiry\",\n  \"itemGuess\": \"sterile wound dressing\",\n  \"readable\": true\n}",
+      "source": "in_cloud",
+      "ms": 1263,
+      "bytesSent": 92080,
+      "tokens": {
+        "input": 1299,
+        "output": 43
+      },
+      "photoSha256": "c021e2570cee34ab387edf386391a6508e67645e59d947e252e7d8e51e2fd665"
+    },
+    {
+      "id": "Safety_1",
+      "configuration": "cloud-plain",
+      "reading": {
+        "printedText": "MARINE DISTRESS SIGNALS -\nPACK TYPE A\nUSE BEFORE: 03/2029\n\nL",
+        "role": "unknown",
+        "itemGuess": "Marine distress signals / flares contain",
+        "readable": true
+      },
+      "raw": "```json\n{\n  \"printedText\": \"MARINE DISTRESS SIGNALS -\\nPACK TYPE A\\nUSE BEFORE: 03/2029\\n\\nLOT NO: P-99887\\nCONTENTS: 4 RED, 2 WHITE FLARES\\nSOLAS 74/88 APPROVED\\nMANUFACTURED: 03/2025\",\n  \"role\": \"information\",\n  \"itemGuess\": \"Marine distress signals / flares container\",\n  \"readable\": true\n}\n```",
+      "source": "in_cloud",
+      "ms": 1985,
+      "bytesSent": 125634,
+      "tokens": {
+        "input": 1108,
+        "output": 121
+      },
+      "photoSha256": "c31b3b427bdee718fb15f6a60868e8875fd4fc794fe23311222fda84b92835d5"
+    },
+    {
+      "id": "Safety_1",
+      "configuration": "cloud-crossbearing",
+      "reading": {
+        "printedText": "03/2029",
+        "role": "expiry",
+        "itemGuess": "Marine Distress Signals Pack",
+        "readable": true
+      },
+      "raw": "{\n  \"printedText\": \"03/2029\",\n  \"role\": \"expiry\",\n  \"itemGuess\": \"Marine Distress Signals Pack\",\n  \"readable\": true\n}",
+      "source": "in_cloud",
+      "ms": 1726,
+      "bytesSent": 125634,
+      "tokens": {
+        "input": 1299,
+        "output": 44
+      },
+      "photoSha256": "c31b3b427bdee718fb15f6a60868e8875fd4fc794fe23311222fda84b92835d5"
+    },
+    {
+      "id": "Safety_3",
+      "configuration": "cloud-plain",
+      "reading": {
+        "printedText": "LIFERAFTS SERVICE RECORD\nNEXT SERVICE DUE:\n21 MAY 2027\nLAST ",
+        "role": "unknown",
+        "itemGuess": "Liferaft service label",
+        "readable": true
+      },
+      "raw": "```json\n{\n  \"printedText\": \"LIFERAFTS SERVICE RECORD\\nNEXT SERVICE DUE:\\n21 MAY 2027\\nLAST SERVICED: 21 MAY 2026\\nINSPECTOR INITIALS: J.M.\\nCERTIFIED BY: MARINE SAFETY CORP.\",\n  \"role\": \"This is a service record label for a marine liferaft, indicating when it was last serviced and when the next service is due.\",\n  \"itemGuess\": \"Liferaft service label\",\n  \"readable\": true\n}\n```",
+      "source": "in_cloud",
+      "ms": 2208,
+      "bytesSent": 178717,
+      "tokens": {
+        "input": 1108,
+        "output": 126
+      },
+      "photoSha256": "5322d846c4b05e7f60d6c908c2475299a402102a80ea34a55e8d11283c56fb96"
+    },
+    {
+      "id": "Safety_3",
+      "configuration": "cloud-crossbearing",
+      "reading": {
+        "printedText": "21 MAY 2027",
+        "role": "next_service",
+        "itemGuess": "liferaft",
+        "readable": true
+      },
+      "raw": "{\n  \"printedText\": \"21 MAY 2027\",\n  \"role\": \"next_service\",\n  \"itemGuess\": \"liferaft\",\n  \"readable\": true\n}",
+      "source": "in_cloud",
+      "ms": 1775,
+      "bytesSent": 178717,
+      "tokens": {
+        "input": 1299,
+        "output": 46
+      },
+      "photoSha256": "5322d846c4b05e7f60d6c908c2475299a402102a80ea34a55e8d11283c56fb96"
+    },
+    {
+      "id": "Safety_4",
+      "configuration": "cloud-plain",
+      "reading": {
+        "printedText": "LIFERAFT INSPECTION RECORD - SOLAS APPROVED\nLAST SERVICE DET",
+        "role": "unknown",
+        "itemGuess": "liferaft inspection tag",
+        "readable": true
+      },
+      "raw": "```json\n{\n  \"printedText\": \"LIFERAFT INSPECTION RECORD - SOLAS APPROVED\\nLAST SERVICE DETAILS\\nSERVICED: 16 SEP 2026\\nNEXT SERVICE DUE: 16 SEP 2027\\nINSPECTOR INITIALS: R.L.B.\\nSTATION NO: 452\",\n  \"role\": \"liferaft inspection record label\",\n  \"itemGuess\": \"liferaft inspection tag\",\n  \"readable\": true\n}\n```",
+      "source": "in_cloud",
+      "ms": 3237,
+      "bytesSent": 159627,
+      "tokens": {
+        "input": 1108,
+        "output": 117
+      },
+      "photoSha256": "f5116af6fc38242939437f4dea7035c9802510c114b10699042d7c4025389bf3"
+    },
+    {
+      "id": "Safety_4",
+      "configuration": "cloud-crossbearing",
+      "reading": {
+        "printedText": "16 SEP 2027",
+        "role": "next_service",
+        "itemGuess": "liferaft inspection record",
+        "readable": true
+      },
+      "raw": "{\n  \"printedText\": \"16 SEP 2027\",\n  \"role\": \"next_service\",\n  \"itemGuess\": \"liferaft inspection record\",\n  \"readable\": true\n}",
+      "source": "in_cloud",
+      "ms": 1721,
+      "bytesSent": 159627,
+      "tokens": {
+        "input": 1299,
+        "output": 48
+      },
+      "photoSha256": "f5116af6fc38242939437f4dea7035c9802510c114b10699042d7c4025389bf3"
+    },
+    {
+      "id": "Safety_Firstaid_box_2",
+      "configuration": "cloud-plain",
+      "reading": {
+        "printedText": "FIRST AID KIT - CONTENTS CHECK\nKIT EXPIRY: 31 AUG 2027\nLAST ",
+        "role": "unknown",
+        "itemGuess": "First aid kit",
+        "readable": true
+      },
+      "raw": "```json\n{\n  \"printedText\": \"FIRST AID KIT - CONTENTS CHECK\\nKIT EXPIRY: 31 AUG 2027\\nLAST INSPECTED: 31 AUG 2025\\nCHECKED BY: D. RIVERA\\nLOCATION: OFFICE - FLOOR 2\",\n  \"role\": \"contents and expiry tracking label for a first aid kit\",\n  \"itemGuess\": \"First aid kit\",\n  \"readable\": true\n}\n```",
+      "source": "in_cloud",
+      "ms": 2964,
+      "bytesSent": 104268,
+      "tokens": {
+        "input": 1108,
+        "output": 106
+      },
+      "photoSha256": "8c34f5f4611422f1a42dbf41afedadd65027bae17b38e1ada396e710cc15af92"
+    },
+    {
+      "id": "Safety_Firstaid_box_2",
+      "configuration": "cloud-crossbearing",
+      "reading": {
+        "printedText": "31 AUG 2027",
+        "role": "expiry",
+        "itemGuess": "first aid kit",
+        "readable": true
+      },
+      "raw": "{\n  \"printedText\": \"31 AUG 2027\",\n  \"role\": \"expiry\",\n  \"itemGuess\": \"first aid kit\",\n  \"readable\": true\n}",
+      "source": "in_cloud",
+      "ms": 1629,
+      "bytesSent": 104268,
+      "tokens": {
+        "input": 1299,
+        "output": 44
+      },
+      "photoSha256": "8c34f5f4611422f1a42dbf41afedadd65027bae17b38e1ada396e710cc15af92"
+    },
+    {
+      "id": "Safety_firstaid_box",
+      "configuration": "cloud-plain",
+      "reading": {
+        "printedText": "FIRST AID KIT INSPECTION RECORD\nREGULAR MAINTENANCE CHECK\nCH",
+        "role": "unknown",
+        "itemGuess": "First aid kit case",
+        "readable": true
+      },
+      "raw": "```json\n{\n  \"printedText\": \"FIRST AID KIT INSPECTION RECORD\\nREGULAR MAINTENANCE CHECK\\nCHECKED: 03 NOV 2026\\nNEXT INSPECTION DUE:\\nINSPECTOR INITIALS:\",\n  \"role\": \"Inspection and maintenance record for a first aid kit\",\n  \"itemGuess\": \"First aid kit case\",\n  \"readable\": true\n}\n```",
+      "source": "in_cloud",
+      "ms": 1894,
+      "bytesSent": 107867,
+      "tokens": {
+        "input": 1108,
+        "output": 89
+      },
+      "photoSha256": "1b48c1695a23412238eaf40d9d046cf6f5bbf15daf8f6749bbf4689dfa9301ad"
+    },
+    {
+      "id": "Safety_firstaid_box",
+      "configuration": "cloud-crossbearing",
+      "reading": {
+        "printedText": "03 NOV 2026",
+        "role": "last_service",
+        "itemGuess": "first aid kit",
+        "readable": true
+      },
+      "raw": "{\n  \"printedText\": \"03 NOV 2026\",\n  \"role\": \"last_service\",\n  \"itemGuess\": \"first aid kit\",\n  \"readable\": true\n}",
+      "source": "in_cloud",
+      "ms": 1304,
+      "bytesSent": 107867,
+      "tokens": {
+        "input": 1299,
+        "output": 46
+      },
+      "photoSha256": "1b48c1695a23412238eaf40d9d046cf6f5bbf15daf8f6749bbf4689dfa9301ad"
+    },
+    {
+      "id": "Smoke_alarm_1",
+      "configuration": "cloud-plain",
+      "reading": {
+        "printedText": "SMOKE DETECTOR - SERVICE RECORD\nREPLACE BY: 07/2032\nINSTALLE",
+        "role": "unknown",
+        "itemGuess": "Smoke detector service record label",
+        "readable": true
+      },
+      "raw": "```json\n{\n  \"printedText\": \"SMOKE DETECTOR - SERVICE RECORD\\nREPLACE BY: 07/2032\\nINSTALLED: 07/2022\\nTESTED: TC B.\",\n  \"role\": \"The label serves as a maintenance and service record specifically for a smoke detector, tracking its installation date, replacement deadline, and test verification.\",\n  \"itemGuess\": \"Smoke detector service record label\",\n  \"readable\": true\n}\n```",
+      "source": "in_cloud",
+      "ms": 1861,
+      "bytesSent": 111239,
+      "tokens": {
+        "input": 1108,
+        "output": 109
+      },
+      "photoSha256": "a2acbe1f899905aa0f8aabd08c679f448965e2b5b171f87b5511bc832c26766e"
+    },
+    {
+      "id": "Smoke_alarm_1",
+      "configuration": "cloud-crossbearing",
+      "reading": {
+        "printedText": "07/2032",
+        "role": "expiry",
+        "itemGuess": "smoke detector",
+        "readable": true
+      },
+      "raw": "{\n  \"printedText\": \"07/2032\",\n  \"role\": \"expiry\",\n  \"itemGuess\": \"smoke detector\",\n  \"readable\": true\n}",
+      "source": "in_cloud",
+      "ms": 1532,
+      "bytesSent": 111239,
+      "tokens": {
+        "input": 1299,
+        "output": 42
+      },
+      "photoSha256": "a2acbe1f899905aa0f8aabd08c679f448965e2b5b171f87b5511bc832c26766e"
+    },
+    {
+      "id": "Smoke_alarm_2",
+      "configuration": "cloud-plain",
+      "reading": {
+        "printedText": "SMOKE ALARM - MODEL SA-750\nREPLACE BY: OCT 2031\nMANUFACTURED",
+        "role": "unknown",
+        "itemGuess": "Smoke alarm",
+        "readable": true
+      },
+      "raw": "```json\n{\n  \"printedText\": \"SMOKE ALARM - MODEL SA-750\\nREPLACE BY: OCT 2031\\nMANUFACTURED: OCT 2021\\nDO NOT PAINT\\nTEST WEEKLY\\nSEE MANUAL FOR DETAILS\",\n  \"role\": \"Informational label for a safety device indicating model, dates for replacement and manufacture, and maintenance instructions.\",\n  \"itemGuess\": \"Smoke alarm\",\n  \"readable\": true\n}\n```",
+      "source": "in_cloud",
+      "ms": 2087,
+      "bytesSent": 114566,
+      "tokens": {
+        "input": 1108,
+        "output": 111
+      },
+      "photoSha256": "bb00ed47c77c0132c5d2bd66b06b67133b76a45aa0eb09482b7ba0f0d765e9d1"
+    },
+    {
+      "id": "Smoke_alarm_2",
+      "configuration": "cloud-crossbearing",
+      "reading": {
+        "printedText": "OCT 2031",
+        "role": "expiry",
+        "itemGuess": "smoke alarm",
+        "readable": true
+      },
+      "raw": "{\n  \"printedText\": \"OCT 2031\",\n  \"role\": \"expiry\",\n  \"itemGuess\": \"smoke alarm\",\n  \"readable\": true\n}",
+      "source": "in_cloud",
+      "ms": 1713,
+      "bytesSent": 114566,
+      "tokens": {
+        "input": 1299,
+        "output": 41
+      },
+      "photoSha256": "bb00ed47c77c0132c5d2bd66b06b67133b76a45aa0eb09482b7ba0f0d765e9d1"
+    },
+    {
+      "id": "Smoke_alarm_3",
+      "configuration": "cloud-plain",
+      "reading": {
+        "printedText": "SMOKE ALARM - MODEL SA-100\nREPLACE BEFORE: 14 JUN 2030\nMFG D",
+        "role": "unknown",
+        "itemGuess": "smoke alarm",
+        "readable": true
+      },
+      "raw": "```json\n{\n  \"printedText\": \"SMOKE ALARM - MODEL SA-100\\nREPLACE BEFORE: 14 JUN 2030\\nMFG DATE: 14 JUN 2020\\nTEST WEEKLY\\nDO NOT PAINT\",\n  \"role\": \"expiration and manufacturing date label\",\n  \"itemGuess\": \"smoke alarm\",\n  \"readable\": true\n}\n```",
+      "source": "in_cloud",
+      "ms": 1867,
+      "bytesSent": 109445,
+      "tokens": {
+        "input": 1108,
+        "output": 95
+      },
+      "photoSha256": "0ac2260326fb2864c9c6a9e750644aaf0d7402336c7781a33b36fe5f15b55c42"
+    },
+    {
+      "id": "Smoke_alarm_3",
+      "configuration": "cloud-crossbearing",
+      "reading": {
+        "printedText": "14 JUN 2030",
+        "role": "expiry",
+        "itemGuess": "smoke alarm",
+        "readable": true
+      },
+      "raw": "{\n  \"printedText\": \"14 JUN 2030\",\n  \"role\": \"expiry\",\n  \"itemGuess\": \"smoke alarm\",\n  \"readable\": true\n}",
+      "source": "in_cloud",
+      "ms": 1444,
+      "bytesSent": 109445,
+      "tokens": {
+        "input": 1299,
+        "output": 43
+      },
+      "photoSha256": "0ac2260326fb2864c9c6a9e750644aaf0d7402336c7781a33b36fe5f15b55c42"
+    }
+  ]
+}

@@ -7,7 +7,7 @@ import { printed } from "../demo/sample.ts";
 import { watchTotals, type Totals } from "../lib/sync.ts";
 import { BearingCross } from "../ui/bits.tsx";
 import { sampleFix } from "./sampleFix.ts";
-import { Headline } from "./Proof.tsx";
+import { Generated, Headline } from "./Proof.tsx";
 
 const CARDS: { kind: ItemClass; name: string; line: string; offset: number; stamp: string; aim: number }[] = [
   { kind: "liferaft", name: "Liferaft data plate", line: "NEXT SERVICE", offset: 0, stamp: "Lapses", aim: -38 },
@@ -174,6 +174,8 @@ export default function Landing() {
         <p className="micro">Measured</p>
         <h2>Wrong dates that reach the officer unflagged.</h2>
         <Headline />
+        <h3>How the label is asked for already matters.</h3>
+        <Generated />
       </motion.section>
 
       <motion.section className="chapter" {...(reduced ? {} : reveal)}>

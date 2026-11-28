@@ -16,6 +16,8 @@
 
 - Live after sign in was enabled: two browsers shared one voyage; counters running.
 
+- 28 November: cloud reading measured on 24 generated images with truth registered first (23 of 23 knowable months correct with the app instruction, 10 with a plain question). README rewritten.
+
 ### In progress
 - Evaluation: six photos with draft truth; review page ready.
 

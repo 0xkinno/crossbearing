@@ -34,16 +34,13 @@ If the probe says `unavailable`, tell the agent. A borrowed machine is then need
 3. Say "phone connected". The agent rebuilds the APK with your project, installs it, and reads the probe.
 4. In Firebase console **App Check > Apps >** the Android app **> menu > Manage debug tokens > Add**: paste the token the agent shows you from the phone's log.
 
-## 6. Truth review (5 minutes now, 25 more if you add photos). Unblocks: the headline number
+## 6. Real photographs and truth review (30 minutes). Unblocks: the headline number
 
-Only **6** usable public photos were found. The floor for a credible result is 30, so please photograph real labels: 24 or more dated labels near you (fire extinguisher service tags, expiry stickers on first aid kits or gas cylinders). Date must be readable at full size, no faces.
+The 24 images added on 28 November carry a Google credential saying they were AI generated, so they are kept in `eval\generated\` as a labelled set and cannot count as photographs.
 
-1. Put your photos in `C:\Users\hp\Downloads\CROSSBEARING\eval\own\` and say "photos added". The agent drafts their truth rows.
-2. Double click `C:\Users\hp\Downloads\CROSSBEARING\eval\review.html`. For each photo press **Y** (draft is right), **E** (fix it, then Save edit) or **S** (cannot read). Click the photo to zoom.
-3. Press **Download truth.jsonl** and move it into `C:\Users\hp\Downloads\CROSSBEARING\eval\`.
-4. Say "truth ready". The agent commits it **before** any model reads a photo.
-
-Do not run item 7 before that commit.
+1. Put **unedited camera originals** (not passed through any AI tool, even if dark or blurry) in `C:\Users\hp\Downloads\CROSSBEARING\eval\own\` and say "photos added". A dim or angled photo is a useful hard case. The aim is 24 or more; fewer is reported as it is.
+2. Double click `eval\review.html`. For each photo press **Y** (draft is right), **E** (fix it, then Save edit) or **S** (cannot read).
+3. Press **Download truth.jsonl**, move it into `eval\`, and say "truth ready". The agent commits it before any model reads a photo.
 
 ## 7. Evaluation run (10 to 20 minutes, unattended). Needs 2, 4 and 6
 

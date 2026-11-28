@@ -13,8 +13,15 @@ const deny = new Set(readFileSync("scripts/denylist.sha256", "utf8").split(/\s+/
 const DEFINES_WORDS = /^(core\/src\/style\.ts|scripts\/check_copy\.mjs|core\/test\/)/;
 
 const files = execSync("git ls-files --cached --others --exclude-standard", { encoding: "utf8" }).split("\n").filter(Boolean);
-const copy = files.filter((f) => /\.(md|html|tsx|ts|kt|xml|json|mjs|css)$/.test(f) && !/^(package-lock\.json|eval\/runs\/|findings\/results\/|eval\/candidates\/)/.test(f));
+const copy = files.filter((f) => /\.(md|html|tsx|ts|kt|xml|json|mjs|css)$/.test(f) && !/^(package-lock\.json|eval\/runs\/|eval\/results\/|findings\/results\/|eval\/candidates\/|docs\/FACTS\.json)/.test(f));
 const problems = [];
+
+// The public front page does not use these words.
+try {
+  if (/\bfiction(al)?\b/i.test(readFileSync("README.md", "utf8"))) problems.push("README.md uses a word kept out of the front page");
+} catch {
+  /* reported below */
+}
 
 for (const file of copy) {
   let text;

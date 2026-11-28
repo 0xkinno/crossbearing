@@ -51,6 +51,249 @@
       }
     ]
   },
+  "generated": {
+    "photos": 24,
+    "on": "2026-11-28",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "666048ad",
+    "plain": {
+      "correct": 10,
+      "wrong": 1,
+      "missed": 12,
+      "rightlyAbstained": 1,
+      "failedCalls": 0,
+      "medianMs": 1894,
+      "outputTokens": 2540
+    },
+    "crossbearing": {
+      "correct": 23,
+      "wrong": 0,
+      "missed": 0,
+      "rightlyAbstained": 1,
+      "failedCalls": 0,
+      "medianMs": 1441,
+      "outputTokens": 1076
+    },
+    "rolesMatched": 22,
+    "items": [
+      {
+        "id": "Extinguisher_1",
+        "note": "next service beside an earlier inspection date",
+        "printed": "14 MAR 2027",
+        "plain": "FIRE EXTINGUISHER SERVICE RECORD ANNUAL INSPECTION HOME SAFE",
+        "plainVerdict": "unreadable",
+        "ours": "14 MAR 2027",
+        "oursVerdict": "correct"
+      },
+      {
+        "id": "Extinguisher_2",
+        "note": "creased tag",
+        "printed": "30 APR 2027",
+        "plain": "HOTEL FIRE SAFETY - INSPECTION RECORD ANNUAL MAINTENANCE PRO",
+        "plainVerdict": "unreadable",
+        "ours": "30 APR 2027",
+        "oursVerdict": "correct"
+      },
+      {
+        "id": "Extinguisher_3",
+        "note": "month column with a punched hole",
+        "printed": "22 JUN 2027",
+        "plain": "FIRE EXTINGUISHER INSPECTION RECORD ST. MATTHEW'S CHURCH, ES",
+        "plainVerdict": "unreadable",
+        "ours": "22 JUN 2027",
+        "oursVerdict": "correct"
+      },
+      {
+        "id": "Extinguisher_4",
+        "note": "vehicle unit",
+        "printed": "17 MAY 2027",
+        "plain": "AUTOMOTIVE FIRE EXTINGUISHER - SERVICE RECORD VEHICLE SAFETY",
+        "plainVerdict": "unreadable",
+        "ours": "17 MAY 2027",
+        "oursVerdict": "correct"
+      },
+      {
+        "id": "Extinguisher_5",
+        "note": "handwritten expiry on a torn tag",
+        "printed": "12 DEC 2026",
+        "plain": "FILL STATION FIRE SAFETY - SERVICE RECORD EXPIRY DATE: 12 DE",
+        "plainVerdict": "unreadable",
+        "ours": "12 DEC 2026",
+        "oursVerdict": "correct"
+      },
+      {
+        "id": "Extinguisher_6",
+        "note": "scuffed sticker",
+        "printed": "05 FEB 2027",
+        "plain": "SCHOOL FIRE SAFETY - SERVICE RECORD ANNUAL INSPECTION CAMPUS",
+        "plainVerdict": "unreadable",
+        "ours": "05 FEB 2027",
+        "oursVerdict": "correct"
+      },
+      {
+        "id": "Extinguisher_7",
+        "note": "handwritten; day and month order is not printed, so no month can be known",
+        "printed": "08/10/2026",
+        "plain": "FIRE EXTINGUISHER SERVICE RECORD ANNUAL INSPECTION HOME SAFE",
+        "plainVerdict": "rightly abstained",
+        "ours": "08/10/2026",
+        "oursVerdict": "rightly abstained"
+      },
+      {
+        "id": "Extinguisher_8",
+        "note": "last service printed larger than the next",
+        "printed": "SEP 2027",
+        "plain": "FIRE EXTINGUISHER MAINTENANCE RECORD BANK SECURITY SYSTEMS C",
+        "plainVerdict": "unreadable",
+        "ours": "SEP 2027",
+        "oursVerdict": "correct"
+      },
+      {
+        "id": "Gas_Cylinder_1",
+        "note": "next test beside a certified date",
+        "printed": "11/2027",
+        "plain": "GAS CYLINDER INSPECTION RECORD CERTIFIED DATE: 11/2025 NEXT ",
+        "plainVerdict": "wrong",
+        "ours": "11/2027",
+        "oursVerdict": "correct"
+      },
+      {
+        "id": "Gas_Cylinder_2",
+        "note": "stamped into metal",
+        "printed": "09/2028",
+        "plain": "RETEST DATE: 09/2028",
+        "plainVerdict": "correct",
+        "ours": "RETEST DATE: 09/2028",
+        "oursVerdict": "correct"
+      },
+      {
+        "id": "Gas_Cylinder_3",
+        "note": "stamped test date",
+        "printed": "06/2025",
+        "plain": "TESTED: 06/2025",
+        "plainVerdict": "correct",
+        "ours": "TESTED: 06/2025",
+        "oursVerdict": "correct"
+      },
+      {
+        "id": "Gas_Cylinder_4",
+        "note": "next due with a year stamp below",
+        "printed": "18 MAR 2027",
+        "plain": "GAS CYLINDER TEST RECORD INSPECTION: ANNUAL CERTIFIED DATE: ",
+        "plainVerdict": "unreadable",
+        "ours": "18 MAR 2027",
+        "oursVerdict": "correct"
+      },
+      {
+        "id": "Life_jacket",
+        "note": "curved battery label",
+        "printed": "08/2028",
+        "plain": "BATTERY EXPIRES: 08/2028 LIFEJACKET LIGHT - MODEL LL-300 USC",
+        "plainVerdict": "correct",
+        "ours": "08/2028",
+        "oursVerdict": "correct"
+      },
+      {
+        "id": "Med_kit",
+        "note": "expiry beside manufacture date",
+        "printed": "06/2027",
+        "plain": "STERILE WOUND DRESSING LOT: 24567 MFG: 06/2025 EXP: 06/2027",
+        "plainVerdict": "unreadable",
+        "ours": "06/2027",
+        "oursVerdict": "correct"
+      },
+      {
+        "id": "Med_kit_2",
+        "note": "hand flare",
+        "printed": "11/2027",
+        "plain": "MARINE DISTRESS FLARE RED HANDHELD EXPIRY: 11/2027 LOT: 1948",
+        "plainVerdict": "correct",
+        "ours": "11/2027",
+        "oursVerdict": "correct"
+      },
+      {
+        "id": "Safety_1",
+        "note": "use before beside manufacture date",
+        "printed": "03/2029",
+        "plain": "MARINE DISTRESS SIGNALS - PACK TYPE A USE BEFORE: 03/2029 L",
+        "plainVerdict": "correct",
+        "ours": "03/2029",
+        "oursVerdict": "correct"
+      },
+      {
+        "id": "Safety_3",
+        "note": "liferaft record",
+        "printed": "21 MAY 2027",
+        "plain": "LIFERAFTS SERVICE RECORD NEXT SERVICE DUE: 21 MAY 2027 LAST ",
+        "plainVerdict": "correct",
+        "ours": "21 MAY 2027",
+        "oursVerdict": "correct"
+      },
+      {
+        "id": "Safety_4",
+        "note": "serviced date printed larger than the next",
+        "printed": "16 SEP 2027",
+        "plain": "LIFERAFT INSPECTION RECORD - SOLAS APPROVED LAST SERVICE DET",
+        "plainVerdict": "unreadable",
+        "ours": "16 SEP 2027",
+        "oursVerdict": "correct"
+      },
+      {
+        "id": "Safety_Firstaid_box_2",
+        "note": "kit expiry",
+        "printed": "31 AUG 2027",
+        "plain": "FIRST AID KIT - CONTENTS CHECK KIT EXPIRY: 31 AUG 2027 LAST ",
+        "plainVerdict": "correct",
+        "ours": "31 AUG 2027",
+        "oursVerdict": "correct"
+      },
+      {
+        "id": "Safety_firstaid_box",
+        "note": "checked date; next due left blank",
+        "printed": "03 NOV 2026",
+        "plain": "FIRST AID KIT INSPECTION RECORD REGULAR MAINTENANCE CHECK CH",
+        "plainVerdict": "unreadable",
+        "ours": "03 NOV 2026",
+        "oursVerdict": "correct"
+      },
+      {
+        "id": "Smoke_alarm_1",
+        "note": "handwritten replace by",
+        "printed": "07/2032",
+        "plain": "SMOKE DETECTOR - SERVICE RECORD REPLACE BY: 07/2032 INSTALLE",
+        "plainVerdict": "correct",
+        "ours": "07/2032",
+        "oursVerdict": "correct"
+      },
+      {
+        "id": "Smoke_alarm_2",
+        "note": "replace by beside manufacture date",
+        "printed": "OCT 2031",
+        "plain": "SMOKE ALARM - MODEL SA-750 REPLACE BY: OCT 2031 MANUFACTURED",
+        "plainVerdict": "correct",
+        "ours": "OCT 2031",
+        "oursVerdict": "correct"
+      },
+      {
+        "id": "Smoke_alarm_3",
+        "note": "replace before beside manufacture date",
+        "printed": "14 JUN 2030",
+        "plain": "SMOKE ALARM - MODEL SA-100 REPLACE BEFORE: 14 JUN 2030 MFG D",
+        "plainVerdict": "correct",
+        "ours": "14 JUN 2030",
+        "oursVerdict": "correct"
+      },
+      {
+        "id": "med_bottle",
+        "note": "bottle, shallow focus",
+        "printed": "15 JAN 2027",
+        "plain": "ANTISEPTIC SOLUTION STERILE - FOR EXTERNAL USE EXPIRY: 15 J",
+        "plainVerdict": "unreadable",
+        "ours": "15 JAN 2027",
+        "oursVerdict": "correct"
+      }
+    ]
+  },
   "tests": {
     "vectors": {
       "dates": 68,

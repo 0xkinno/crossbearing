@@ -18,5 +18,25 @@ export interface Facts {
     voyage: { cloudMs: number; cloudBytes: number; inputTokens: number; outputTokens: number };
     models: { model: string; ok: boolean; ms: number }[];
   };
+  generated: null | {
+    photos: number;
+    on: string;
+    model: string;
+    promptVersion: string;
+    plain: GeneratedScore;
+    crossbearing: GeneratedScore;
+    rolesMatched: number;
+    items: { id: string; note: string; printed: string; plain: string; plainVerdict: string; ours: string; oursVerdict: string }[];
+  };
   tests: { vectors: { dates: number; fix: number } };
+}
+
+export interface GeneratedScore {
+  correct: number;
+  wrong: number;
+  missed: number;
+  rightlyAbstained: number;
+  failedCalls: number;
+  medianMs: number;
+  outputTokens: number;
 }

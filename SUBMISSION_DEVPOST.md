@@ -27,7 +27,8 @@ We registered questions about the hybrid router before running them. In `@fireba
 
 ## Accomplishments
 An offline-to-fix loop that completes with nobody touching it (tested with a stub model); a decision that never releases a single-model date; accessibility checks passing on eight screen sizes.
-PENDING: the measured result on held-out photos. Do not claim one until `EVALUATION.md` shows it.
+Measured so far: on 24 generated label images, with truth registered first, the cloud model gave a usable correct month on 23 with our instruction against 10 with a plain question, and 0 wrong. Generated images, one brain: not an accuracy claim about real labels.
+PENDING: the two bearing result on photographs of real labels. Do not claim one until `EVALUATION.md` shows it.
 
 ## What we learned
 Fallback modes are about failures, not slowness. Checking which brain answered after the call is too late for privacy.

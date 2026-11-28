@@ -1,0 +1,126 @@
+{
+  "set": "generated images, not photographs",
+  "run": "eval/runs/generated-cloud-2026-11-28.json",
+  "ranAt": "2026-11-28T04:48:32.574Z",
+  "cloudModel": "gemini-3.5-flash-lite",
+  "promptVersion": "666048ad",
+  "plain": {
+    "configuration": "cloud-plain",
+    "photos": 24,
+    "correct": 10,
+    "wrong": 1,
+    "missed": 12,
+    "rightlyAbstained": 1,
+    "failedCalls": 0,
+    "misses": [
+      {
+        "id": "Extinguisher_1",
+        "outcome": "abstained",
+        "truth": "2027-3",
+        "read": "FIRE EXTINGUISHER SERVICE RECORD ANNUAL INSPECTION HOME SAFE"
+      },
+      {
+        "id": "Extinguisher_2",
+        "outcome": "abstained",
+        "truth": "2027-4",
+        "read": "HOTEL FIRE SAFETY - INSPECTION RECORD\nANNUAL MAINTENANCE\nPRO"
+      },
+      {
+        "id": "Extinguisher_3",
+        "outcome": "abstained",
+        "truth": "2027-6",
+        "read": "FIRE EXTINGUISHER INSPECTION RECORD\nST. MATTHEW'S CHURCH, ES"
+      },
+      {
+        "id": "Extinguisher_4",
+        "outcome": "abstained",
+        "truth": "2027-5",
+        "read": "AUTOMOTIVE FIRE EXTINGUISHER - SERVICE RECORD\nVEHICLE SAFETY"
+      },
+      {
+        "id": "Extinguisher_5",
+        "outcome": "abstained",
+        "truth": "2026-12",
+        "read": "FILL STATION FIRE SAFETY - SERVICE RECORD\nEXPIRY DATE: 12 DE"
+      },
+      {
+        "id": "Extinguisher_6",
+        "outcome": "abstained",
+        "truth": "2027-2",
+        "read": "SCHOOL FIRE SAFETY - SERVICE RECORD\nANNUAL INSPECTION\nCAMPUS"
+      },
+      {
+        "id": "Extinguisher_8",
+        "outcome": "abstained",
+        "truth": "2027-9",
+        "read": "FIRE EXTINGUISHER MAINTENANCE RECORD\nBANK SECURITY SYSTEMS C"
+      },
+      {
+        "id": "Gas_Cylinder_1",
+        "outcome": "wrong",
+        "truth": "2027-11",
+        "read": "GAS CYLINDER INSPECTION RECORD\nCERTIFIED DATE: 11/2025\nNEXT "
+      },
+      {
+        "id": "Gas_Cylinder_4",
+        "outcome": "abstained",
+        "truth": "2027-3",
+        "read": "GAS CYLINDER TEST RECORD\nINSPECTION: ANNUAL\nCERTIFIED DATE: "
+      },
+      {
+        "id": "Med_kit",
+        "outcome": "abstained",
+        "truth": "2027-6",
+        "read": "STERILE WOUND DRESSING\nLOT: 24567\nMFG: 06/2025\nEXP: 06/2027"
+      },
+      {
+        "id": "Safety_4",
+        "outcome": "abstained",
+        "truth": "2027-9",
+        "read": "LIFERAFT INSPECTION RECORD - SOLAS APPROVED\nLAST SERVICE DET"
+      },
+      {
+        "id": "Safety_firstaid_box",
+        "outcome": "abstained",
+        "truth": "2026-11",
+        "read": "FIRST AID KIT INSPECTION RECORD\nREGULAR MAINTENANCE CHECK\nCH"
+      },
+      {
+        "id": "med_bottle",
+        "outcome": "abstained",
+        "truth": "2027-1",
+        "read": "ANTISEPTIC SOLUTION\nSTERILE - FOR EXTERNAL USE\n\nEXPIRY: 15 J"
+      }
+    ]
+  },
+  "crossbearing": {
+    "configuration": "cloud-crossbearing",
+    "photos": 24,
+    "correct": 23,
+    "wrong": 0,
+    "missed": 0,
+    "rightlyAbstained": 1,
+    "failedCalls": 0,
+    "misses": []
+  },
+  "cost": [
+    {
+      "configuration": "cloud-plain",
+      "calls": 24,
+      "medianMs": 1894,
+      "p90Ms": 3237,
+      "bytesSent": 2691327,
+      "inputTokens": 26592,
+      "outputTokens": 2540
+    },
+    {
+      "configuration": "cloud-crossbearing",
+      "calls": 24,
+      "medianMs": 1441,
+      "p90Ms": 1726,
+      "bytesSent": 2691327,
+      "inputTokens": 31176,
+      "outputTokens": 1076
+    }
+  ]
+}

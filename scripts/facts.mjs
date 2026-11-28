@@ -18,6 +18,41 @@ if (heldout && !existsSync(heldout.run)) {
   process.exit(1);
 }
 
+// Cloud reading on the generated images: scored file, raw run and registered truth must agree.
+function generatedFacts() {
+  if (!existsSync("eval/results/generated.json")) return null;
+  const scored = json("eval/results/generated.json");
+  const run = json(scored.run);
+  const truths = lines("eval/generated/truth.jsonl").map((l) => JSON.parse(l));
+  const row = (id, c) => run.rows.find((r) => r.id === id && r.configuration === c);
+  const verdict = (side, t) => {
+    const miss = scored[side].misses.find((m) => m.id === t.id);
+    if (miss) return miss.outcome === "wrong" ? "wrong" : "unreadable";
+    return t.readable ? "correct" : "rightly abstained";
+  };
+  const items = truths.map((t) => ({
+    id: t.id,
+    note: t.note,
+    printed: t.printedText,
+    plain: (row(t.id, "cloud-plain")?.reading?.printedText ?? "").replace(/\s+/g, " ").slice(0, 70),
+    plainVerdict: verdict("plain", t),
+    ours: row(t.id, "cloud-crossbearing")?.reading?.printedText ?? "",
+    oursVerdict: verdict("crossbearing", t),
+  }));
+  const pick = ({ correct, wrong, missed, rightlyAbstained, failedCalls }) => ({ correct, wrong, missed, rightlyAbstained, failedCalls });
+  const cost = (c) => scored.cost.find((x) => x.configuration === c);
+  return {
+    photos: truths.length,
+    on: scored.ranAt.slice(0, 10),
+    model: scored.cloudModel,
+    promptVersion: scored.promptVersion,
+    plain: { ...pick(scored.plain), medianMs: cost("cloud-plain").medianMs, outputTokens: cost("cloud-plain").outputTokens },
+    crossbearing: { ...pick(scored.crossbearing), medianMs: cost("cloud-crossbearing").medianMs, outputTokens: cost("cloud-crossbearing").outputTokens },
+    rolesMatched: truths.filter((t) => row(t.id, "cloud-crossbearing")?.reading?.role === t.role).length,
+    items,
+  };
+}
+
 const facts = {
   dataset: { photos: licences.length, reviewed: truth.length },
   heldout: heldout ? { photos: heldout.photos, single: heldout.single, cross: heldout.cross } : null,
@@ -44,6 +79,7 @@ const facts = {
     },
     models: live.afterSignInEnabled.cloud.map((m) => ({ model: m.model, ok: m.ok, ms: m.ms })),
   },
+  generated: generatedFacts(),
   tests: {
     vectors: {
       dates: json("spec/vectors/dates.json").length,

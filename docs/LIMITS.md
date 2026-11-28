@@ -8,6 +8,10 @@
 - The judge walk's voyage is written by hand until a recorded run replaces it.
 - No iOS app. No vessel has used this.
 
+## The generated image set
+- Made by an image generator and marked as such by a signed credential. Not photographs, cleaner than real labels, and read by the cloud model only.
+- Its truth was read by the build agent, not reviewed by a person.
+
 ## Design limits
 - Two models can misread the same label the same way. Nothing here catches that; the officer still signs.
 - The date parser reads Western calendar formats. Thai and Minguo calendar years, and a bare year, come back as not readable or wrong calendar, and the officer enters them.

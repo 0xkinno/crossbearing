@@ -1,6 +1,23 @@
 # Evaluation
 
-**Status: NOT RUN.** No model has read any evaluation photo. There is no headline number yet.
+**Headline status: NOT RUN.** No model has read any evaluation photograph, so there is no two bearing number yet. A separate one brain measurement on generated images has run.
+
+## Generated set: the cloud instruction, run 28 November 2026
+
+24 images made by an image generator, each carrying a signed C2PA manifest from Google declaring it AI generated (`eval/generated/PROVENANCE.csv`). Truth committed before the run in `eval/generated/truth.jsonl`, read by the build agent and not reviewed by a person. Run: `eval/runs/generated-cloud-2026-11-28.json`, cloud bearing only, on the deployed `/eval.html?bearings=cloud`. Score: `node eval/score.ts generated <run>`.
+
+| | Plain question | Crossbearing instruction |
+|---|---|---|
+| Correct month and year | 10 | 23 |
+| Wrong | 1 | 0 |
+| Unusable by code | 12 | 0 |
+| Rightly sent back | 1 | 1 |
+| Median ms | 1894 | 1441 |
+| Output tokens, all 24 | 2540 | 1076 |
+
+Misses of the plain question, by id, are in `eval/results/generated.json`: twelve were whole label transcriptions with several dates, which the parser refuses, and one gave the earlier certified date. Under the Crossbearing instruction the label meaning differed from truth on 2 of 24 (a retest date read as a hydrostatic test; the unprinted order label given no role).
+
+Limits: generated images are clean and regular; the prompt was written before these images existed but was not tuned against a held-out split of them; one brain only; one run. This result is never merged with the photograph set.
 
 ## Question
 How many wrong dates reach the officer unflagged with one bearing (device alone) against two (device and cloud and code)? Both directions are reported: silent errors (both agree, both wrong) and false disputes (the device was right and the officer was still interrupted).

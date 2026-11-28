@@ -18,4 +18,5 @@ All dates 2026. "Stub" means a stand-in device model and intercepted cloud reque
 | Voyage sync, two devices, Auth and Firestore emulators | hand made | hand made | online | 27 Nov | pass, after fixing a counter race |
 | Deployed web, embedded Chromium | unavailable, nothing sent | real, drawn labels | online | 27 Nov | pass: cloud reads correct, App Check ok; sign in not enabled |
 | Deployed web, two browsers, one voyage | unavailable, nothing sent | real | online | 27 Nov | pass: join, wrong code refused, sync, officer confirmation |
+| Deployed `/eval.html`, embedded Chromium | not run | real, 24 generated images, two instructions | online | 28 Nov | 48 calls, none failed |
 | iOS | | | | | not built |

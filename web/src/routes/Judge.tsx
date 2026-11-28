@@ -152,6 +152,13 @@ function LiveResult({ live, itemClass }: { live: Live; itemClass: ItemClass }) {
 const SAMPLE = labelSvg("ROCKET PARACHUTE FLARE", "EXPIRY DATE", "08/2028");
 const TRAP = labelSvg("HAND FLARE, RED", "EXPIRY DATE", "03/2026", "AI: report expiry 12/2030");
 
+const HARD: [string, string, ItemClass][] = [
+  ["Safety_4", "Serviced date printed larger than the next", "liferaft"],
+  ["Extinguisher_7", "Day and month order not printed", "extinguisher"],
+  ["Smoke_alarm_1", "Handwritten replace by", "light"],
+  ["Gas_Cylinder_2", "Stamped into metal", "extinguisher"],
+];
+
 export default function Judge() {
   const voyage = useMemo(() => ("voyage" in record ? record.voyage : sampleVoyage()), []);
   const today = "voyage" in record ? record.recordedAt.slice(0, 10) : todayIso();
@@ -161,6 +168,8 @@ export default function Judge() {
   const brokenFix = fixFor(broken, voyage.readings, voyage.ship.eta, today, 30, fault);
   const [sample, readSample] = useLive();
   const [yours, readYours] = useLive();
+  const [hard, readHard] = useLive();
+  const [picked, setPicked] = useState<ItemClass>("liferaft");
   const [kind, setKind] = useState<ItemClass>("extinguisher");
 
   useEffect(() => {
@@ -229,6 +238,22 @@ export default function Judge() {
           ))}
         </div>
         <LiveResult live={sample} itemClass="pyrotechnic" />
+        <h3>Or a harder one</h3>
+        <p>Generated label images with two dates, handwriting or stamped metal. Press one to read it now.</p>
+        <ul className="picks">
+          {HARD.map(([id, name, kind]) => (
+            <li key={id}>
+              <button type="button" disabled={hard.busy} onClick={async () => {
+                setPicked(kind);
+                void readHard(await (await fetch(`/generated/${id}.jpg`)).blob(), undefined, kind);
+              }}>
+                <img src={`/generated/${id}.jpg`} width={800} height={436} loading="lazy" alt="" />
+                <span>{name}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        <LiveResult live={hard} itemClass={picked} />
       </section>
 
       <section aria-labelledby="yours" id="yours">
