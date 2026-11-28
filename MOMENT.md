@@ -2,6 +2,12 @@
 
 Joel Mercado (fictional), third officer on a bulk carrier, owns the life-saving and fire-fighting appliance checks. The ship arrives at Rotterdam in about 40 hours. There are a few hundred labels, no signal on deck, and a link to shore that is slow when it exists. An expired item that nobody notices can be recorded by port state control.
 
+## From an officer
+
+> "Safety equipment is not something you can afford to guess about. When two readings of an inspection label disagree, someone has to physically check it and take responsibility for the decision. Technology can help identify the uncertainty, but the final judgement must remain with the officer."
+>
+> Second Engineer Officer, Commercial Vessel (Engr. Femi), 28 November 2026, quoted with written permission
+
 ## What is true
 
 | Claim | Source, with the words relied on |

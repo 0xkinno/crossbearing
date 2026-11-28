@@ -53,6 +53,12 @@ A month read wrong does not announce itself. It sits in a spreadsheet as "in dat
 
 **The insight.** A single model that misreads a date gives no sign of it: the answer looks exactly like a correct one. A second, independent reading turns many of those silent errors into a visible disagreement. So the useful question is not "which model should answer?" but "do two of them agree, and what should a person look at when they do not?"
 
+### From an officer
+
+> "Safety equipment is not something you can afford to guess about. When two readings of an inspection label disagree, someone has to physically check it and take responsibility for the decision. Technology can help identify the uncertainty, but the final judgement must remain with the officer."
+>
+> Second Engineer Officer, Commercial Vessel (Engr. Femi), 28 November 2026, quoted with written permission
+
 ## What happens on deck
 
 | Step | Who acts | What happens |

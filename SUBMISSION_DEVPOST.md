@@ -11,6 +11,8 @@ Crossbearing helps a ship's officer clear safety equipment expiry checks before 
 ## Inspiration
 A navigator never trusts one bearing. A third officer with 40 hours before arrival, a few hundred labels and no signal should not have to trust one model either.
 
+An officer's view, quoted with written permission: "When two readings of an inspection label disagree, someone has to physically check it and take responsibility for the decision. Technology can help identify the uncertainty, but the final judgement must remain with the officer." Second Engineer Officer, Commercial Vessel (Engr. Femi), 28 November 2026.
+
 ## What it does
 The officer photographs each safety label. Gemini Nano reads it on the phone at once, with no signal. When the link allows, Gemini in the cloud reads the same photo again. Code parses both verbatim strings and fixes a date only where month and meaning agree, then checks it against the arrival date and a sourced item rule. Disagreements and unreadable labels go back to the officer, who looks again, replaces what has expired, re-photographs the spare and exports a pre-arrival report with Paris MoU deficiency codes.
 
