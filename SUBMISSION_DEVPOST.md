@@ -1,6 +1,6 @@
 # Devpost submission
 
-Written against the standard Devpost fields and the rules. **Match it to the live form before pasting** (`HUMAN_ONLY.md` item 10). Update the lines marked PENDING first.
+Written against the standard Devpost fields and the rules. **Match it to the live form before pasting** (`HUMAN_ONLY.md` item 5). Update the lines marked PENDING first.
 
 ## Project name
 Crossbearing

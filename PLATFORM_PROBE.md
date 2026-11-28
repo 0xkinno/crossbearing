@@ -21,4 +21,4 @@
 | Server prompt template | 404, none created; not used | 27 Nov 2026 |
 | Text to speech | not used, not probed | |
 
-The web probe is `/probe.html`; the Android probe is the **Probe** button. See `HUMAN_ONLY.md` items 4 and 5.
+The web probe is `/probe.html`; the Android probe is the **Probe** button. See `HUMAN_ONLY.md` item 1.
