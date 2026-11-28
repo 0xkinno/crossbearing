@@ -77,11 +77,11 @@ Ticked only when done and verified. Items that wait on a person point to HUMAN_O
 - [ ] Project, Firebase, App Check debug and Play Integrity
   Open: debug provider verified on a phone; Play Integrity not exercised.
 - [ ] Camera, crop, JPEG, device bearing, Firestore offline write
-  Open: runs on a phone; no crop step; capture not yet exercised there.
-- [ ] WorkManager cloud bearing; Kotlin core passes shared vectors
-  Open: core passes the vectors; the background job is not yet exercised on a phone.
+  Open: capture and upload verified on a phone; no crop step on Android.
+- [x] WorkManager cloud bearing; Kotlin core passes shared vectors
+  Verified in the owner's phone rehearsal, 28 November.
 - [ ] Signed APK release with SHA-256; TEST-MATRIX rows
-  Open: debug APK with SHA-256; publish as a release (HUMAN_ONLY 3).
+  Open: debug APK with SHA-256 published as release v1.0.0; it is not signed with a release key.
 
 ### Phase 11. Quality gates
 - [x] Playwright matrix (9.5) green; screenshots in `docs/screens/`

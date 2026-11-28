@@ -5,25 +5,24 @@ Deadline: **Monday 30 November 2026, 23:00 WAT**. Aim to submit by **21:00 WAT**
 ## Done
 GitHub repository and push; Firebase project, apps, AI Logic, Firestore, Anonymous sign in; reCAPTCHA and App Check; deploy sign in; Android phone connected and its debug token registered (its cloud reading was verified on 28 November).
 
-## 1. Recommended: borrow a capable computer for 20 minutes. Unblocks: the two bearing result
+## 1. On-device reading in a GitHub Codespace (about 40 minutes, mostly waiting). Unblocks: the two bearing result
 
-Any Windows or Mac laptop with 16 GB RAM and 4 cores, or more than 4 GB of graphics memory, with 22 GB free disk and Chrome 148 or later ([Chrome's requirements](https://developer.chrome.com/docs/ai/prompt-api)). This laptop and the Galaxy A71 do not qualify.
+1. Open https://github.com/0xkinno/crossbearing, press the green **Code** button, **Codespaces** tab, the **...** menu, **New with options**.
+2. Machine type: **8-core** if offered, otherwise **4-core**. Press **Create codespace**.
+3. In the terminal at the bottom, run `bash scripts/nano_codespace.sh` and leave the tab open.
+4. If it ends with `Saved .../eval/runs/generated-device-....json`, find that file in the left file list, right click, **Download**, and put it in `eval\runs\` on the laptop. Say "device run saved".
+5. If it stops earlier, copy the last 20 lines of the terminal to the agent.
+6. Afterwards delete the codespace at https://github.com/codespaces so it does not use free hours.
 
-1. On it, open https://crossbearing-46ce2.web.app/probe.html and press **Run the probe**. Wait for "Finished". Continue only if it says the model read the label.
-2. Copy the folder `eval\generated` to that computer.
-3. Open https://crossbearing-46ce2.web.app/eval.html, press **1**, choose all 24 images, press **3**, then **4**.
-4. Put the probe file in `findings\results\` and the run file in `eval\runs\`, then say "device run saved".
+This route has not been tried before. If it fails, the same script can run on the laptop (`node scripts/nano_run.mjs --download`), which stores the model inside the project in `.chrome-profile\nano`; delete that folder afterwards to free the space.
 
 ## 2. Video
 
 Follow `docs\VIDEO_SCRIPT.md`. Under 3 minutes, English, public on YouTube. Send the link.
 
-## 3. Android test build on GitHub (5 minutes)
+## 3. Android test build on GitHub (done 28 November)
 
-1. Open https://github.com/0xkinno/crossbearing/releases/new
-2. Tag `v1.0.0`. Title `Crossbearing Android 1.0.0`.
-3. Attach `release\crossbearing-1.0.0-debug.apk` and its `.sha256` file.
-4. Description: "Debug build. The cloud reading needs the device's App Check debug token to be registered in the project, so use the web app for cloud readings." Press **Publish release**.
+Published: https://github.com/0xkinno/crossbearing/releases/tag/v1.0.0
 
 ## 4. Make the repository public
 

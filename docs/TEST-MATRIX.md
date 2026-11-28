@@ -19,4 +19,5 @@ All dates 2026. "Stub" means a stand-in device model and intercepted cloud reque
 | Deployed web, embedded Chromium | unavailable, nothing sent | real, drawn labels | online | 27 Nov | pass: cloud reads correct, App Check ok; sign in not enabled |
 | Deployed web, two browsers, one voyage | unavailable, nothing sent | real | online | 27 Nov | pass: join, wrong code refused, sync, officer confirmation |
 | Deployed `/eval.html`, embedded Chromium | not run | real, 24 generated images, two instructions | online | 28 Nov | 48 calls, none failed |
+| Galaxy A71 camera to a second device on the web | skipped, no model | real, photograph by the owner | offline steps, then online | 28 Nov | pass: cloud reading SEP 2027 arrived on the laptop in the shared voyage |
 | iOS | | | | | not built |

@@ -143,7 +143,26 @@ export function alone(truths: Truth[], rows: RunRow[], configuration: RunRow["co
 
 const truthFile = (p: string) => readFileSync(p, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l) as Truth);
 
-if (process.argv[1]?.endsWith("score.ts") && process.argv[2] === "generated") {
+if (process.argv[1]?.endsWith("score.ts") && process.argv[2] === "cross-generated") {
+  // Two bearings on the generated images: a device run and a cloud run of the same files.
+  const [devicePath, cloudPath] = process.argv.slice(3) as [string, string];
+  const load = (p: string) => JSON.parse(readFileSync(p, "utf8")) as { rows: RunRow[]; ranAt: string; userAgent: string };
+  const device = load(devicePath);
+  const rows = [...device.rows.filter((r) => r.configuration.startsWith("nano")), ...load(cloudPath).rows.filter((r) => r.configuration.startsWith("cloud"))];
+  const truths = truthFile("eval/generated/truth.jsonl");
+  const result = {
+    set: "generated images, not photographs",
+    deviceRun: devicePath.replace(/\\/g, "/"),
+    cloudRun: cloudPath.replace(/\\/g, "/"),
+    ranAt: device.ranAt,
+    deviceBrowser: device.userAgent,
+    ...crossScore(truths, rows, "nano-crossbearing", "cloud-crossbearing"),
+    cost: cost(rows).filter((c) => c.calls > 0),
+  };
+  mkdirSync("eval/results", { recursive: true });
+  writeFileSync("eval/results/generated-cross.json", JSON.stringify(result, null, 2) + "\n");
+  console.log(JSON.stringify({ photos: result.photos, single: result.single, cross: result.cross, detail: result.detail }, null, 2));
+} else if (process.argv[1]?.endsWith("score.ts") && process.argv[2] === "generated") {
   const runPath = process.argv[3]!;
   const record = JSON.parse(readFileSync(runPath, "utf8")) as { rows: RunRow[]; ranAt: string; cloudModel: string; promptVersion: string };
   const truths = truthFile("eval/generated/truth.jsonl");

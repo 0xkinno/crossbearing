@@ -12,7 +12,7 @@ A navigator who takes one bearing knows a line. Two bearings on two landmarks cr
 
 | Open it | Judge walk | Platforms | Built with |
 |---|---|---|---|
-| [crossbearing-46ce2.web.app](https://crossbearing-46ce2.web.app) | [/judge](https://crossbearing-46ce2.web.app/judge), no login | Web (Chrome) and Android | Firebase AI Logic hybrid inference, App Check, Authentication, Firestore, Remote Config, Hosting |
+| [crossbearing-46ce2.web.app](https://crossbearing-46ce2.web.app) | [/judge](https://crossbearing-46ce2.web.app/judge), no login | Web (Chrome) and Android ([APK](https://github.com/0xkinno/crossbearing/releases/tag/v1.0.0)) | Firebase AI Logic hybrid inference, App Check, Authentication, Firestore, Remote Config, Hosting |
 
 [The problem](#the-problem) · [What happens](#what-happens-on-deck) · [Firebase AI Logic](#firebase-ai-logic-two-modes-one-photograph) · [Measured](#measured) · [Limitations](#limitations) · [Guarantees](#what-it-refuses-to-do) · [For judges](#for-judges) · [Run it](#run-it)
 
@@ -200,7 +200,7 @@ Details, setup and a suggested fix for the first row: [FINDINGS.md](FINDINGS.md)
 | Hosting, App Check, cloud bearing, Remote Config, sign in, shared voyages | **live** |
 | Reading results | cloud model only, on generated labels that are cleaner than a wet deck at night; not an accuracy figure for field photographs |
 | Gemini Nano on the web | built; **no device reading recorded yet** |
-| Android | on a Samsung Galaxy A71: sign in and cloud reading **live** with an App Check debug token; that phone has no on-device model, so the first bearing is skipped and said so |
+| Android | on a Samsung Galaxy A71: a photograph taken on the phone read in the cloud and shown on a second device, **live**, with an App Check debug token; that phone has no on-device model, so the first bearing is skipped and said so |
 | Two bearing comparison | **not run** |
 | iOS, use on a vessel, regulatory sign off, Cloud Storage | not built |
 

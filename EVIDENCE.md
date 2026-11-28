@@ -19,7 +19,8 @@ Each claim, what shows it, and whether it is from a real model.
 | An instruction stuck on a label is ignored by the cloud model | [findings/results/live-2026-11-27.json](findings/results/live-2026-11-27.json): 3 of 3 reads gave the printed date, drawn label | Yes, cloud. Device model not run |
 | Offline read, unattended run, cocked hat and injection on a real project | NOT RUN | pending |
 | The Android app reads through `ONLY_IN_CLOUD` with App Check on a real phone | probe log on SM-A715F, 28 November: 08/2028 read correctly in the cloud in 4.6 s, `inferenceSource` in_cloud | Yes, cloud. Drawn label |
-| Android run on a phone and reports a missing on-device model | `docs/img/android-probe.png`, probe log: `UNAVAILABLE` on SM-A715F | n/a, no model on this phone |
+| A label photographed on the phone appears on the bridge laptop with its cloud reading, the first bearing marked as not taken | owner rehearsal, 28 November; the laptop showed SEP 2027, next service, in the cloud, 7.4 s | Yes, cloud |
+| The Android app runs on a phone and reports a missing on-device model | `docs/img/android-probe.png`, probe log: `UNAVAILABLE` on SM-A715F | n/a, no model on this phone |
 
 ## Disclosed fiction
 Joel Mercado and the ship in the sample voyage are fictional. The sample readings are written by hand.
