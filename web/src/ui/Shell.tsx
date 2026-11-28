@@ -143,7 +143,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
           <Link to="/proof">Proof</Link>
           <Link to="/ledger">Ledger</Link>
         </p>
-        <p>Training and drill use. Not regulatory advice. The officer and the ship in the sample are fictional.</p>
+        <p>Training and drill use. Not regulatory advice. The officer and the ship in the sample are invented.</p>
       </footer>
       <Tour />
     </div>

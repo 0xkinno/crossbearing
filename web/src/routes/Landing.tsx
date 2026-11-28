@@ -105,7 +105,7 @@ export default function Landing() {
         <p className="micro">Forty hours</p>
         <h2>The pilot boards the day after tomorrow.</h2>
         <p>
-          Joel Mercado, a fictional third officer on a bulk carrier, owns the life-saving and fire-fighting checks. He has forty hours, a few hundred labels, and no signal on deck. A date read wrong is a date nobody looks at again until an inspector does.
+          Joel Mercado, the third officer persona this is built around, owns the life-saving and fire-fighting checks. He has forty hours, a few hundred labels, and no signal on deck. A date read wrong is a date nobody looks at again until an inspector does.
         </p>
         <div className="tablewrap">
           <table>
