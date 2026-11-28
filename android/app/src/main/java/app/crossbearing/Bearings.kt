@@ -75,6 +75,15 @@ object Bearings {
 
     suspend fun deviceStatus(): OnDeviceModelStatus = FirebaseAIOnDevice.checkStatus()
 
+    /** The SDK's status values do not print their names. */
+    fun name(status: OnDeviceModelStatus): String = when (status) {
+        OnDeviceModelStatus.AVAILABLE -> "AVAILABLE"
+        OnDeviceModelStatus.DOWNLOADABLE -> "DOWNLOADABLE"
+        OnDeviceModelStatus.DOWNLOADING -> "DOWNLOADING"
+        OnDeviceModelStatus.UNAVAILABLE -> "UNAVAILABLE"
+        else -> "UNKNOWN"
+    }
+
     suspend fun download(progress: (String) -> Unit) {
         FirebaseAIOnDevice.download().collect { progress(it.javaClass.simpleName) }
     }

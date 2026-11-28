@@ -10,7 +10,7 @@
 | Router behaviour, stubbed | 11 questions, `findings/results/stubbed.json` | 27 Nov 2026 |
 | Android SDK build | `firebase-ai` 18.2.0, `firebase-ai-ondevice` 16.0.0-beta08, compileSdk 36: debug APK builds | 27 Nov 2026 |
 | Laptop Gemini Nano with image input | NOT RUN (the owner reports it works; not verified here) | |
-| Phone model, Android version, `FirebaseAIOnDevice.checkStatus()` | NOT RUN, no phone connected | |
+| Phone model, Android version, `FirebaseAIOnDevice.checkStatus()` | Samsung SM-A715F (Galaxy A71), Android 12 (API 31), 5.4 GB RAM, no AICore package: `UNAVAILABLE`. Anonymous sign in ok | 28 Nov 2026 |
 | Free tier cloud model answers | `gemini-3.5-flash-lite` 2.2 to 3.0 s, `gemini-4-hydrogen` 3.0 to 5.4 s; `gemini-3.8-flash` 15.5 s once and over 30 s (`AbortError`) once | 27 Nov 2026 |
 | App Check token on hosted origin | issued | 27 Nov 2026 |
 | Anonymous Auth | signed in | 27 Nov 2026 |

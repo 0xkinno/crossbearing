@@ -377,11 +377,11 @@ fun ProbeScreen() {
                 out = lines.joinToString("\n")
             }
             show()
-            lines += runCatching { "on-device status: ${Bearings.deviceStatus()}" }.getOrElse { "on-device status failed: ${it.message}" }
+            lines += runCatching { "on-device status: ${Bearings.name(Bearings.deviceStatus())}" }.getOrElse { "on-device status failed: ${it.message}" }
             show()
             runCatching { Bearings.download { out = lines.joinToString("\n") + "\ndownload: $it" } }
                 .onFailure { lines += "download: ${it.message}" }
-            lines += runCatching { Bearings.warmUp(); "status after download: ${Bearings.deviceStatus()}" }.getOrElse { "warm up failed: ${it.message}" }
+            lines += runCatching { Bearings.warmUp(); "status after download: ${Bearings.name(Bearings.deviceStatus())}" }.getOrElse { "warm up failed: ${it.message}" }
             if (Backend.configured) lines += runCatching { Backend.signIn(); "anonymous sign in: ok" }.getOrElse { "sign in failed: ${it.message}" }
             show()
             Log.i("CrossbearingProbe", out)

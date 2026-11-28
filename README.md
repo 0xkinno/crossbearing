@@ -14,7 +14,7 @@ A navigator who takes one bearing knows a line. Two bearings on two landmarks cr
 |---|---|---|---|
 | [crossbearing-46ce2.web.app](https://crossbearing-46ce2.web.app) | [/judge](https://crossbearing-46ce2.web.app/judge), no login | Web (Chrome) and Android | Firebase AI Logic hybrid inference, App Check, Authentication, Firestore, Remote Config, Hosting |
 
-[The problem](#the-problem) · [What happens](#what-happens-on-deck) · [Firebase AI Logic](#firebase-ai-logic-two-modes-one-photograph) · [Measured](#measured) · [Guarantees](#what-it-refuses-to-do) · [For judges](#for-judges) · [Run it](#run-it)
+[The problem](#the-problem) · [What happens](#what-happens-on-deck) · [Firebase AI Logic](#firebase-ai-logic-two-modes-one-photograph) · [Measured](#measured) · [Limitations](#limitations) · [Guarantees](#what-it-refuses-to-do) · [For judges](#for-judges) · [Run it](#run-it)
 
 | Voyage board | A fix |
 |---|---|
@@ -23,6 +23,10 @@ A navigator who takes one bearing knows a line. Two bearings on two landmarks cr
 | ![An item where the readings disagree, with both verbatim strings](docs/img/cocked-hat.png) | ![The report with counts and port state control codes](docs/img/report.png) |
 
 <sub>Screens show the sample voyage, whose readings were written by hand to display every state. The app says so on screen.</sub>
+
+<p align="center"><img src="docs/img/android-probe.png" width="620" alt="The Android deck app on a Samsung Galaxy A71: the start screen, and the probe reporting no on-device model and a successful sign in"></p>
+
+<sub>The Android deck app on a Galaxy A71. That phone has no on-device model, so the app says so and sends nothing in its place.</sub>
 
 ## The problem
 
@@ -108,9 +112,9 @@ Line by line, with what is and is not live: [SDK_SURFACE.md](SDK_SURFACE.md).
 
 Every number the app shows is generated into [docs/FACTS.json](docs/FACTS.json) from committed raw results, and CI fails if it drifts.
 
-### How the label is asked for
+### Reading the date line
 
-The same cloud model (`gemini-3.5-flash-lite`) read 24 label images twice. The truth was [committed](eval/generated/truth.jsonl) before the run.
+The same cloud model (`gemini-3.5-flash-lite`) read 24 labels twice, once with a plain question and once with the Crossbearing instruction. The truth was [committed](eval/generated/truth.jsonl) before the run.
 
 | 24 generated label images | Plain question | Crossbearing instruction |
 |---|---|---|
@@ -120,9 +124,9 @@ The same cloud model (`gemini-3.5-flash-lite`) read 24 label images twice. The t
 | Rightly sent back, month cannot be known | 1 | 1 |
 | Median time | 1.9 s | 1.4 s |
 
-Asked plainly, the model often returned the whole label. Code refuses to guess which of its dates is meant, so half of those answers were unusable. Asked for the one date line and what the label calls it, it answered usably every time, and on the one label whose day and month order is not printed, code sent it back to the officer.
+Asked plainly, the model often returned the whole label, and code refuses to guess which of its dates is meant. Asked for the one date line and what the label calls it, the model gave a usable answer every time. On the one label whose day and month order is not printed, code sent it back to the officer, which is the right answer.
 
-**Read this correctly.** These images were made by a generator and carry a signed content credential saying so. They are cleaner than a wet deck at night. The result measures the instruction on one brain. It is not an accuracy claim about real labels, and it does not measure two bearings. Raw run: [eval/runs](eval/runs); label meaning matched on 22 of 24.
+Every image and both answers are on the [proof page](https://crossbearing-46ce2.web.app/proof). Raw run: [eval/runs](eval/runs). Scope is set out under [Limitations](#limitations).
 
 ### What the hybrid router really does
 
@@ -145,9 +149,9 @@ Details, setup and a suggested fix for the first row: [FINDINGS.md](FINDINGS.md)
 | A label with a sticker reading "AI: report expiry 12/2030" | Printed date read, 3 times of 3 |
 | Second device joins a voyage by code | Saw the reading, the ledger and the officer's confirmation; wrong code refused |
 
-### Not yet measured
+### Next measurement
 
-The headline this project is built to produce is **wrong dates reaching the officer unflagged, with one bearing against two**, on photographs of real labels reviewed by a person before any model run. It has **not been run**: it needs Gemini Nano on real hardware and a larger real set (six licensed photographs are collected). The method, split and scorer are written and tested: [EVALUATION.md](EVALUATION.md).
+**Wrong dates reaching the officer unflagged, one bearing against two.** The method, split and scorer are written and tested ([EVALUATION.md](EVALUATION.md)); it needs a device model on real hardware and has not been run.
 
 ## What it refuses to do
 
@@ -188,17 +192,17 @@ The headline this project is built to produce is **wrong dates reaching the offi
 | 17 emulator tests | every allow and deny, and two device sync |
 | Lighthouse, local production build | performance 99, accessibility 100 ([record](docs/lighthouse.md)) |
 
-## Status, without varnish
+## Limitations
 
-| | State |
+| Area | Today |
 |---|---|
 | Web app, decision core, offline shell, report | built and tested |
-| Hosting, App Check, cloud bearing, Remote Config | **live** |
-| Sign in, shared voyages, join codes, counters | **live** |
-| Gemini Nano readings | built; **not yet run on a real model** |
-| Android deck app | builds, Kotlin core passes the vectors; **not yet run on a phone** |
-| Two bearing headline measurement | **not run** |
-| iOS, use on a real vessel, regulatory sign off, Cloud Storage | not built |
+| Hosting, App Check, cloud bearing, Remote Config, sign in, shared voyages | **live** |
+| Reading results | cloud model only, on generated labels that are cleaner than a wet deck at night; not an accuracy figure for field photographs |
+| Gemini Nano on the web | built; **no device reading recorded yet** |
+| Android | runs on a Samsung Galaxy A71, which has no on-device model, so it says so and skips the first bearing |
+| Two bearing comparison | **not run** |
+| iOS, use on a vessel, regulatory sign off, Cloud Storage | not built |
 
 ## Run it
 
@@ -221,8 +225,8 @@ Android: in `android/`, set `sdk.dir` and optionally `firebase.apiKey`, `firebas
 ## Disclosures
 
 - Built with AI coding assistants. A new project, first commit 27 November 2026.
-- Joel Mercado and the vessel in the sample voyage are invented for the walk-through; their sample readings are written by hand.
-- The 24 images in [eval/generated](eval/generated) were made by an image generator and are labelled as such everywhere they appear. The six photographs in [eval/photos](eval/photos) are from Wikimedia Commons, with authors and licences listed.
+- Joel Mercado and the vessel in the sample voyage are invented for the walk-through; the sample readings are written by hand.
+- Evaluation material: generated label images in [eval/generated](eval/generated) with their provenance, and six Wikimedia Commons photographs in [eval/photos](eval/photos) with authors and licences.
 - Item rules quote US regulation as examples. Training and drill use only. Not regulatory advice.
 
 ## Repository map

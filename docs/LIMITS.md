@@ -3,7 +3,7 @@
 ## Not done
 - On the real project the cloud reading, App Check, sign in, a two device voyage, Remote Config and Hosting have run, all on drawn labels. Offline sync and the unattended queue have not been run against it.
 - Gemini Nano has not read a label in this project. Browser tests use a stub device model.
-- The Android app compiles and its core passes the shared vectors. It has not run on a phone.
+- The Android app runs on a Galaxy A71, which has no on-device model. No Android device reading exists, and the phone's cloud reading waits on its App Check debug token.
 - The evaluation has not run and its photo set is 6, below the floor of 30.
 - The judge walk's voyage is written by hand until a recorded run replaces it.
 - No iOS app. No vessel has used this.

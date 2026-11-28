@@ -7,6 +7,6 @@
 | M3 | Human loop | done, tested with a stub model |
 | M4 | Landing | done |
 | M5 | Evaluation | tooling done; photo set too small; not run |
-| M6 | Android | builds; not run on a phone |
+| M6 | Android | runs on a Galaxy A71; no on-device model on that phone |
 | M7 | Deployed | yes, https://crossbearing-46ce2.web.app |
 | M8 | Submitted | not yet |

@@ -18,6 +18,8 @@
 
 - 28 November: cloud reading measured on 24 generated images with truth registered first (23 of 23 knowable months correct with the app instruction, 10 with a plain question). README rewritten.
 
+- Android debug APK installed on a Galaxy A71: no on-device model there; sign in works. All GitHub Actions runs green from Tests #3 on.
+
 ### In progress
 - Evaluation: six photos with draft truth; review page ready.
 

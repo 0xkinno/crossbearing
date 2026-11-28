@@ -172,10 +172,9 @@ export default function Landing() {
 
       <motion.section className="chapter" {...(reduced ? {} : reveal)}>
         <p className="micro">Measured</p>
-        <h2>Wrong dates that reach the officer unflagged.</h2>
-        <Headline />
-        <h3>How the label is asked for already matters.</h3>
+        <h2>Ask for one date line, and get one.</h2>
         <Generated />
+        <Headline />
       </motion.section>
 
       <motion.section className="chapter" {...(reduced ? {} : reveal)}>

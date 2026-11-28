@@ -22,7 +22,8 @@ Web: `firebase` 13.4.0 (`@firebase/ai` 3.1.0). Android: BoM 35.2.0, `firebase-ai
 | Remote Config | `web/src/lib/firebase.ts:66`, `remoteconfig.template.json` | template deployed | yes |
 | Hosting | `firebase.json` | all routes answer | yes |
 | Android `OnDeviceConfig(ONLY_ON_DEVICE)` | `android/app/src/main/java/app/crossbearing/Bearings.kt:72` | compiles | no |
-| Android `FirebaseAIOnDevice.checkStatus`, `download`, `warmUp` | `Bearings.kt:76`, `:79`, `:83` | compiles | no |
+| Android `FirebaseAIOnDevice.checkStatus` | `Bearings.kt` | run on SM-A715F: `UNAVAILABLE` | yes |
+| Android `download`, `warmUp` | `Bearings.kt` | compiles | no |
 | Android `ONLY_IN_CLOUD`, `Schema`, `RequestOptions` timeout | `Bearings.kt:111`, `:122`, `:123` | compiles | no |
 | Android `inferenceSource` checks | `Bearings.kt:100`, `:133` | compiles | no |
 | Android App Check (debug, Play Integrity) | `Backend.kt:45`, `app/src/*/java/app/crossbearing/Attestation.kt` | compiles | no |

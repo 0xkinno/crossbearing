@@ -68,13 +68,30 @@ document.getElementById("run")!.addEventListener("click", async () => {
   }
   out.textContent = JSON.stringify(results, null, 2);
   (document.getElementById("save") as HTMLButtonElement).disabled = false;
+  (document.getElementById("copy") as HTMLButtonElement).disabled = false;
+  const before = results.deviceAvailabilityBefore as { value?: string } | undefined;
+  const read = results.deviceImageRead as { ok: boolean } | undefined;
+  const summary = document.getElementById("summary")!;
+  summary.hidden = false;
+  summary.textContent = read?.ok
+    ? "Finished. The on-device model read the test label here. The results file is in your Downloads folder."
+    : `Finished. The on-device model did not read here (availability: ${before?.value ?? "unknown"}). The results file is in your Downloads folder.`;
+  save();
 });
 
-document.getElementById("save")!.addEventListener("click", () => {
+function save(): void {
   const url = URL.createObjectURL(new Blob([JSON.stringify(results, null, 2)], { type: "application/json" }));
   const a = document.createElement("a");
   a.href = url;
   a.download = "crossbearing-probe.json";
+  document.body.append(a);
   a.click();
-  URL.revokeObjectURL(url);
+  a.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
+}
+
+document.getElementById("save")!.addEventListener("click", save);
+document.getElementById("copy")!.addEventListener("click", async () => {
+  await navigator.clipboard.writeText(JSON.stringify(results, null, 2));
+  document.getElementById("summary")!.textContent = "Results copied. Paste them into the chat.";
 });

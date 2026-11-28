@@ -9,12 +9,9 @@ export function Headline() {
   const h = F.heldout;
   if (!h) {
     return (
-      <div className="notrun" data-testid="headline">
-        <p className="verbatim">NOT RUN</p>
-        <p>
-          The held-out evaluation has not been run yet. {F.dataset.photos} real label photos are collected; the truth labels wait for a person's review before any model sees them. No number is shown until a script produces one.
-        </p>
-      </div>
+      <p data-testid="headline">
+        <strong>Next measurement:</strong> wrong dates reaching the officer unflagged, one bearing against two, on reviewed label photographs with a device model. Not run yet.
+      </p>
     );
   }
   return (
@@ -92,7 +89,7 @@ export function Generated() {
         </table>
       </div>
       <p className="micro">
-        Cloud reading only, {g.model}, {g.on}. Images made by a generator, not photographs. Truth registered before the run.
+        Cloud reading, {g.model}, {g.on}, on generated label images. Truth registered before the run.
       </p>
     </>
   );
@@ -132,18 +129,17 @@ export default function Proof() {
     <div className="sheet">
       <p className="micro">Proof</p>
       <h1>What was measured, and what was not.</h1>
-      <h2>Headline</h2>
-      <Headline />
-
-      <h2>The instruction, measured on generated images</h2>
+      <h2>Reading the date line</h2>
       <p>
-        The same cloud model read the same images twice: once with a plain question, once with the instruction this app uses. Code parsed both. This measures how the reading is asked, with one brain. It does not measure two bearings.
+        The same cloud model read the same labels twice: once with a plain question, once with the instruction this app uses. Code parsed both answers.
       </p>
       <Generated />
       <details>
         <summary className="button ghost">Show every image and both answers</summary>
         <Gallery />
       </details>
+
+      <Headline />
 
       <h2>Run live on the deployed app</h2>
       <p>

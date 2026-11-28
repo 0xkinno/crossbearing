@@ -162,7 +162,6 @@ input, select { font: 400 1rem var(--sans); color: var(--ink); background: var(-
 .counters dt { font-size: 0.75rem; letter-spacing: var(--micro); text-transform: uppercase; color: var(--ink-soft); }
 .counters dd { margin: 0; font: 2.5rem/1.1 var(--serif); }
 .counters p { flex-basis: 100%; }
-.notrun { border: 1px solid var(--hairline); border-left: 4px solid var(--signal); background: var(--card); border-radius: 10px; padding: 16px 20px; }
 
 .tablewrap { overflow-x: auto; border: 1px solid var(--hairline); border-radius: 12px; background: var(--card); margin-bottom: 16px; }
 table { border-collapse: collapse; width: 100%; font-size: 0.875rem; }
