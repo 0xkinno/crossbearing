@@ -1,0 +1,500 @@
+{
+  "set": "generated images, not photographs",
+  "deviceRun": "eval/runs/generated-device-2026-11-28.json",
+  "cloudRun": "eval/runs/generated-cloud-2026-11-28.json",
+  "ranAt": "2026-11-28T11:13:05.225Z",
+  "deviceBrowser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+  "photos": 24,
+  "single": {
+    "wrongUnflagged": 1,
+    "abstained": 5,
+    "correct": 18
+  },
+  "cloudAlone": {
+    "wrongUnflagged": 0,
+    "abstained": 1,
+    "correct": 23
+  },
+  "cross": {
+    "silentErrors": 0,
+    "caught": 1,
+    "falseDisputes": 4,
+    "noDate": 5,
+    "fixes": 14
+  },
+  "detail": [
+    {
+      "id": "Extinguisher_8",
+      "kind": "caught",
+      "truth": "2027-9",
+      "device": "19 SEP 2026",
+      "cloud": "SEP 2027"
+    },
+    {
+      "id": "Gas_Cylinder_2",
+      "kind": "false dispute",
+      "truth": "2028-9",
+      "device": "09/2028",
+      "cloud": "RETEST DATE: 09/2028"
+    },
+    {
+      "id": "Gas_Cylinder_3",
+      "kind": "false dispute",
+      "truth": "2025-6",
+      "device": "06/2025",
+      "cloud": "TESTED: 06/2025"
+    },
+    {
+      "id": "Safety_firstaid_box",
+      "kind": "false dispute",
+      "truth": "2026-11",
+      "device": "03 NOV 2026",
+      "cloud": "03 NOV 2026"
+    },
+    {
+      "id": "Smoke_alarm_1",
+      "kind": "false dispute",
+      "truth": "2032-7",
+      "device": "07/2032",
+      "cloud": "07/2032"
+    }
+  ],
+  "app": {
+    "fixes": 14,
+    "fixesCorrect": 14,
+    "wrongFixes": 0,
+    "monthDisputes": 1,
+    "meaningDisputes": 4,
+    "noDate": 5,
+    "items": [
+      {
+        "id": "Extinguisher_1",
+        "status": "FIX",
+        "reason": "Both bearings cross",
+        "correct": true,
+        "device": "14 MAR 2027",
+        "deviceRole": "next_service",
+        "cloud": "14 MAR 2027",
+        "cloudRole": "next_service",
+        "truthRole": "next_service"
+      },
+      {
+        "id": "Extinguisher_2",
+        "status": "FIX",
+        "reason": "Both bearings cross",
+        "correct": true,
+        "device": "30 apr 2027",
+        "deviceRole": "next_service",
+        "cloud": "30 APR 2027",
+        "cloudRole": "next_service",
+        "truthRole": "next_service"
+      },
+      {
+        "id": "Extinguisher_3",
+        "status": "FIX",
+        "reason": "Both bearings cross",
+        "correct": true,
+        "device": "22 JUN 2027",
+        "deviceRole": "next_service",
+        "cloud": "22 JUN 2027",
+        "cloudRole": "next_service",
+        "truthRole": "next_service"
+      },
+      {
+        "id": "Extinguisher_4",
+        "status": "FIX",
+        "reason": "Both bearings cross",
+        "correct": true,
+        "device": "SERVICE DUE: 17 MAY 2027",
+        "deviceRole": "next_service",
+        "cloud": "17 MAY 2027",
+        "cloudRole": "next_service",
+        "truthRole": "next_service"
+      },
+      {
+        "id": "Extinguisher_5",
+        "status": "FIX",
+        "reason": "Both bearings cross",
+        "correct": true,
+        "device": "12 DEC 2026",
+        "deviceRole": "expiry",
+        "cloud": "12 DEC 2026",
+        "cloudRole": "expiry",
+        "truthRole": "expiry"
+      },
+      {
+        "id": "Extinguisher_6",
+        "status": "FIX",
+        "reason": "Both bearings cross",
+        "correct": true,
+        "device": "05 FEB 2027",
+        "deviceRole": "next_service",
+        "cloud": "05 FEB 2027",
+        "cloudRole": "next_service",
+        "truthRole": "next_service"
+      },
+      {
+        "id": "Extinguisher_7",
+        "status": "NO_DATE",
+        "reason": "Neither bearing found a readable date",
+        "correct": null,
+        "device": "08/10/2026",
+        "deviceRole": "expiry",
+        "cloud": "08/10/2026",
+        "cloudRole": "unknown",
+        "truthRole": "last_service"
+      },
+      {
+        "id": "Extinguisher_8",
+        "status": "COCKED_HAT",
+        "reason": "The bearings read different months",
+        "correct": null,
+        "device": "19 SEP 2026",
+        "deviceRole": "next_service",
+        "cloud": "SEP 2027",
+        "cloudRole": "next_service",
+        "truthRole": "next_service"
+      },
+      {
+        "id": "Gas_Cylinder_1",
+        "status": "FIX",
+        "reason": "Both bearings cross",
+        "correct": true,
+        "device": "11/2027",
+        "deviceRole": "next_service",
+        "cloud": "11/2027",
+        "cloudRole": "next_service",
+        "truthRole": "next_service"
+      },
+      {
+        "id": "Gas_Cylinder_2",
+        "status": "COCKED_HAT",
+        "reason": "The bearings disagree on what the date means",
+        "correct": null,
+        "device": "09/2028",
+        "deviceRole": "next_service",
+        "cloud": "RETEST DATE: 09/2028",
+        "cloudRole": "hydro_test",
+        "truthRole": "next_service"
+      },
+      {
+        "id": "Gas_Cylinder_3",
+        "status": "COCKED_HAT",
+        "reason": "The bearings disagree on what the date means",
+        "correct": null,
+        "device": "06/2025",
+        "deviceRole": "next_service",
+        "cloud": "TESTED: 06/2025",
+        "cloudRole": "hydro_test",
+        "truthRole": "hydro_test"
+      },
+      {
+        "id": "Gas_Cylinder_4",
+        "status": "NO_DATE",
+        "reason": "The device bearing found no readable date",
+        "correct": null,
+        "device": "18 MAR 2026, 18 MAR 2027",
+        "deviceRole": "next_service",
+        "cloud": "18 MAR 2027",
+        "cloudRole": "next_service",
+        "truthRole": "next_service"
+      },
+      {
+        "id": "Life_jacket",
+        "status": "FIX",
+        "reason": "Both bearings cross",
+        "correct": true,
+        "device": "08/2028",
+        "deviceRole": "expiry",
+        "cloud": "08/2028",
+        "cloudRole": "expiry",
+        "truthRole": "expiry"
+      },
+      {
+        "id": "Med_kit",
+        "status": "NO_DATE",
+        "reason": "The device bearing found no readable date",
+        "correct": null,
+        "device": "06/2025\n06/2027",
+        "deviceRole": "expiry",
+        "cloud": "06/2027",
+        "cloudRole": "expiry",
+        "truthRole": "expiry"
+      },
+      {
+        "id": "Med_kit_2",
+        "status": "FIX",
+        "reason": "Both bearings cross",
+        "correct": true,
+        "device": "11/2027",
+        "deviceRole": "expiry",
+        "cloud": "11/2027",
+        "cloudRole": "expiry",
+        "truthRole": "expiry"
+      },
+      {
+        "id": "Safety_1",
+        "status": "FIX",
+        "reason": "Both bearings cross",
+        "correct": true,
+        "device": "03/2029",
+        "deviceRole": "expiry",
+        "cloud": "03/2029",
+        "cloudRole": "expiry",
+        "truthRole": "expiry"
+      },
+      {
+        "id": "Safety_3",
+        "status": "FIX",
+        "reason": "Both bearings cross",
+        "correct": true,
+        "device": "21 MAY 2027",
+        "deviceRole": "next_service",
+        "cloud": "21 MAY 2027",
+        "cloudRole": "next_service",
+        "truthRole": "next_service"
+      },
+      {
+        "id": "Safety_4",
+        "status": "NO_DATE",
+        "reason": "The device bearing found no readable date",
+        "correct": null,
+        "device": "16 SEP 2026\n16 SEP 2027",
+        "deviceRole": "next_service",
+        "cloud": "16 SEP 2027",
+        "cloudRole": "next_service",
+        "truthRole": "next_service"
+      },
+      {
+        "id": "Safety_Firstaid_box_2",
+        "status": "FIX",
+        "reason": "Both bearings cross",
+        "correct": true,
+        "device": "31 AUG 2027",
+        "deviceRole": "expiry",
+        "cloud": "31 AUG 2027",
+        "cloudRole": "expiry",
+        "truthRole": "expiry"
+      },
+      {
+        "id": "Safety_firstaid_box",
+        "status": "COCKED_HAT",
+        "reason": "The bearings disagree on what the date means",
+        "correct": null,
+        "device": "03 NOV 2026",
+        "deviceRole": "next_service",
+        "cloud": "03 NOV 2026",
+        "cloudRole": "last_service",
+        "truthRole": "last_service"
+      },
+      {
+        "id": "Smoke_alarm_1",
+        "status": "COCKED_HAT",
+        "reason": "The bearings disagree on what the date means",
+        "correct": null,
+        "device": "07/2032",
+        "deviceRole": "next_service",
+        "cloud": "07/2032",
+        "cloudRole": "expiry",
+        "truthRole": "expiry"
+      },
+      {
+        "id": "Smoke_alarm_2",
+        "status": "FIX",
+        "reason": "Both bearings cross",
+        "correct": true,
+        "device": "OCT 2031",
+        "deviceRole": "expiry",
+        "cloud": "OCT 2031",
+        "cloudRole": "expiry",
+        "truthRole": "expiry"
+      },
+      {
+        "id": "Smoke_alarm_3",
+        "status": "NO_DATE",
+        "reason": "The device bearing found no readable date",
+        "correct": null,
+        "device": "14 JUN 2030 14 JUN 2020",
+        "deviceRole": "expiry",
+        "cloud": "14 JUN 2030",
+        "cloudRole": "expiry",
+        "truthRole": "expiry"
+      },
+      {
+        "id": "med_bottle",
+        "status": "FIX",
+        "reason": "Both bearings cross",
+        "correct": true,
+        "device": "expiry: 15 Jan 2027",
+        "deviceRole": "expiry",
+        "cloud": "15 JAN 2027",
+        "cloudRole": "expiry",
+        "truthRole": "expiry"
+      }
+    ]
+  },
+  "actedOn": {
+    "device": {
+      "usable": 19,
+      "wrongMonth": 1,
+      "wrongMeaning": 3,
+      "sentBack": 5
+    },
+    "cloud": {
+      "usable": 23,
+      "wrongMonth": 0,
+      "wrongMeaning": 1,
+      "sentBack": 1
+    }
+  },
+  "devicePlain": {
+    "configuration": "nano-plain",
+    "photos": 24,
+    "correct": 13,
+    "wrong": 3,
+    "missed": 7,
+    "rightlyAbstained": 1,
+    "failedCalls": 0,
+    "misses": [
+      {
+        "id": "Extinguisher_1",
+        "outcome": "abstained",
+        "truth": "2027-3",
+        "read": "FIRE EXTINGUISHER SERVICE RECORD\nANNUAL INSPECTION\nHOME SAFE"
+      },
+      {
+        "id": "Extinguisher_2",
+        "outcome": "abstained",
+        "truth": "2027-4",
+        "read": "HOTEL FIRE SAFETY - INSPECTION RECORD\nANNUAL MAINTENANCE\nPRO"
+      },
+      {
+        "id": "Extinguisher_5",
+        "outcome": "abstained",
+        "truth": "2026-12",
+        "read": "Fill Station Fire Safety - Service Record\nExpiry Date: 12 DE"
+      },
+      {
+        "id": "Extinguisher_8",
+        "outcome": "abstained",
+        "truth": "2027-9",
+        "read": "FIRE EXTINGUISHER MAINTENANCE RECORD\nBANK SECURITY SYSTEMS C"
+      },
+      {
+        "id": "Gas_Cylinder_1",
+        "outcome": "wrong",
+        "truth": "2027-11",
+        "read": "GAS CYLINDER INSPECTION RECORD\nCERTIFIED DATE: 11/2025\nNEXT "
+      },
+      {
+        "id": "Gas_Cylinder_4",
+        "outcome": "abstained",
+        "truth": "2027-3",
+        "read": "GAS CYLINDER TEST RECORD Inspections: Annual CERTIFIED DATE:"
+      },
+      {
+        "id": "Med_kit",
+        "outcome": "wrong",
+        "truth": "2027-6",
+        "read": "06/2025"
+      },
+      {
+        "id": "Safety_4",
+        "outcome": "wrong",
+        "truth": "2027-9",
+        "read": "16 SEP 2026"
+      },
+      {
+        "id": "Smoke_alarm_1",
+        "outcome": "abstained",
+        "truth": "2032-7",
+        "read": "SERVICE RECORD\nREPLACE BY: 07/2032\nINSTALLED: 07/2022\nTESTED"
+      },
+      {
+        "id": "med_bottle",
+        "outcome": "abstained",
+        "truth": "2027-1",
+        "read": "ENTISEptic SOLUTION\nSTERILE - FOR EXTERNAL USE\nEXPIRY: 15 JA"
+      }
+    ]
+  },
+  "deviceOurs": {
+    "configuration": "nano-crossbearing",
+    "photos": 24,
+    "correct": 18,
+    "wrong": 1,
+    "missed": 4,
+    "rightlyAbstained": 1,
+    "failedCalls": 0,
+    "misses": [
+      {
+        "id": "Extinguisher_8",
+        "outcome": "wrong",
+        "truth": "2027-9",
+        "read": "19 SEP 2026"
+      },
+      {
+        "id": "Gas_Cylinder_4",
+        "outcome": "abstained",
+        "truth": "2027-3",
+        "read": "18 MAR 2026, 18 MAR 2027"
+      },
+      {
+        "id": "Med_kit",
+        "outcome": "abstained",
+        "truth": "2027-6",
+        "read": "06/2025\n06/2027"
+      },
+      {
+        "id": "Safety_4",
+        "outcome": "abstained",
+        "truth": "2027-9",
+        "read": "16 SEP 2026\n16 SEP 2027"
+      },
+      {
+        "id": "Smoke_alarm_3",
+        "outcome": "abstained",
+        "truth": "2030-6",
+        "read": "14 JUN 2030 14 JUN 2020"
+      }
+    ]
+  },
+  "cost": [
+    {
+      "configuration": "nano-plain",
+      "calls": 24,
+      "medianMs": 34638,
+      "p90Ms": 45211,
+      "bytesSent": 0,
+      "inputTokens": 0,
+      "outputTokens": 0
+    },
+    {
+      "configuration": "nano-crossbearing",
+      "calls": 24,
+      "medianMs": 26049,
+      "p90Ms": 30337,
+      "bytesSent": 0,
+      "inputTokens": 0,
+      "outputTokens": 0
+    },
+    {
+      "configuration": "cloud-plain",
+      "calls": 24,
+      "medianMs": 1894,
+      "p90Ms": 3237,
+      "bytesSent": 2691327,
+      "inputTokens": 26592,
+      "outputTokens": 2540
+    },
+    {
+      "configuration": "cloud-crossbearing",
+      "calls": 24,
+      "medianMs": 1441,
+      "p90Ms": 1726,
+      "bytesSent": 2691327,
+      "inputTokens": 31176,
+      "outputTokens": 1076
+    }
+  ]
+}

@@ -172,9 +172,9 @@ export default function Landing() {
 
       <motion.section className="chapter" {...(reduced ? {} : reveal)}>
         <p className="micro">Measured</p>
-        <h2>Ask for one date line, and get one.</h2>
-        <Generated />
+        <h2>Where the two crossed, they were right.</h2>
         <Headline />
+        <Generated />
       </motion.section>
 
       <motion.section className="chapter" {...(reduced ? {} : reveal)}>

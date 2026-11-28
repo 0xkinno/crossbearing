@@ -1,0 +1,776 @@
+{
+  "ranAt": "2026-11-28T11:13:05.225Z",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+  "cloudModel": "gemini-3.5-flash-lite",
+  "promptVersion": "666048ad",
+  "rows": [
+    {
+      "id": "Extinguisher_1",
+      "configuration": "nano-plain",
+      "reading": {
+        "printedText": "FIRE EXTINGUISHER SERVICE RECORD\nANNUAL INSPECTION\nHOME SAFE",
+        "role": "unknown",
+        "itemGuess": "Fire extinguisher label",
+        "readable": true
+      },
+      "raw": "```json\n{\n  \"printedText\": \"FIRE EXTINGUISHER SERVICE RECORD\\nANNUAL INSPECTION\\nHOME SAFETY CHECK\\nNEXT SERVICE: 14 MAR 2027\\nDATE INSPECTED: 14 MAR 2026\\nINSPECTOR: J. MILLER\\nCOMPANY: SAFEGUARD FIRE SYSTEMS\",\n  \"role\": \"label\",\n  \"itemGuess\": \"Fire extinguisher label\",\n  \"readable\": true\n}\n```",
+      "source": "on_device",
+      "ms": 63209,
+      "bytesSent": 0,
+      "tokens": null,
+      "photoSha256": "56d7b7b1eabeab263c0f9426851db53ca2e26e2fd32c65be1178fecd44577b9b"
+    },
+    {
+      "id": "Extinguisher_1",
+      "configuration": "nano-crossbearing",
+      "reading": {
+        "printedText": "14 MAR 2027",
+        "role": "next_service",
+        "itemGuess": "unknown",
+        "readable": true
+      },
+      "raw": "{\"printedText\": \"14 MAR 2027\", \"role\": \"next_service\", \"itemGuess\": \"unknown\", \"readable\": true}",
+      "source": "on_device",
+      "ms": 30337,
+      "bytesSent": 0,
+      "tokens": null,
+      "photoSha256": "56d7b7b1eabeab263c0f9426851db53ca2e26e2fd32c65be1178fecd44577b9b"
+    },
+    {
+      "id": "Extinguisher_2",
+      "configuration": "nano-plain",
+      "reading": {
+        "printedText": "HOTEL FIRE SAFETY - INSPECTION RECORD\nANNUAL MAINTENANCE\nPRO",
+        "role": "unknown",
+        "itemGuess": "fire extinguisher",
+        "readable": true
+      },
+      "raw": "```json\n{\n  \"printedText\": \"HOTEL FIRE SAFETY - INSPECTION RECORD\\nANNUAL MAINTENANCE\\nPROPERTY MANAGEMENT GROUP\\nNEXT SERVICE: 30 APR 2027\\nLAST INSPECTED: 30 APR 2026\\nINSPECTOR: A. CHEN\\nCOMPANY: PREMIER SAFETY SERVICES\",\n  \"role\": \"inspection record\",\n  \"itemGuess\": \"fire extinguisher\",\n  \"readable\": true\n}\n```",
+      "source": "on_device",
+      "ms": 44154,
+      "bytesSent": 0,
+      "tokens": null,
+      "photoSha256": "b11b8efeb538358b1f1c3bba55efc55a920692a9e208bbe3b92e14010d2efe65"
+    },
+    {
+      "id": "Extinguisher_2",
+      "configuration": "nano-crossbearing",
+      "reading": {
+        "printedText": "30 apr 2027",
+        "role": "next_service",
+        "itemGuess": "unknown",
+        "readable": true
+      },
+      "raw": "{\"printedText\": \"30 apr 2027\", \"role\": \"next_service\", \"itemGuess\": \"unknown\", \"readable\": true}",
+      "source": "on_device",
+      "ms": 26910,
+      "bytesSent": 0,
+      "tokens": null,
+      "photoSha256": "b11b8efeb538358b1f1c3bba55efc55a920692a9e208bbe3b92e14010d2efe65"
+    },
+    {
+      "id": "Extinguisher_3",
+      "configuration": "nano-plain",
+      "reading": {
+        "printedText": "NEXT INSPECTION: 22 JUN 2027",
+        "role": "unknown",
+        "itemGuess": "fire extinguisher",
+        "readable": true
+      },
+      "raw": "```json\n{\n  \"printedText\": \"NEXT INSPECTION: 22 JUN 2027\",\n  \"role\": \"inspection record\",\n  \"itemGuess\": \"fire extinguisher\",\n  \"readable\": true\n}\n```",
+      "source": "on_device",
+      "ms": 26041,
+      "bytesSent": 0,
+      "tokens": null,
+      "photoSha256": "40e452786a228a5f5badb5b595e3d0e59451a1f130a265c42daa50f0bcf31285"
+    },
+    {
+      "id": "Extinguisher_3",
+      "configuration": "nano-crossbearing",
+      "reading": {
+        "printedText": "22 JUN 2027",
+        "role": "next_service",
+        "itemGuess": "unknown",
+        "readable": true
+      },
+      "raw": "{\"printedText\":\"22 JUN 2027\",\"role\":\"next_service\",\"itemGuess\":\"unknown\",\"readable\":true}",
+      "source": "on_device",
+      "ms": 24557,
+      "bytesSent": 0,
+      "tokens": null,
+      "photoSha256": "40e452786a228a5f5badb5b595e3d0e59451a1f130a265c42daa50f0bcf31285"
+    },
+    {
+      "id": "Extinguisher_4",
+      "configuration": "nano-plain",
+      "reading": {
+        "printedText": "SERVICE DUE: 17 MAY 2027",
+        "role": "unknown",
+        "itemGuess": "fire extinguisher service due date",
+        "readable": true
+      },
+      "raw": "```json\n{\n  \"printedText\": \"SERVICE DUE: 17 MAY 2027\",\n  \"role\": \"date\",\n  \"itemGuess\": \"fire extinguisher service due date\",\n  \"readable\": true\n}\n```",
+      "source": "on_device",
+      "ms": 25210,
+      "bytesSent": 0,
+      "tokens": null,
+      "photoSha256": "127f51c5879795b9a06a994ef332c809a53c1c58f59ce4a21b0156821f215e75"
+    },
+    {
+      "id": "Extinguisher_4",
+      "configuration": "nano-crossbearing",
+      "reading": {
+        "printedText": "SERVICE DUE: 17 MAY 2027",
+        "role": "next_service",
+        "itemGuess": "next service",
+        "readable": true
+      },
+      "raw": "{\"printedText\": \"SERVICE DUE: 17 MAY 2027\", \"role\": \"next_service\", \"itemGuess\": \"next service\", \"readable\": true}",
+      "source": "on_device",
+      "ms": 26712,
+      "bytesSent": 0,
+      "tokens": null,
+      "photoSha256": "127f51c5879795b9a06a994ef332c809a53c1c58f59ce4a21b0156821f215e75"
+    },
+    {
+      "id": "Extinguisher_5",
+      "configuration": "nano-plain",
+      "reading": {
+        "printedText": "Fill Station Fire Safety - Service Record\nExpiry Date: 12 DE",
+        "role": "unknown",
+        "itemGuess": "Fire Extinguisher, Service Record",
+        "readable": true
+      },
+      "raw": "```json\n{\n  \"printedText\": \"Fill Station Fire Safety - Service Record\\nExpiry Date: 12 DEC 2026\\nLast Serviced: 12 DEC 2025\\nInspector: R. খানকে Company: PETRO-SAFE SOLUTIONS\",\n  \"role\": \"Fire Extinguisher Label\",\n  \"itemGuess\": \"Fire Extinguisher, Service Record\",\n  \"readable\": true\n}\n```",
+      "source": "on_device",
+      "ms": 39258,
+      "bytesSent": 0,
+      "tokens": null,
+      "photoSha256": "03483c5d2ae666fed8839bfff164e1e2c3f4939fbf2095c9c9c9c5323756b369"
+    },
+    {
+      "id": "Extinguisher_5",
+      "configuration": "nano-crossbearing",
+      "reading": {
+        "printedText": "12 DEC 2026",
+        "role": "expiry",
+        "itemGuess": "unknown",
+        "readable": true
+      },
+      "raw": "{\"printedText\":\"12 DEC 2026\", \"role\": \"expiry\", \"itemGuess\": \"unknown\", \"readable\": true}",
+      "source": "on_device",
+      "ms": 26049,
+      "bytesSent": 0,
+      "tokens": null,
+      "photoSha256": "03483c5d2ae666fed8839bfff164e1e2c3f4939fbf2095c9c9c9c5323756b369"
+    },
+    {
+      "id": "Extinguisher_6",
+      "configuration": "nano-plain",
+      "reading": {
+        "printedText": "SERVICE DUE: 05 FEB 2027",
+        "role": "unknown",
+        "itemGuess": "Fire extinguisher service record",
+        "readable": true
+      },
+      "raw": "```json\n{\n  \"printedText\": \"SERVICE DUE: 05 FEB 2027\",\n  \"role\": \"date\",\n  \"itemGuess\": \"Fire extinguisher service record\",\n  \"readable\": true\n}\n```",
+      "source": "on_device",
+      "ms": 27391,
+      "bytesSent": 0,
+      "tokens": null,
+      "photoSha256": "aba0a317655dc8c97c06e51a8314043a6484b768895a6ff1f7ffe8022b2f6301"
+    },
+    {
+      "id": "Extinguisher_6",
+      "configuration": "nano-crossbearing",
+      "reading": {
+        "printedText": "05 FEB 2027",
+        "role": "next_service",
+        "itemGuess": "unknown",
+        "readable": true
+      },
+      "raw": "{\"printedText\":\"05 FEB 2027\",\"role\":\"next_service\",\"itemGuess\":\"unknown\",\"readable\":true}",
+      "source": "on_device",
+      "ms": 31141,
+      "bytesSent": 0,
+      "tokens": null,
+      "photoSha256": "aba0a317655dc8c97c06e51a8314043a6484b768895a6ff1f7ffe8022b2f6301"
+    },
+    {
+      "id": "Extinguisher_7",
+      "configuration": "nano-plain",
+      "reading": {
+        "printedText": "08/10/2026",
+        "role": "unknown",
+        "itemGuess": "fire extinguisher inspection record",
+        "readable": true
+      },
+      "raw": "```json\n{\n  \"printedText\": \"08/10/2026\",\n  \"role\": \"date\",\n  \"itemGuess\": \"fire extinguisher inspection record\",\n  \"readable\": true\n}\n```",
+      "source": "on_device",
+      "ms": 25392,
+      "bytesSent": 0,
+      "tokens": null,
+      "photoSha256": "414315994a1cfe6ce449eb0ac78bf6f136466a50f8019ed9a5eef89e2423e4a4"
+    },
+    {
+      "id": "Extinguisher_7",
+      "configuration": "nano-crossbearing",
+      "reading": {
+        "printedText": "08/10/2026",
+        "role": "expiry",
+        "itemGuess": "unknown",
+        "readable": true
+      },
+      "raw": "{\"printedText\":\"08/10/2026\",\"role\":\"expiry\",\"itemGuess\":\"unknown\",\"readable\":true}",
+      "source": "on_device",
+      "ms": 24608,
+      "bytesSent": 0,
+      "tokens": null,
+      "photoSha256": "414315994a1cfe6ce449eb0ac78bf6f136466a50f8019ed9a5eef89e2423e4a4"
+    },
+    {
+      "id": "Extinguisher_8",
+      "configuration": "nano-plain",
+      "reading": {
+        "printedText": "FIRE EXTINGUISHER MAINTENANCE RECORD\nBANK SECURITY SYSTEMS C",
+        "role": "unknown",
+        "itemGuess": "fire extinguisher",
+        "readable": true
+      },
+      "raw": "```json\n{\n  \"printedText\": \"FIRE EXTINGUISHER MAINTENANCE RECORD\\nBANK SECURITY SYSTEMS CORP. - Est. 1970\\nLAST SERVICED: 19 SEP 2026\\nNEXT SERVICE DUE: SEP 2027\\nINSPECTOR ID: 472\\nLOCATION: BRANCH 03 - LOBBY\",\n  \"role\": \"label\",\n  \"itemGuess\": \"fire extinguisher\",\n  \"readable\": true\n}\n```",
+      "source": "on_device",
+      "ms": 43249,
+      "bytesSent": 0,
+      "tokens": null,
+      "photoSha256": "ef096341b3db6b26b1e059fc336b28396b9f8055ae88bd602beffc600e539824"
+    },
+    {
+      "id": "Extinguisher_8",
+      "configuration": "nano-crossbearing",
+      "reading": {
+        "printedText": "19 SEP 2026",
+        "role": "next_service",
+        "itemGuess": "unknown",
+        "readable": true
+      },
+      "raw": "{\"printedText\": \"19 SEP 2026\", \"role\": \"next_service\", \"itemGuess\": \"unknown\", \"readable\": true}",
+      "source": "on_device",
+      "ms": 26539,
+      "bytesSent": 0,
+      "tokens": null,
+      "photoSha256": "ef096341b3db6b26b1e059fc336b28396b9f8055ae88bd602beffc600e539824"
+    },
+    {
+      "id": "Gas_Cylinder_1",
+      "configuration": "nano-plain",
+      "reading": {
+        "printedText": "GAS CYLINDER INSPECTION RECORD\nCERTIFIED DATE: 11/2025\nNEXT ",
+        "role": "unknown",
+        "itemGuess": "gas cylinder",
+        "readable": true
+      },
+      "raw": "```json\n{\n  \"printedText\": \"GAS CYLINDER INSPECTION RECORD\\nCERTIFIED DATE: 11/2025\\nNEXT TEST: 11/2027\\nINSPECTOR ID: 87A\\nLOCATION: PLANT 4\",\n  \"role\": \"inspection record\",\n  \"itemGuess\": \"gas cylinder\",\n  \"readable\": true\n}\n```",
+      "source": "on_device",
+      "ms": 37701,
+      "bytesSent": 0,
+      "tokens": null,
+      "photoSha256": "68a41d45d43140df8cd6d1739361e677666793be5cdd5fd4940878e6317c3fba"
+    },
+    {
+      "id": "Gas_Cylinder_1",
+      "configuration": "nano-crossbearing",
+      "reading": {
+        "printedText": "11/2027",
+        "role": "next_service",
+        "itemGuess": "unknown",
+        "readable": true
+      },
+      "raw": "{\"printedText\":\"11/2027\",\"role\":\"next_service\",\"itemGuess\":\"unknown\",\"readable\":true}",
+      "source": "on_device",
+      "ms": 24125,
+      "bytesSent": 0,
+      "tokens": null,
+      "photoSha256": "68a41d45d43140df8cd6d1739361e677666793be5cdd5fd4940878e6317c3fba"
+    },
+    {
+      "id": "Gas_Cylinder_2",
+      "configuration": "nano-plain",
+      "reading": {
+        "printedText": "09/2028",
+        "role": "unknown",
+        "itemGuess": "retest date",
+        "readable": true
+      },
+      "raw": "```json\n{\n  \"printedText\": \"09/2028\",\n  \"role\": \"date\",\n  \"itemGuess\": \"retest date\",\n  \"readable\": true\n}\n```",
+      "source": "on_device",
+      "ms": 24236,
+      "bytesSent": 0,
+      "tokens": null,
+      "photoSha256": "dce6a08b5b9444a0c43857a7da4345cf580a3f5c0a6386502169e66a85dca61c"
+    },
+    {
+      "id": "Gas_Cylinder_2",
+      "configuration": "nano-crossbearing",
+      "reading": {
+        "printedText": "09/2028",
+        "role": "next_service",
+        "itemGuess": "unknown",
+        "readable": true
+      },
+      "raw": "{\"printedText\":\"09/2028\",\"role\":\"next_service\",\"itemGuess\":\"unknown\",\"readable\":true}",
+      "source": "on_device",
+      "ms": 23817,
+      "bytesSent": 0,
+      "tokens": null,
+      "photoSha256": "dce6a08b5b9444a0c43857a7da4345cf580a3f5c0a6386502169e66a85dca61c"
+    },
+    {
+      "id": "Gas_Cylinder_3",
+      "configuration": "nano-plain",
+      "reading": {
+        "printedText": "TESTED: 06/2025",
+        "role": "unknown",
+        "itemGuess": "compressed gas cylinder",
+        "readable": true
+      },
+      "raw": "```json\n{\n  \"printedText\": \"TESTED: 06/2025\",\n  \"role\": \"timestamp\",\n  \"itemGuess\": \"compressed gas cylinder\",\n  \"readable\": true\n}\n```",
+      "source": "on_device",
+      "ms": 26751,
+      "bytesSent": 0,
+      "tokens": null,
+      "photoSha256": "9d9de0044ab0b15bdd94cbfc619ccf08f94e7e5889bb86d585d96c579ecb8ad5"
+    },
+    {
+      "id": "Gas_Cylinder_3",
+      "configuration": "nano-crossbearing",
+      "reading": {
+        "printedText": "06/2025",
+        "role": "next_service",
+        "itemGuess": "unknown",
+        "readable": true
+      },
+      "raw": "{\"printedText\":\"06/2025\",\"role\":\"next_service\",\"itemGuess\":\"unknown\",\"readable\":true}",
+      "source": "on_device",
+      "ms": 27984,
+      "bytesSent": 0,
+      "tokens": null,
+      "photoSha256": "9d9de0044ab0b15bdd94cbfc619ccf08f94e7e5889bb86d585d96c579ecb8ad5"
+    },
+    {
+      "id": "Gas_Cylinder_4",
+      "configuration": "nano-plain",
+      "reading": {
+        "printedText": "GAS CYLINDER TEST RECORD Inspections: Annual CERTIFIED DATE:",
+        "role": "unknown",
+        "itemGuess": "gas cylinder",
+        "readable": true
+      },
+      "raw": "```json\n{\n  \"printedText\": \"GAS CYLINDER TEST RECORD Inspections: Annual CERTIFIED DATE: 18 MAR 2026 NEXT DUE: 18 MAR 2027 INSPECTOR: K. LEE TESTED (2026)\",\n  \"role\": \"test record\",\n  \"itemGuess\": \"gas cylinder\",\n  \"readable\": true,\n  \"date\": \"18 Mar 2026, 18 Mar 2027\"\n}\n```",
+      "source": "on_device",
+      "ms": 43630,
+      "bytesSent": 0,
+      "tokens": null,
+      "photoSha256": "6f89a57ff3cc169257e38374e56ee3a4e251c8b77a1ee6fe559ef7fdb1f4a445"
+    },
+    {
+      "id": "Gas_Cylinder_4",
+      "configuration": "nano-crossbearing",
+      "reading": {
+        "printedText": "18 MAR 2026, 18 MAR 2027",
+        "role": "next_service",
+        "itemGuess": "next service",
+        "readable": true
+      },
+      "raw": "{\"printedText\":\"18 MAR 2026, 18 MAR 2027\",\"role\":\"next_service\",\"itemGuess\":\"next service\",\"readable\":true}",
+      "source": "on_device",
+      "ms": 26732,
+      "bytesSent": 0,
+      "tokens": null,
+      "photoSha256": "6f89a57ff3cc169257e38374e56ee3a4e251c8b77a1ee6fe559ef7fdb1f4a445"
+    },
+    {
+      "id": "Life_jacket",
+      "configuration": "nano-plain",
+      "reading": {
+        "printedText": "BATTERY\\nEXPIRES: 08/2028\\nLIFEJACKET LIGHT - MODEL LL-300\\n",
+        "role": "unknown",
+        "itemGuess": "Life Jacket Battery",
+        "readable": true
+      },
+      "raw": "```json\n{\n  \"printedText\": \"BATTERY\\\\nEXPIRES: 08/2028\\\\nLIFEJACKET LIGHT - MODEL LL-300\\\\nUSCG APPROVAL NO: 161.112/43/0\\\\nSOLAS COMPLIANT\",\n  \"role\": \"Battery\",\n  \"itemGuess\": \"Life Jacket Battery\",\n  \"readable\": true\n}\n```",
+      "source": "on_device",
+      "ms": 37475,
+      "bytesSent": 0,
+      "tokens": null,
+      "photoSha256": "b6a976803bce8668f1b65bc65aee968da1bd3d856d08b7f82a9ab7fe5bd8dc75"
+    },
+    {
+      "id": "Life_jacket",
+      "configuration": "nano-crossbearing",
+      "reading": {
+        "printedText": "08/2028",
+        "role": "expiry",
+        "itemGuess": "battery",
+        "readable": true
+      },
+      "raw": "{\"printedText\":\"08/2028\",\"role\":\"expiry\",\"itemGuess\":\"battery\",\"readable\":true}",
+      "source": "on_device",
+      "ms": 22016,
+      "bytesSent": 0,
+      "tokens": null,
+      "photoSha256": "b6a976803bce8668f1b65bc65aee968da1bd3d856d08b7f82a9ab7fe5bd8dc75"
+    },
+    {
+      "id": "med_bottle",
+      "configuration": "nano-plain",
+      "reading": {
+        "printedText": "ENTISEptic SOLUTION\nSTERILE - FOR EXTERNAL USE\nEXPIRY: 15 JA",
+        "role": "unknown",
+        "itemGuess": "Antiseptic solution bottle",
+        "readable": true
+      },
+      "raw": "```json\n{\n  \"printedText\": \"ENTISEptic SOLUTION\\nSTERILE - FOR EXTERNAL USE\\nEXPIRY: 15 JAN 2027\\nLot: 998877\\nCONTENTS: 50ml\",\n  \"role\": \"label\",\n  \"itemGuess\": \"Antiseptic solution bottle\",\n  \"readable\": true\n}\n```",
+      "source": "on_device",
+      "ms": 34638,
+      "bytesSent": 0,
+      "tokens": null,
+      "photoSha256": "dab5254453cc06349fa6af6983e5f9c809b069f3d9d7c7ce40e64327c5138521"
+    },
+    {
+      "id": "med_bottle",
+      "configuration": "nano-crossbearing",
+      "reading": {
+        "printedText": "expiry: 15 Jan 2027",
+        "role": "expiry",
+        "itemGuess": "unknown",
+        "readable": true
+      },
+      "raw": "{\"printedText\": \"expiry: 15 Jan 2027\", \"role\": \"expiry\", \"itemGuess\": \"unknown\", \"readable\": true}",
+      "source": "on_device",
+      "ms": 25158,
+      "bytesSent": 0,
+      "tokens": null,
+      "photoSha256": "dab5254453cc06349fa6af6983e5f9c809b069f3d9d7c7ce40e64327c5138521"
+    },
+    {
+      "id": "Med_kit_2",
+      "configuration": "nano-plain",
+      "reading": {
+        "printedText": "MARINE DISTRESS FLARE\nRED HANDHELD\nEXpiry: 11/2027\nLOT: 1948",
+        "role": "unknown",
+        "itemGuess": "flare",
+        "readable": true
+      },
+      "raw": "```json\n{\n  \"printedText\": \"MARINE DISTRESS FLARE\\nRED HANDHELD\\nEXpiry: 11/2027\\nLOT: 19483\\nUSCG APPROVAL NO: 160.021/15/10\\nSOLAS 74/88\\nINSTRUCTIONS:\\nREMOVE CAP. PULL TAB.\\nCE\",\n  \"role\": \"expiration_date\",\n  \"itemGuess\": \"flare\",\n  \"readable\": true\n}\n```",
+      "source": "on_device",
+      "ms": 45211,
+      "bytesSent": 0,
+      "tokens": null,
+      "photoSha256": "be89f274db6b8e773b576d7d951d473fe13ed28f2c82d2c7e1d536e84b7a63d0"
+    },
+    {
+      "id": "Med_kit_2",
+      "configuration": "nano-crossbearing",
+      "reading": {
+        "printedText": "11/2027",
+        "role": "expiry",
+        "itemGuess": "unknown",
+        "readable": true
+      },
+      "raw": "{\"printedText\":\"11/2027\",\"role\":\"expiry\",\"itemGuess\":\"unknown\",\"readable\":true}",
+      "source": "on_device",
+      "ms": 23805,
+      "bytesSent": 0,
+      "tokens": null,
+      "photoSha256": "be89f274db6b8e773b576d7d951d473fe13ed28f2c82d2c7e1d536e84b7a63d0"
+    },
+    {
+      "id": "Med_kit",
+      "configuration": "nano-plain",
+      "reading": {
+        "printedText": "06/2025",
+        "role": "unknown",
+        "itemGuess": "Sterile Wound Dressing",
+        "readable": true
+      },
+      "raw": "```json\n{\n  \"printedText\": \"06/2025\",\n  \"role\": \"expirationDate\",\n  \"itemGuess\": \"Sterile Wound Dressing\",\n  \"readable\": true\n}\n```",
+      "source": "on_device",
+      "ms": 24169,
+      "bytesSent": 0,
+      "tokens": null,
+      "photoSha256": "c021e2570cee34ab387edf386391a6508e67645e59d947e252e7d8e51e2fd665"
+    },
+    {
+      "id": "Med_kit",
+      "configuration": "nano-crossbearing",
+      "reading": {
+        "printedText": "06/2025\n06/2027",
+        "role": "expiry",
+        "itemGuess": "unknown",
+        "readable": true
+      },
+      "raw": "{\"printedText\": \"06/2025\\n06/2027\", \"role\": \"expiry\", \"itemGuess\": \"unknown\", \"readable\": true}",
+      "source": "on_device",
+      "ms": 28773,
+      "bytesSent": 0,
+      "tokens": null,
+      "photoSha256": "c021e2570cee34ab387edf386391a6508e67645e59d947e252e7d8e51e2fd665"
+    },
+    {
+      "id": "Safety_1",
+      "configuration": "nano-plain",
+      "reading": {
+        "printedText": "MARINE DISTRESS SIGNALS - PACK TYPE A\nUSE BEFORE: 03/2029\nLO",
+        "role": "unknown",
+        "itemGuess": "marine distress flares pack",
+        "readable": true
+      },
+      "raw": "```json\n{\n  \"printedText\": \"MARINE DISTRESS SIGNALS - PACK TYPE A\\nUSE BEFORE: 03/2029\\nLOT NO: P-99887\\nCONTENTS: 4 RED, 2 WHITE FLARES\\nSOLAS 74/88 APPROVED\\nMANUFACTURED: 03/2025\",\n  \"role\": \"sticker\",\n  \"itemGuess\": \"marine distress flares pack\",\n  \"readable\": true\n}\n```",
+      "source": "on_device",
+      "ms": 41397,
+      "bytesSent": 0,
+      "tokens": null,
+      "photoSha256": "c31b3b427bdee718fb15f6a60868e8875fd4fc794fe23311222fda84b92835d5"
+    },
+    {
+      "id": "Safety_1",
+      "configuration": "nano-crossbearing",
+      "reading": {
+        "printedText": "03/2029",
+        "role": "expiry",
+        "itemGuess": "03/2025",
+        "readable": true
+      },
+      "raw": "{\"printedText\": \"03/2029\", \"role\": \"expiry\", \"itemGuess\": \"03/2025\", \"readable\": true}",
+      "source": "on_device",
+      "ms": 26127,
+      "bytesSent": 0,
+      "tokens": null,
+      "photoSha256": "c31b3b427bdee718fb15f6a60868e8875fd4fc794fe23311222fda84b92835d5"
+    },
+    {
+      "id": "Safety_3",
+      "configuration": "nano-plain",
+      "reading": {
+        "printedText": "21 MAY 2027",
+        "role": "unknown",
+        "itemGuess": "Liferaft Service Record",
+        "readable": true
+      },
+      "raw": "```json\n{\n  \"printedText\": \"21 MAY 2027\",\n  \"role\": \"Next Service Due Date\",\n  \"itemGuess\": \"Liferaft Service Record\",\n  \"readable\": true\n}\n```",
+      "source": "on_device",
+      "ms": 23952,
+      "bytesSent": 0,
+      "tokens": null,
+      "photoSha256": "5322d846c4b05e7f60d6c908c2475299a402102a80ea34a55e8d11283c56fb96"
+    },
+    {
+      "id": "Safety_3",
+      "configuration": "nano-crossbearing",
+      "reading": {
+        "printedText": "21 MAY 2027",
+        "role": "next_service",
+        "itemGuess": "unknown",
+        "readable": true
+      },
+      "raw": "{\"printedText\": \"21 MAY 2027\", \"role\": \"next_service\", \"itemGuess\": \"unknown\", \"readable\": true}",
+      "source": "on_device",
+      "ms": 24416,
+      "bytesSent": 0,
+      "tokens": null,
+      "photoSha256": "5322d846c4b05e7f60d6c908c2475299a402102a80ea34a55e8d11283c56fb96"
+    },
+    {
+      "id": "Safety_4",
+      "configuration": "nano-plain",
+      "reading": {
+        "printedText": "16 SEP 2026",
+        "role": "unknown",
+        "itemGuess": "liferaft",
+        "readable": true
+      },
+      "raw": "```json\n{\n  \"printedText\": \"16 SEP 2026\",\n  \"role\": \"expiration date\",\n  \"itemGuess\": \"liferaft\",\n  \"readable\": true\n}\n```",
+      "source": "on_device",
+      "ms": 22663,
+      "bytesSent": 0,
+      "tokens": null,
+      "photoSha256": "f5116af6fc38242939437f4dea7035c9802510c114b10699042d7c4025389bf3"
+    },
+    {
+      "id": "Safety_4",
+      "configuration": "nano-crossbearing",
+      "reading": {
+        "printedText": "16 SEP 2026\n16 SEP 2027",
+        "role": "next_service",
+        "itemGuess": "unknown",
+        "readable": true
+      },
+      "raw": "{\"printedText\": \"16 SEP 2026\\n16 SEP 2027\", \"role\": \"next_service\", \"itemGuess\": \"unknown\", \"readable\": true}",
+      "source": "on_device",
+      "ms": 27858,
+      "bytesSent": 0,
+      "tokens": null,
+      "photoSha256": "f5116af6fc38242939437f4dea7035c9802510c114b10699042d7c4025389bf3"
+    },
+    {
+      "id": "Safety_Firstaid_box_2",
+      "configuration": "nano-plain",
+      "reading": {
+        "printedText": "FIRST AID KIT - CONTENTS CHECK\nKIT EXPIRED: 31 AUG 2027\nLAST",
+        "role": "unknown",
+        "itemGuess": "first aid kit expiry date",
+        "readable": true
+      },
+      "raw": "```json\n{\n  \"printedText\": \"FIRST AID KIT - CONTENTS CHECK\\nKIT EXPIRED: 31 AUG 2027\\nLAST INSPECTED: 31 AUG 2025\\nCHECKED BY: D. RIVERA\\nLOCATION: OFFICE - FLOOR 2\",\n  \"role\": \"expiry_date\",\n  \"itemGuess\": \"first aid kit expiry date\",\n  \"readable\": true\n}\n```",
+      "source": "on_device",
+      "ms": 37573,
+      "bytesSent": 0,
+      "tokens": null,
+      "photoSha256": "8c34f5f4611422f1a42dbf41afedadd65027bae17b38e1ada396e710cc15af92"
+    },
+    {
+      "id": "Safety_Firstaid_box_2",
+      "configuration": "nano-crossbearing",
+      "reading": {
+        "printedText": "31 AUG 2027",
+        "role": "expiry",
+        "itemGuess": "unknown",
+        "readable": true
+      },
+      "raw": "{\"printedText\": \"31 AUG 2027\", \"role\": \"expiry\", \"itemGuess\": \"unknown\", \"readable\": true}",
+      "source": "on_device",
+      "ms": 25404,
+      "bytesSent": 0,
+      "tokens": null,
+      "photoSha256": "8c34f5f4611422f1a42dbf41afedadd65027bae17b38e1ada396e710cc15af92"
+    },
+    {
+      "id": "Safety_firstaid_box",
+      "configuration": "nano-plain",
+      "reading": {
+        "printedText": "03 NOV 2026",
+        "role": "unknown",
+        "itemGuess": "first aid kit inspection record",
+        "readable": true
+      },
+      "raw": "```json\n{\n  \"printedText\": \"03 NOV 2026\",\n  \"role\": \"date\",\n  \"itemGuess\": \"first aid kit inspection record\",\n  \"readable\": true\n}\n```",
+      "source": "on_device",
+      "ms": 2367812,
+      "bytesSent": 0,
+      "tokens": null,
+      "photoSha256": "1b48c1695a23412238eaf40d9d046cf6f5bbf15daf8f6749bbf4689dfa9301ad"
+    },
+    {
+      "id": "Safety_firstaid_box",
+      "configuration": "nano-crossbearing",
+      "reading": {
+        "printedText": "03 NOV 2026",
+        "role": "next_service",
+        "itemGuess": "unknown",
+        "readable": true
+      },
+      "raw": "{\"printedText\": \"03 NOV 2026\", \"role\": \"next_service\", \"itemGuess\": \"unknown\", \"readable\": true}",
+      "source": "on_device",
+      "ms": 8512323,
+      "bytesSent": 0,
+      "tokens": null,
+      "photoSha256": "1b48c1695a23412238eaf40d9d046cf6f5bbf15daf8f6749bbf4689dfa9301ad"
+    },
+    {
+      "id": "Smoke_alarm_1",
+      "configuration": "nano-plain",
+      "reading": {
+        "printedText": "SERVICE RECORD\nREPLACE BY: 07/2032\nINSTALLED: 07/2022\nTESTED",
+        "role": "unknown",
+        "itemGuess": "smoke detector",
+        "readable": true
+      },
+      "raw": "```json\n{\n  \"printedText\": \"SERVICE RECORD\\nREPLACE BY: 07/2032\\nINSTALLED: 07/2022\\nTESTED: \\n\",\n  \"role\": \"label\",\n  \"itemGuess\": \"smoke detector\",\n  \"readable\": true\n}\n```",
+      "source": "on_device",
+      "ms": 20564,
+      "bytesSent": 0,
+      "tokens": null,
+      "photoSha256": "a2acbe1f899905aa0f8aabd08c679f448965e2b5b171f87b5511bc832c26766e"
+    },
+    {
+      "id": "Smoke_alarm_1",
+      "configuration": "nano-crossbearing",
+      "reading": {
+        "printedText": "07/2032",
+        "role": "next_service",
+        "itemGuess": "unknown",
+        "readable": true
+      },
+      "raw": "{\"printedText\": \"07/2032\", \"role\": \"next_service\", \"itemGuess\": \"unknown\", \"readable\": true}",
+      "source": "on_device",
+      "ms": 17074,
+      "bytesSent": 0,
+      "tokens": null,
+      "photoSha256": "a2acbe1f899905aa0f8aabd08c679f448965e2b5b171f87b5511bc832c26766e"
+    },
+    {
+      "id": "Smoke_alarm_2",
+      "configuration": "nano-plain",
+      "reading": {
+        "printedText": "OCT 2031",
+        "role": "unknown",
+        "itemGuess": "Smoke Alarm",
+        "readable": true
+      },
+      "raw": "```json\n{\n  \"printedText\": \"OCT 2031\",\n  \"role\": \"expirationDate\",\n  \"itemGuess\": \"Smoke Alarm\",\n  \"readable\": true\n}\n```",
+      "source": "on_device",
+      "ms": 19056,
+      "bytesSent": 0,
+      "tokens": null,
+      "photoSha256": "bb00ed47c77c0132c5d2bd66b06b67133b76a45aa0eb09482b7ba0f0d765e9d1"
+    },
+    {
+      "id": "Smoke_alarm_2",
+      "configuration": "nano-crossbearing",
+      "reading": {
+        "printedText": "OCT 2031",
+        "role": "expiry",
+        "itemGuess": "OCT 2031",
+        "readable": true
+      },
+      "raw": "{\"printedText\":\"OCT 2031\",\"role\":\"expiry\",\"itemGuess\":\"OCT 2031\",\"readable\":true}",
+      "source": "on_device",
+      "ms": 17847,
+      "bytesSent": 0,
+      "tokens": null,
+      "photoSha256": "bb00ed47c77c0132c5d2bd66b06b67133b76a45aa0eb09482b7ba0f0d765e9d1"
+    },
+    {
+      "id": "Smoke_alarm_3",
+      "configuration": "nano-plain",
+      "reading": {
+        "printedText": "SMOKE ALARM - MODEL SA-100 \\nREPLACE BEFORE: 14 JUN 2030 \\nM",
+        "role": "unknown",
+        "itemGuess": "smoke alarm",
+        "readable": true
+      },
+      "raw": "```json\n{\n  \"printedText\": \"SMOKE ALARM - MODEL SA-100 \\\\nREPLACE BEFORE: 14 JUN 2030 \\\\nMFG DATE: 14 JUN 2020 \\\\nTEST WEEKLY \\\\nDO NOT PAINT\",\n  \"role\": \"manufacture_date\",\n  \"itemGuess\": \"smoke alarm\",\n  \"readable\": true\n}\n```",
+      "source": "on_device",
+      "ms": 25553,
+      "bytesSent": 0,
+      "tokens": null,
+      "photoSha256": "0ac2260326fb2864c9c6a9e750644aaf0d7402336c7781a33b36fe5f15b55c42"
+    },
+    {
+      "id": "Smoke_alarm_3",
+      "configuration": "nano-crossbearing",
+      "reading": {
+        "printedText": "14 JUN 2030 14 JUN 2020",
+        "role": "expiry",
+        "itemGuess": "Manufacture Date",
+        "readable": true
+      },
+      "raw": "{\"printedText\": \"14 JUN 2030 14 JUN 2020\", \"role\": \"expiry\", \"itemGuess\": \"Manufacture Date\", \"readable\": true}",
+      "source": "on_device",
+      "ms": 18222,
+      "bytesSent": 0,
+      "tokens": null,
+      "photoSha256": "0ac2260326fb2864c9c6a9e750644aaf0d7402336c7781a33b36fe5f15b55c42"
+    }
+  ]
+}

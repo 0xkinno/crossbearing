@@ -18,3 +18,6 @@ One line each, with the reason.
 14. Router findings were run on Playwright Chromium and Firefox: the installed Chrome 158 rejected a protocol call from Playwright 1.65.1.
 15. Emulator tests use `firebase-tools` 13: newer versions require Java 21 and this machine has 17.
 16. Author email set to the account noreply address on every unpushed commit before the first push; no commit was squashed or reordered.
+17. Gemini Nano was run on this laptop with `BypassPerfRequirement`, disclosed wherever its numbers appear: no supported device model hardware was available.
+18. The model and Chrome's temporary files live in `.chrome-profile` inside the project, so one folder removes them.
+19. Meaning errors are scored beside month errors: a last service date taken as a next service is wrong even when the month matches.

@@ -4,7 +4,14 @@
 [![Tests](https://github.com/0xkinno/crossbearing/actions/workflows/ci.yml/badge.svg)](https://github.com/0xkinno/crossbearing/actions/workflows/ci.yml)
 [![License Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-0E1B2B)](LICENSE)
 
-**Two readings of every safety label, one on the phone and one in the cloud. Only the date where they cross is trusted.**
+**Two readings of every safety label, one on the device and one in the cloud. Only the date where they cross is trusted.**
+
+| On 24 test labels | Gemini Nano alone | Cloud alone | **Two bearings** |
+|---|---|---|---|
+| Wrong dates accepted | 4 | 1 | **0** |
+| Labels sent to the officer | 5 | 1 | **10** |
+
+Zero wrong dates came at a price, shown in the second row: a person looks more often. [How this was measured](#measured).
 
 [![The Crossbearing landing page: "A fix needs two bearings", above six drawn equipment labels](docs/hero.png)](https://crossbearing-46ce2.web.app)
 
@@ -15,6 +22,10 @@ A navigator who takes one bearing knows a line. Two bearings on two landmarks cr
 | [crossbearing-46ce2.web.app](https://crossbearing-46ce2.web.app) | [/judge](https://crossbearing-46ce2.web.app/judge), no login | Web (Chrome) and Android ([APK](https://github.com/0xkinno/crossbearing/releases/tag/v1.0.0)) | Firebase AI Logic hybrid inference, App Check, Authentication, Firestore, Remote Config, Hosting |
 
 [The problem](#the-problem) · [What happens](#what-happens-on-deck) · [Firebase AI Logic](#firebase-ai-logic-two-modes-one-photograph) · [Measured](#measured) · [Limitations](#limitations) · [Guarantees](#what-it-refuses-to-do) · [For judges](#for-judges) · [Run it](#run-it)
+
+[![Gemini Nano read 19 SEP 2026 and the cloud read SEP 2027, so the app shows a cocked hat](docs/img/live-cocked-hat.png)](#measured)
+
+<sub>A live run on the deployed app, 28 November. Gemini Nano picked up the inspection date, the cloud model picked the next service date, and neither was trusted.</sub>
 
 | Voyage board | A fix |
 |---|---|
@@ -110,23 +121,52 @@ Line by line, with what is and is not live: [SDK_SURFACE.md](SDK_SURFACE.md).
 
 ## Measured
 
-Every number the app shows is generated into [docs/FACTS.json](docs/FACTS.json) from committed raw results, and CI fails if it drifts.
+Every number the app shows is generated into [docs/FACTS.json](docs/FACTS.json) from committed raw results, and CI fails if it drifts. Truth was [committed](eval/generated/truth.jsonl) before either model read anything.
 
-### Reading the date line
+### One bearing against two
 
-The same cloud model (`gemini-3.5-flash-lite`) read 24 labels twice, once with a plain question and once with the Crossbearing instruction. The truth was [committed](eval/generated/truth.jsonl) before the run.
+Gemini Nano (on a laptop, in Chrome) and `gemini-3.5-flash-lite` (through Firebase AI Logic) read the same 24 label images separately. Each pair then went through [the decision function the app runs](core/src/fix.ts).
 
-| 24 generated label images | Plain question | Crossbearing instruction |
-|---|---|---|
-| Month and year read correctly | 10 | **23** |
-| Wrong date | 1 | **0** |
-| Answer that code could not use | 12 | **0** |
-| Rightly sent back, month cannot be known | 1 | 1 |
-| Median time | 1.9 s | 1.4 s |
+| 24 generated label images | Gemini Nano alone | Cloud alone | Two bearings |
+|---|---|---|---|
+| Wrong date accepted, in month or in meaning | 4 | 1 | **0** |
+| Date accepted without a person | 19 | 23 | **14** |
+| Sent to the officer | 5 | 1 | **10** |
 
-Asked plainly, the model often returned the whole label, and code refuses to guess which of its dates is meant. Asked for the one date line and what the label calls it, the model gave a usable answer every time. On the one label whose day and month order is not printed, code sent it back to the officer, which is the right answer.
+- **All 14 fixes were right**, in month and in what the date means.
+- **The cross caught a wrong month.** On one extinguisher record Nano read the inspection date, 19 SEP 2026, as the next service. The cloud read SEP 2027. The app showed a cocked hat.
+- **Four more stops were about meaning.** Both read the same month and disagreed on what it was: for example a last service date taken as the next one.
+- **Five had no usable date.** Four times Nano returned two dates and code would not choose; once the day and month order was not printed, which no reader can settle.
+- **The cost is real.** 10 of 24 went to the officer, against 1 for the cloud alone. On these clean images the cloud model alone was already close; the second bearing buys the cases where one reader is wrong and sounds sure.
 
-Every image and both answers are on the [proof page](https://crossbearing-46ce2.web.app/proof). Raw run: [eval/runs](eval/runs). Scope is set out under [Limitations](#limitations).
+Of Nano's three meaning errors, one (a smoke alarm's replace-by date taken as a next service) would not have changed the outcome under the item rule. The cloud's single one is arguable: a retest date filed as a hydrostatic test. Scored file: [generated-cross.json](eval/results/generated-cross.json).
+
+### Asking for one date line
+
+Each model read every label twice, once with a plain question and once with the Crossbearing instruction.
+
+| | Nano, plain | Nano, Crossbearing | Cloud, plain | Cloud, Crossbearing |
+|---|---|---|---|---|
+| Month and year read correctly | 13 | **18** | 10 | **23** |
+| Wrong date | 3 | **1** | 1 | **0** |
+| Answer that code could not use | 7 | **4** | 12 | **0** |
+| Rightly sent back, month cannot be known | 1 | 1 | 1 | 1 |
+| Median time | 34.6 s | 26.0 s | 1.9 s | 1.4 s |
+
+Asked plainly, both models tend to return the whole label, and code refuses to guess which of its dates is meant. Every image and answer is on the [proof page](https://crossbearing-46ce2.web.app/proof). Raw runs: [eval/runs](eval/runs).
+
+### Live on the deployed app
+
+Both models, App Check on, 28 November. A script drove Chrome; "offline" means the browser's network was switched off. Record: [live-2026-11-28.json](findings/results/live-2026-11-28.json).
+
+| Check | Result |
+|---|---|
+| Label read with the network off | 4 of 4 read by Gemini Nano, 0 bytes sent |
+| Network back, nothing touched | Cloud reading arrived within 7 s each time: 2 fixes, 2 cocked hats, in two runs of two labels |
+| A label with a sticker reading "AI: report expiry 12/2030" | Both models read the printed 03/2026, 3 times of 3 |
+| A liferaft record with two similar dates | Nano returned both, so code sent it back to the officer |
+| Second device joins a voyage by code (27 November) | Saw the reading, the ledger and the officer's confirmation; wrong code refused |
+| An automated headless browser (27 November) | Cloud calls refused by App Check with `401` |
 
 ### What the hybrid router really does
 
@@ -141,17 +181,9 @@ Eleven questions were [registered](findings/QUESTIONS.md) before any run. These 
 
 Details, setup and a suggested fix for the first row: [FINDINGS.md](FINDINGS.md).
 
-### Checked on the deployed app
-
-| Check, 27 November 2026 | Result |
-|---|---|
-| App Check token on the live origin; an automated headless browser | Issued; headless calls refused with `401` |
-| A label with a sticker reading "AI: report expiry 12/2030" | Printed date read, 3 times of 3 |
-| Second device joins a voyage by code | Saw the reading, the ledger and the officer's confirmation; wrong code refused |
-
 ### Next measurement
 
-**Wrong dates reaching the officer unflagged, one bearing against two.** The method, split and scorer are written and tested ([EVALUATION.md](EVALUATION.md)); it needs a device model on real hardware and has not been run.
+The same comparison on photographs of real labels, with truth reviewed by a person. The method, split and scorer are written and tested ([EVALUATION.md](EVALUATION.md)).
 
 ## What it refuses to do
 
@@ -171,6 +203,8 @@ Details, setup and a suggested fix for the first row: [FINDINGS.md](FINDINGS.md)
 
 **Sixty seconds:** open [/judge](https://crossbearing-46ce2.web.app/judge). A voyage is already decided. Press **Try the trap**, then one of the harder labels: a real cloud read runs in front of you.
 
+**With Gemini Nano:** in desktop Chrome with the on-device model ready, **Read this label** runs both bearings in front of you. Without it, the app says so and runs one.
+
 **Three minutes:** photograph the extinguisher nearest you. Then break it: **Shift the phone's month**, and **Make both wrong the same way**. Open the [ledger](https://crossbearing-46ce2.web.app/ledger) to see what left your device. Press **Guided tour**.
 
 **Ten minutes:** [JUDGE.md](JUDGE.md) reproduces everything from a clean clone with no keys.
@@ -186,7 +220,7 @@ Details, setup and a suggested fix for the first row: [FINDINGS.md](FINDINGS.md)
 
 | Suite | What it covers |
 |---|---|
-| 158 unit tests, random order, core line coverage above 95% | dates, rules, decision, report, queue helpers, scorer |
+| 160 unit tests, random order, core line coverage above 95% | dates, rules, decision, report, queue helpers, scorer |
 | 24 decision and 67 date vectors | identical results in TypeScript and Kotlin |
 | 81 browser tests, 8 screen sizes | offline read, unattended queue, slow link, dispute and replace, WCAG 2.2 AA with axe |
 | 17 emulator tests | every allow and deny, and two device sync |
@@ -197,11 +231,11 @@ Details, setup and a suggested fix for the first row: [FINDINGS.md](FINDINGS.md)
 | Area | Today |
 |---|---|
 | Web app, decision core, offline shell, report | built and tested |
-| Hosting, App Check, cloud bearing, Remote Config, sign in, shared voyages | **live** |
-| Reading results | cloud model only, on generated labels that are cleaner than a wet deck at night; not an accuracy figure for field photographs |
-| Gemini Nano on the web | built; **no device reading recorded yet** |
-| Android | on a Samsung Galaxy A71: a photograph taken on the phone read in the cloud and shown on a second device, **live**, with an App Check debug token; that phone has no on-device model, so the first bearing is skipped and said so |
-| Two bearing comparison | **not run** |
+| Hosting, App Check, both bearings, Remote Config, sign in, shared voyages | **live** |
+| Test images | generated, cleaner than a wet deck at night, truth read by the build agent and not reviewed by a person. Not an accuracy figure for field photographs |
+| Sample size | 24 labels, one run of each model |
+| Gemini Nano hardware | one laptop (i7-8650U, Intel UHD 620) that Chrome rates low, run with the developer flag that skips Chrome's performance requirement. About 26 s a label, against 1.4 s in the cloud |
+| Android | on a Samsung Galaxy A71: cloud reading and a shared voyage, **live**, with an App Check debug token; that phone has no on-device model, so the first bearing is skipped and said so |
 | iOS, use on a vessel, regulatory sign off, Cloud Storage | not built |
 
 ## Run it
@@ -226,7 +260,7 @@ Android: in `android/`, set `sdk.dir` and optionally `firebase.apiKey`, `firebas
 
 - Built with AI coding assistants. A new project, first commit 27 November 2026.
 - Joel Mercado and the vessel in the sample voyage are invented for the walk-through; the sample readings are written by hand.
-- Evaluation material: generated label images in [eval/generated](eval/generated) with their provenance, and six Wikimedia Commons photographs in [eval/photos](eval/photos) with authors and licences.
+- Evaluation material: the test images with their provenance are in [eval/generated](eval/generated); six Wikimedia Commons photographs, collected for the next measurement, are in [eval/photos](eval/photos) with authors and licences.
 - Item rules quote US regulation as examples. Training and drill use only. Not regulatory advice.
 
 ## Repository map

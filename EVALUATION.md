@@ -1,23 +1,50 @@
 # Evaluation
 
-**Headline status: NOT RUN.** No model has read any evaluation photograph, so there is no two bearing number yet. A separate one brain measurement on generated images has run.
+**Status.** The two bearing comparison has run on 24 generated label images. It has **not** run on photographs of real labels; that is the next measurement.
 
-## Generated set: the cloud instruction, run 28 November 2026
+## Generated set, 28 November 2026
 
-24 images made by an image generator, each carrying a signed C2PA manifest from Google declaring it AI generated (`eval/generated/PROVENANCE.csv`). Truth committed before the run in `eval/generated/truth.jsonl`, read by the build agent and not reviewed by a person. Run: `eval/runs/generated-cloud-2026-11-28.json`, cloud bearing only, on the deployed `/eval.html?bearings=cloud`. Score: `node eval/score.ts generated <run>`.
+24 images made by an image generator, each carrying a signed C2PA manifest from Google declaring it AI generated (`eval/generated/PROVENANCE.csv`). Truth committed before any model run in `eval/generated/truth.jsonl`, read by the build agent and not reviewed by a person.
 
-| | Plain question | Crossbearing instruction |
+| Run | File | Where |
 |---|---|---|
-| Correct month and year | 10 | 23 |
-| Wrong | 1 | 0 |
-| Unusable by code | 12 | 0 |
-| Rightly sent back | 1 | 1 |
-| Median ms | 1894 | 1441 |
-| Output tokens, all 24 | 2540 | 1076 |
+| Cloud, `gemini-3.5-flash-lite` | `eval/runs/generated-cloud-2026-11-28.json` | deployed `/eval.html?bearings=cloud` |
+| Device, Gemini Nano | `eval/runs/generated-device-2026-11-28.json` (conditions in the `.meta.json` beside it) | deployed `/eval.html?bearings=device`, laptop Chrome |
 
-Misses of the plain question, by id, are in `eval/results/generated.json`: twelve were whole label transcriptions with several dates, which the parser refuses, and one gave the earlier certified date. Under the Crossbearing instruction the label meaning differed from truth on 2 of 24 (a retest date read as a hydrostatic test; the unprinted order label given no role).
+```
+node eval/score.ts generated eval/runs/generated-cloud-2026-11-28.json
+node eval/score.ts cross-generated eval/runs/generated-device-2026-11-28.json eval/runs/generated-cloud-2026-11-28.json
+```
 
-Limits: generated images are clean and regular; the prompt was written before these images existed but was not tuned against a held-out split of them; one brain only; one run. This result is never merged with the photograph set.
+### Two bearings
+
+Decided per label by `decide()` in `core/src/fix.ts`, the function the app runs.
+
+| | Nano alone | Cloud alone | Two bearings |
+|---|---|---|---|
+| Usable date, accepted without a person | 19 | 23 | 14 |
+| of those, wrong month | 1 | 0 | 0 |
+| of those, wrong meaning | 3 | 1 | 0 |
+| Sent to the officer | 5 | 1 | 10 |
+
+The 10: one month dispute (`Extinguisher_8`), four meaning disputes (`Gas_Cylinder_2`, `Gas_Cylinder_3`, `Safety_firstaid_box`, `Smoke_alarm_1`), five with no usable date (`Extinguisher_7`, which no reader can settle, and four where Nano returned two dates).
+
+The scorer written before the run (`crossScore`) compares months only. It calls the four meaning disputes "false disputes" because the months agree, and reports them that way in the scored file. Against the registered truth, one of the two readings had the meaning wrong in each of the four. The meaning counts above were added to the scorer after the runs, and are labelled here for that reason.
+
+Read with care: `Smoke_alarm_1` (replace-by read as next service) would have reached the same outcome under the item rule. `Gas_Cylinder_2` (a retest date filed as hydrostatic test) is arguable.
+
+### One reader, two instructions
+
+| | Nano plain | Nano Crossbearing | Cloud plain | Cloud Crossbearing |
+|---|---|---|---|---|
+| Correct month and year | 13 | 18 | 10 | 23 |
+| Wrong | 3 | 1 | 1 | 0 |
+| Unusable by code | 7 | 4 | 12 | 0 |
+| Rightly sent back | 1 | 1 | 1 | 1 |
+| Median ms | 34638 | 26049 | 1894 | 1441 |
+
+### Limits
+Generated images are clean and regular. The prompt was written before these images existed but was not tuned against a held-out split of them. One run per model. Device timings are from one low rated laptop that slept during the run; two timings include that sleep. This result is never merged with the photograph set.
 
 ## Question
 How many wrong dates reach the officer unflagged with one bearing (device alone) against two (device and cloud and code)? Both directions are reported: silent errors (both agree, both wrong) and false disputes (the device was right and the officer was still interrupted).
@@ -39,4 +66,4 @@ Drafted by the build agent reading each image at full resolution (a third reader
 - Month and year decide correctness. Reading any date from a photo labelled unreadable counts as wrong.
 
 ## Misses
-None recorded; nothing has run.
+None on the photograph set; nothing has run on it. Misses on the generated set are listed above and in `eval/results/`.

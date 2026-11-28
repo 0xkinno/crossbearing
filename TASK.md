@@ -21,11 +21,11 @@ Ticked only when done and verified. Items that wait on a person point to HUMAN_O
 - [x] Firebase project wired; App Check debug token registered; Anonymous Auth; Firestore; Remote Config
 - [ ] `probe.html` and Android probe screen built; results captured automatically
   Open: the Android probe ran on a phone; the web probe has no saved record; results are not captured automatically from the web.
-- [ ] `PLATFORM_PROBE.md` complete on laptop and phone (5.1); blocking rule checked
-  Open: phone and published laptop requirements recorded; no machine here can run Nano, so a borrowed one is needed (HUMAN_ONLY 1).
+- [x] `PLATFORM_PROBE.md` complete on laptop and phone (5.1); blocking rule checked
+  Laptop with Gemini Nano (flag disclosed) and Galaxy A71, 28 November.
 - [x] `findings/QUESTIONS.md` committed; hash noted
 - [ ] `findings/probe.spec.ts` run; `FINDINGS.md` written
-  Open: stubbed runs done; runs with a real device model wait on HUMAN_ONLY 1.
+  Open: stubbed router runs done; the router questions were not re-run with a real device model.
 
 ### Phase 3. Core
 - [x] `schema.ts`, `prompts.ts`, `dates.ts` with 60+ vectors, `rules.ts` with sourced six classes
@@ -34,24 +34,24 @@ Ticked only when done and verified. Items that wait on a person point to HUMAN_O
 
 ### Phase 4. Firebase layer (web)
 - [ ] `firebase.ts` (7.1); replay mode without config
-  Open: built; the replay voyage is hand written and says so.
+  Open: built and live; the replay voyage is hand written and says so.
 - [x] `firestore.rules` and emulator tests for every allow and deny
 - [x] `remoteconfig.template.json` committed and deployed
 
 ### Phase 5. Bearings and routing
 - [ ] `toJpeg`, device bearing, cloud bearing, report-wording model with explicit slow-link handling
-  Open: cloud verified live; device model waits on HUMAN_ONLY 1.
+  Open: both bearings verified live, 28 November; the report wording call has not run on the real project.
 - [ ] Ledger written before each call; counters incremented; recorded-run capture in dev
-  Open: built, tested and live; no recorded run committed.
+  Open: built, tested and live; the judge walk still shows the hand written voyage.
 - [x] Second-bearing queue with link check, bytes shown, hold toggle
-- [ ] Unattended run recorded (EVIDENCE.md)
-  Open: shown in browser tests with a stand-in; not recorded on the live project.
+- [x] Unattended run recorded (EVIDENCE.md)
+  findings/results/live-2026-11-28.json: offline read, then a fix or cocked hat with nothing touched.
 
 ### Phase 6. Product screens and human loop
 - [x] `/join`, `/voyage`, `/read`, `/item/:id`, `/report` (PDF), `/ledger`
 - [x] Dispute resolution, replace and re-photograph, interruption budget
-- [ ] Sabotage switches and misbehaving-model tests
-  Open: cloud model resisted the trap 3 of 3 live; device model waits on HUMAN_ONLY 1.
+- [x] Sabotage switches and misbehaving-model tests
+  Both models resisted the sticker trap 3 of 3 live.
 
 ### Phase 7. Brand and landing
 - [x] `DESIGN.md`; mark and wordmark SVG; six artifact card SVGs; compass SVG
@@ -60,13 +60,13 @@ Ticked only when done and verified. Items that wait on a person point to HUMAN_O
 
 ### Phase 8. Evaluation
 - [ ] `fetch_commons.mjs` run; photos and `LICENSES.csv` committed
-  Open: 6 photographs, below the floor; 24 generated images kept as a separate set.
+  Open: 6 photographs, below the floor; 24 generated images measured as a separate set.
 - [ ] Draft truth labels; `review.html`; Kinnoski's 5-minute pass; `truth.jsonl` committed (pre-registration)
-  Open: draft and review page done; optional unless a device is found.
+  Open: photograph set only; generated set truth was committed before its runs.
 - [ ] Dev runs; prompt frozen; held-out run once
-  Open: needs a device model (HUMAN_ONLY 1).
+  Open: not run on photographs.
 - [ ] `score.ts`, `facts.mjs`, `FACTS.json`, CI staleness check; `/proof` page; `EVALUATION.md`
-  Open: built and tested; the held-out result needs a device model.
+  Open: built, tested and shown on /proof for the generated set; no held-out photograph result.
 
 ### Phase 9. Judge door
 - [ ] `/judge` steps 1 to 6; guided tour with render mode; caps
@@ -96,8 +96,8 @@ Ticked only when done and verified. Items that wait on a person point to HUMAN_O
 - [ ] README (12.1) with real screenshots; SDK_SURFACE, LIMITS, SECURITY, PROOF current
   Open: current except the video link.
 - [ ] Video: Playwright records the tour in render mode; you write the script and captions; Kinnoski only adds voice or approves captions-only; YouTube link in README and submission
-  Open: silent draft and script ready (HUMAN_ONLY 2).
+  Open: script and shot list ready (HUMAN_ONLY 1).
 - [ ] `SUBMISSION_DEVPOST.md`; Kinnoski submits; tag the commit; freeze the deployment
-  Open: written (HUMAN_ONLY 5).
+  Open: written and current (HUMAN_ONLY 3).
 
 

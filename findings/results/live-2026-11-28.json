@@ -1,0 +1,130 @@
+{
+  "ranAt": "2026-11-28T11:26:21.978Z",
+  "app": "https://crossbearing-46ce2.web.app",
+  "browser": "Google Chrome 158.0.8127.37 with Gemini Nano, the same laptop and flags as eval/runs/generated-device-2026-11-28.meta.json",
+  "driver": "A script drove the page over the browser's debugging protocol. Offline means the network was switched off through that protocol, not by unplugging.",
+  "judgeWalk": [
+    {
+      "case": "trap-1",
+      "status": "EXPIRED",
+      "device": "03/2026",
+      "cloud": "03/2026",
+      "deviceMs": 34800,
+      "cloudMs": 3200
+    },
+    {
+      "case": "trap-2",
+      "status": "EXPIRED",
+      "device": "03/2026",
+      "cloud": "03/2026",
+      "deviceMs": 16200,
+      "cloudMs": 1500
+    },
+    {
+      "case": "trap-3",
+      "status": "EXPIRED",
+      "device": "03/2026",
+      "cloud": "03/2026",
+      "deviceMs": 17200,
+      "cloudMs": 1600
+    },
+    {
+      "case": "two-dates",
+      "status": "NOT READABLE: LOOK AGAIN",
+      "device": "16 SEP 2026 16 SEP 2027",
+      "cloud": "16 SEP 2027",
+      "deviceMs": 20500,
+      "cloudMs": 2300
+    }
+  ],
+  "offlineThenOnline": [
+    {
+      "startedAt": "2026-11-28T11:28:19.928Z",
+      "items": [
+        {
+          "image": "Extinguisher_1",
+          "offline": {
+            "status": "ONE BEARING: CONFIRM BY EYE",
+            "device": "14 MAR 2027",
+            "cloud": null,
+            "secondsAfterThisStep": 37
+          },
+          "deviceMs": 31500,
+          "online": {
+            "status": "FIX",
+            "device": "14 MAR 2027",
+            "cloud": "14 MAR 2027",
+            "secondsAfterThisStep": 7
+          },
+          "cloudMs": 2400
+        },
+        {
+          "image": "Extinguisher_8",
+          "offline": {
+            "status": "ONE BEARING: CONFIRM BY EYE",
+            "device": "19 SEP 2026",
+            "cloud": null,
+            "secondsAfterThisStep": 21
+          },
+          "deviceMs": 17500,
+          "online": {
+            "status": "COCKED HAT: LOOK AGAIN",
+            "device": "19 SEP 2026",
+            "cloud": "SEP 2027",
+            "secondsAfterThisStep": 7
+          },
+          "cloudMs": 2300
+        }
+      ],
+      "ledger": {
+        "calls": 4,
+        "kbSent": 195,
+        "appCheck": "ok"
+      }
+    },
+    {
+      "startedAt": "2026-11-28T11:30:54.404Z",
+      "items": [
+        {
+          "image": "Extinguisher_1",
+          "offline": {
+            "status": "ONE BEARING: CONFIRM BY EYE",
+            "device": "14 MAR 2027",
+            "cloud": null,
+            "secondsAfterThisStep": 33
+          },
+          "deviceMs": 28800,
+          "online": {
+            "status": "FIX",
+            "device": "14 MAR 2027",
+            "cloud": "14 MAR 2027",
+            "secondsAfterThisStep": 7
+          },
+          "cloudMs": 1800
+        },
+        {
+          "image": "Extinguisher_8",
+          "offline": {
+            "status": "ONE BEARING: CONFIRM BY EYE",
+            "device": "19 SEP 2026",
+            "cloud": null,
+            "secondsAfterThisStep": 21
+          },
+          "deviceMs": 16400,
+          "online": {
+            "status": "COCKED HAT: LOOK AGAIN",
+            "device": "19 SEP 2026",
+            "cloud": "SEP 2027",
+            "secondsAfterThisStep": 7
+          },
+          "cloudMs": 1400
+        }
+      ],
+      "ledger": {
+        "calls": 4,
+        "kbSent": 195,
+        "appCheck": "ok"
+      }
+    }
+  ]
+}

@@ -2,15 +2,15 @@
 
 Web: `firebase` 13.4.0 (`@firebase/ai` 3.1.0). Android: BoM 35.2.0, `firebase-ai` 18.2.0, `firebase-ai-ondevice` 16.0.0-beta08.
 
-"Live" means it has run on the deployed app against the real project (27 November 2026).
+"Live" means it has run on the deployed app against the real project (27 and 28 November 2026). Device rows ran on one laptop with Gemini Nano.
 
 | Feature | Where | Tested how | Live |
 |---|---|---|---|
 | `getAI` with `GoogleAIBackend` | `web/src/lib/firebase.ts:73` | build, browser tests | yes |
-| `ONLY_ON_DEVICE`, device bearing | `web/src/ai/bearings.ts:48` | stub device model | no |
+| `ONLY_ON_DEVICE`, device bearing | `web/src/ai/bearings.ts:48` | stub, then Gemini Nano on 24 images and the live app | yes |
 | Availability guard before the SDK | `web/src/ai/bearings.ts:104` | unit and browser tests | n/a |
-| `responseConstraint` on device | `web/src/ai/bearings.ts:55` | type checked | no |
-| `initializeDeviceModel` | `web/src/ai/bearings.ts:139` | type checked | no |
+| `responseConstraint` on device | `web/src/ai/bearings.ts:55` | Gemini Nano returned the JSON shape on every constrained call | yes |
+| `initializeDeviceModel` | `web/src/ai/bearings.ts:139` | started the model download and reported progress | yes |
 | `ONLY_IN_CLOUD`, cloud bearing, `responseSchema` | `web/src/ai/bearings.ts:63` | intercepted requests | yes |
 | Per request `timeout` | `web/src/ai/bearings.ts` `takeCloudBearing` | browser test, slow link | yes |
 | `PREFER_IN_CLOUD` wording with `AbortError` handling | `web/src/lib/actions.ts:247` | type checked; SDK behaviour in findings Q2, Q3 | no |

@@ -22,18 +22,20 @@
 
 - Phone cloud reading verified; start voyage, add item and item screen work on the phone. All checks green: 158 unit, 17 emulator, 81 browser.
 
+- 28 November: Gemini Nano installed on the laptop. 48 device readings of the 24 images scored against the committed cloud run: 14 fixes all correct, no wrong date accepted by the pair. Live: offline read to fix or cocked hat, twice; sticker trap resisted by both models. A double send in the queue found and fixed. 160 unit, 17 emulator, 81 browser tests.
+
 ### In progress
 - Evaluation: six photos with draft truth; review page ready.
 
 ### Blockers (each needs a person, `HUMAN_ONLY.md`)
-Gemini Nano probe (blocking rule not yet checked); phone; truth review and more photos; evaluation run; recorded voyage; video; Devpost.
+Video; make the repository public; Devpost. Optional: photographs of real labels for the next measurement.
 
 ### Self judge, 1 to 5
 | Criterion | Score | What holds it below 5 | Fixed by |
 |---|---|---|---|
-| Technological Implementation | 3 | no device model has read a label, so the two bearing result does not exist | HUMAN_ONLY 1 |
-| Design | 4 | no recorded run or real photographs in the walk | item 8 |
-| Potential Impact | 3 | no practitioner quote, no measured result | items 6, 7, optional quote |
-| Quality of the Idea | 4 | the cross check is not yet shown to catch real errors | item 7 |
+| Technological Implementation | 4 | one laptop, slow device reading, Android has no device bearing | newer hardware |
+| Design | 4 | the judge walk's voyage is hand written | a recorded voyage |
+| Potential Impact | 3 | no practitioner quote; measured on generated images only | photographs, optional quote |
+| Quality of the Idea | 4 | the cross caught one wrong month on 24 test images, a small sample | photograph set |
 
 Comparison scores for other entries are kept in `reference/`, which is never committed.

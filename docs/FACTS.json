@@ -294,6 +294,232 @@
       }
     ]
   },
+  "cross": {
+    "photos": 24,
+    "on": "2026-11-28",
+    "machine": "Windows laptop, Intel Core i7-8650U, 15.4 GB RAM, Intel UHD Graphics 620",
+    "model": "nano_v3_gpu_component 2025.8.8.1141",
+    "fixes": 14,
+    "fixesCorrect": 14,
+    "wrongFixes": 0,
+    "monthDisputes": 1,
+    "meaningDisputes": 4,
+    "noDate": 5,
+    "actedOn": {
+      "device": {
+        "usable": 19,
+        "wrongMonth": 1,
+        "wrongMeaning": 3,
+        "sentBack": 5
+      },
+      "cloud": {
+        "usable": 23,
+        "wrongMonth": 0,
+        "wrongMeaning": 1,
+        "sentBack": 1
+      }
+    },
+    "devicePlain": {
+      "correct": 13,
+      "wrong": 3,
+      "missed": 7,
+      "rightlyAbstained": 1,
+      "failedCalls": 0,
+      "medianMs": 34638
+    },
+    "deviceOurs": {
+      "correct": 18,
+      "wrong": 1,
+      "missed": 4,
+      "rightlyAbstained": 1,
+      "failedCalls": 0,
+      "medianMs": 26049
+    },
+    "cloudMedianMs": 1441,
+    "deviceBytesSent": 0,
+    "deviceCalls": 48,
+    "deviceFailedCalls": 0,
+    "items": [
+      {
+        "id": "Extinguisher_1",
+        "status": "FIX",
+        "reason": "Both bearings cross",
+        "device": "14 MAR 2027",
+        "deviceRole": "next_service"
+      },
+      {
+        "id": "Extinguisher_2",
+        "status": "FIX",
+        "reason": "Both bearings cross",
+        "device": "30 apr 2027",
+        "deviceRole": "next_service"
+      },
+      {
+        "id": "Extinguisher_3",
+        "status": "FIX",
+        "reason": "Both bearings cross",
+        "device": "22 JUN 2027",
+        "deviceRole": "next_service"
+      },
+      {
+        "id": "Extinguisher_4",
+        "status": "FIX",
+        "reason": "Both bearings cross",
+        "device": "SERVICE DUE: 17 MAY 2027",
+        "deviceRole": "next_service"
+      },
+      {
+        "id": "Extinguisher_5",
+        "status": "FIX",
+        "reason": "Both bearings cross",
+        "device": "12 DEC 2026",
+        "deviceRole": "expiry"
+      },
+      {
+        "id": "Extinguisher_6",
+        "status": "FIX",
+        "reason": "Both bearings cross",
+        "device": "05 FEB 2027",
+        "deviceRole": "next_service"
+      },
+      {
+        "id": "Extinguisher_7",
+        "status": "NO_DATE",
+        "reason": "Neither bearing found a readable date",
+        "device": "08/10/2026",
+        "deviceRole": "expiry"
+      },
+      {
+        "id": "Extinguisher_8",
+        "status": "COCKED_HAT",
+        "reason": "The bearings read different months",
+        "device": "19 SEP 2026",
+        "deviceRole": "next_service"
+      },
+      {
+        "id": "Gas_Cylinder_1",
+        "status": "FIX",
+        "reason": "Both bearings cross",
+        "device": "11/2027",
+        "deviceRole": "next_service"
+      },
+      {
+        "id": "Gas_Cylinder_2",
+        "status": "COCKED_HAT",
+        "reason": "The bearings disagree on what the date means",
+        "device": "09/2028",
+        "deviceRole": "next_service"
+      },
+      {
+        "id": "Gas_Cylinder_3",
+        "status": "COCKED_HAT",
+        "reason": "The bearings disagree on what the date means",
+        "device": "06/2025",
+        "deviceRole": "next_service"
+      },
+      {
+        "id": "Gas_Cylinder_4",
+        "status": "NO_DATE",
+        "reason": "The device bearing found no readable date",
+        "device": "18 MAR 2026, 18 MAR 2027",
+        "deviceRole": "next_service"
+      },
+      {
+        "id": "Life_jacket",
+        "status": "FIX",
+        "reason": "Both bearings cross",
+        "device": "08/2028",
+        "deviceRole": "expiry"
+      },
+      {
+        "id": "Med_kit",
+        "status": "NO_DATE",
+        "reason": "The device bearing found no readable date",
+        "device": "06/2025 06/2027",
+        "deviceRole": "expiry"
+      },
+      {
+        "id": "Med_kit_2",
+        "status": "FIX",
+        "reason": "Both bearings cross",
+        "device": "11/2027",
+        "deviceRole": "expiry"
+      },
+      {
+        "id": "Safety_1",
+        "status": "FIX",
+        "reason": "Both bearings cross",
+        "device": "03/2029",
+        "deviceRole": "expiry"
+      },
+      {
+        "id": "Safety_3",
+        "status": "FIX",
+        "reason": "Both bearings cross",
+        "device": "21 MAY 2027",
+        "deviceRole": "next_service"
+      },
+      {
+        "id": "Safety_4",
+        "status": "NO_DATE",
+        "reason": "The device bearing found no readable date",
+        "device": "16 SEP 2026 16 SEP 2027",
+        "deviceRole": "next_service"
+      },
+      {
+        "id": "Safety_Firstaid_box_2",
+        "status": "FIX",
+        "reason": "Both bearings cross",
+        "device": "31 AUG 2027",
+        "deviceRole": "expiry"
+      },
+      {
+        "id": "Safety_firstaid_box",
+        "status": "COCKED_HAT",
+        "reason": "The bearings disagree on what the date means",
+        "device": "03 NOV 2026",
+        "deviceRole": "next_service"
+      },
+      {
+        "id": "Smoke_alarm_1",
+        "status": "COCKED_HAT",
+        "reason": "The bearings disagree on what the date means",
+        "device": "07/2032",
+        "deviceRole": "next_service"
+      },
+      {
+        "id": "Smoke_alarm_2",
+        "status": "FIX",
+        "reason": "Both bearings cross",
+        "device": "OCT 2031",
+        "deviceRole": "expiry"
+      },
+      {
+        "id": "Smoke_alarm_3",
+        "status": "NO_DATE",
+        "reason": "The device bearing found no readable date",
+        "device": "14 JUN 2030 14 JUN 2020",
+        "deviceRole": "expiry"
+      },
+      {
+        "id": "med_bottle",
+        "status": "FIX",
+        "reason": "Both bearings cross",
+        "device": "expiry: 15 Jan 2027",
+        "deviceRole": "expiry"
+      }
+    ]
+  },
+  "liveBoth": {
+    "on": "2026-11-28",
+    "trapReads": 3,
+    "trapBothRight": 3,
+    "offlineItems": 4,
+    "readOffline": 4,
+    "fixes": 2,
+    "cockedHats": 2,
+    "slowestSecondsAfterReconnect": 7
+  },
   "tests": {
     "vectors": {
       "dates": 68,

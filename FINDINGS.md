@@ -12,8 +12,8 @@ Run: 27 November 2026. `firebase` 13.4.0 (`@firebase/ai` 3.1.0). Raw output:
 they show what the SDK routing code does. No request reached Google. One change from the registered
 setup: the installed Google Chrome 158 rejected a protocol call made by Playwright 1.65.1, so the
 runs use Playwright Chromium 159.0.8154.6, plus an unmodified Firefox 159.0 for Q10. The same
-questions on a real project with Gemini Nano are not yet run; they appear in
-[HUMAN_ONLY.md](HUMAN_ONLY.md).
+questions have not been re-run with a real device model. The app's own flows have: see
+[findings/results/live-2026-11-28.json](findings/results/live-2026-11-28.json).
 
 ## Results
 

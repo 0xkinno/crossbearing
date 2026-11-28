@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { alone, cost, crossScore, judge, split, type RunRow, type Truth } from "../score.ts";
+import { actedOn, alone, appOutcomes, cost, crossScore, judge, split, type RunRow, type Truth } from "../score.ts";
 
 const truth = (id: string, m: number, readable = true): Truth => ({
   id, file: `${id}.jpg`, sha256: id, itemClass: "pyrotechnic", printedText: "", role: "expiry", y: readable ? 2028 : null, m: readable ? m : null, readable, reviewedAt: "test",
@@ -46,5 +46,21 @@ describe("scoring both directions", () => {
     const b = alone([truth("z", 1, false)], [row("z", "cloud-plain", "")], "cloud-plain");
     expect(b).toMatchObject({ rightlyAbstained: 1, wrong: 0, missed: 0 });
     expect(alone([truth("q", 1)], [], "cloud-plain")).toMatchObject({ missed: 1, failedCalls: 1 });
+  });
+});
+
+describe("two bearings through the decision the app runs", () => {
+  const truths = ["right", "month", "meaning", "silent"].map((id) => ({ ...truth(id, 3), itemClass: "pyrotechnic" }));
+  const pair = (id: string, d: string, c: string, role: Truth["role"] = "expiry"): RunRow[] => [
+    { ...row(id, "nano-crossbearing", d), reading: { printedText: d, role, readable: true } },
+    row(id, "cloud-crossbearing", c),
+  ];
+  const rows = [...pair("right", "03/2028", "MAR 2028"), ...pair("month", "05/2028", "03/2028"), ...pair("meaning", "03/2028", "03/2028", "last_service"), ...pair("silent", "04/2028", "04/2028")];
+
+  it("separates fixes, wrong fixes and both kinds of dispute", () => {
+    expect(appOutcomes(truths, rows, "2026-11-28")).toMatchObject({ fixes: 2, fixesCorrect: 1, wrongFixes: 1, monthDisputes: 1, meaningDisputes: 1, noDate: 0 });
+  });
+  it("counts what one reading alone would act on", () => {
+    expect(actedOn(truths, rows, "nano-crossbearing")).toEqual({ usable: 4, wrongMonth: 2, wrongMeaning: 1, sentBack: 0 });
   });
 });

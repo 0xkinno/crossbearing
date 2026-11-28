@@ -4,6 +4,8 @@
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { parsePrinted, type PrintedDate } from "../core/src/dates.ts";
+import { decide, type Reading } from "../core/src/fix.ts";
+import { RULES } from "../core/src/rules.ts";
 import type { DateRole } from "../core/src/schema.ts";
 
 export interface Truth {
@@ -141,6 +143,57 @@ export function alone(truths: Truth[], rows: RunRow[], configuration: RunRow["co
   return { ...out, misses };
 }
 
+/** What one reading would have done alone: a usable date, right or wrong in month or in meaning. */
+export function actedOn(truths: Truth[], rows: RunRow[], configuration: RunRow["configuration"]) {
+  const out = { usable: 0, wrongMonth: 0, wrongMeaning: 0, sentBack: 0 };
+  for (const t of truths) {
+    const row = rows.find((r) => r.id === t.id && r.configuration === configuration);
+    const got = dateOf(row);
+    if (!got) out.sentBack++;
+    else {
+      out.usable++;
+      if (judge(row, t) === "wrong") out.wrongMonth++;
+      else if (got.role !== t.role) out.wrongMeaning++;
+    }
+  }
+  return out;
+}
+
+/** The two bearings through the same decision function the app runs. */
+export function appOutcomes(truths: (Truth & { itemClass: string })[], rows: RunRow[], today: string) {
+  const items = truths.map((t) => {
+    const readings: Reading[] = [];
+    for (const [bearing, configuration, source] of [["device", "nano-crossbearing", "on_device"], ["cloud", "cloud-crossbearing", "in_cloud"]] as const) {
+      const r = rows.find((x) => x.id === t.id && x.configuration === configuration)?.reading;
+      if (r) readings.push({ id: bearing, bearing, source, printedText: r.printedText, role: r.role, abstained: !r.readable });
+    }
+    const fix = decide({ readings, rule: RULES[t.itemClass as keyof typeof RULES], eta: today, today, marginDays: 0 });
+    const fixed = fix.date !== null;
+    const correct = fixed ? t.readable && fix.date!.y === t.y && fix.date!.m === t.m && fix.device!.role === t.role : null;
+    return {
+      id: t.id,
+      status: fix.status,
+      reason: fix.reason,
+      correct,
+      device: fix.device?.printedText ?? "",
+      deviceRole: fix.device?.role ?? "unknown",
+      cloud: fix.cloud?.printedText ?? "",
+      cloudRole: fix.cloud?.role ?? "unknown",
+      truthRole: t.role,
+    };
+  });
+  const count = (f: (i: (typeof items)[number]) => boolean) => items.filter(f).length;
+  return {
+    fixes: count((i) => i.correct !== null),
+    fixesCorrect: count((i) => i.correct === true),
+    wrongFixes: count((i) => i.correct === false),
+    monthDisputes: count((i) => i.status === "COCKED_HAT" && !i.reason.includes("date means")),
+    meaningDisputes: count((i) => i.status === "COCKED_HAT" && i.reason.includes("date means")),
+    noDate: count((i) => i.status === "NO_DATE"),
+    items,
+  };
+}
+
 const truthFile = (p: string) => readFileSync(p, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l) as Truth);
 
 if (process.argv[1]?.endsWith("score.ts") && process.argv[2] === "cross-generated") {
@@ -157,11 +210,16 @@ if (process.argv[1]?.endsWith("score.ts") && process.argv[2] === "cross-generate
     ranAt: device.ranAt,
     deviceBrowser: device.userAgent,
     ...crossScore(truths, rows, "nano-crossbearing", "cloud-crossbearing"),
+    app: appOutcomes(truths as (Truth & { itemClass: string })[], rows, device.ranAt.slice(0, 10)),
+    actedOn: { device: actedOn(truths, rows, "nano-crossbearing"), cloud: actedOn(truths, rows, "cloud-crossbearing") },
+    devicePlain: alone(truths, rows, "nano-plain"),
+    deviceOurs: alone(truths, rows, "nano-crossbearing"),
     cost: cost(rows).filter((c) => c.calls > 0),
   };
   mkdirSync("eval/results", { recursive: true });
   writeFileSync("eval/results/generated-cross.json", JSON.stringify(result, null, 2) + "\n");
-  console.log(JSON.stringify({ photos: result.photos, single: result.single, cross: result.cross, detail: result.detail }, null, 2));
+  const { items, ...app } = result.app;
+  console.log(JSON.stringify({ photos: result.photos, app, actedOn: result.actedOn }, null, 2));
 } else if (process.argv[1]?.endsWith("score.ts") && process.argv[2] === "generated") {
   const runPath = process.argv[3]!;
   const record = JSON.parse(readFileSync(runPath, "utf8")) as { rows: RunRow[]; ranAt: string; cloudModel: string; promptVersion: string };

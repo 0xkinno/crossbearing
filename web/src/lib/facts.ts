@@ -28,8 +28,47 @@ export interface Facts {
     rolesMatched: number;
     items: { id: string; note: string; printed: string; plain: string; plainVerdict: string; ours: string; oursVerdict: string }[];
   };
+  cross: null | {
+    photos: number;
+    on: string;
+    machine: string;
+    model: string;
+    fixes: number;
+    fixesCorrect: number;
+    wrongFixes: number;
+    monthDisputes: number;
+    meaningDisputes: number;
+    noDate: number;
+    actedOn: { device: ActedOn; cloud: ActedOn };
+    devicePlain: DeviceScore;
+    deviceOurs: DeviceScore;
+    cloudMedianMs: number;
+    deviceBytesSent: number;
+    deviceCalls: number;
+    deviceFailedCalls: number;
+    items: { id: string; status: string; reason: string; device: string; deviceRole: string }[];
+  };
+  liveBoth: {
+    on: string;
+    trapReads: number;
+    trapBothRight: number;
+    offlineItems: number;
+    readOffline: number;
+    fixes: number;
+    cockedHats: number;
+    slowestSecondsAfterReconnect: number;
+  };
   tests: { vectors: { dates: number; fix: number } };
 }
+
+export interface ActedOn {
+  usable: number;
+  wrongMonth: number;
+  wrongMeaning: number;
+  sentBack: number;
+}
+
+export type DeviceScore = Pick<GeneratedScore, "correct" | "wrong" | "missed" | "rightlyAbstained" | "failedCalls" | "medianMs">;
 
 export interface GeneratedScore {
   correct: number;

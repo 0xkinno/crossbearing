@@ -160,6 +160,16 @@ let inFlight = false;
 
 export async function runQueue(byHand: boolean): Promise<void> {
   if (inFlight || getState().source !== "own") return;
+  // Claimed before the first await: two triggers arriving together must not send a photo twice.
+  inFlight = true;
+  try {
+    await drainQueue(byHand);
+  } finally {
+    inFlight = false;
+  }
+}
+
+async function drainQueue(byHand: boolean): Promise<void> {
   const { count, bytes } = await waitingSize();
   const label = `${count} ${count === 1 ? "label" : "labels"} waiting, ${formatBytes(bytes)}`;
   const say = (message: string, running = false) => setQueue({ message, running });
@@ -168,24 +178,19 @@ export async function runQueue(byHand: boolean): Promise<void> {
   if (!setting("second_bearing_enabled")) return say(`${label}. The second bearing is switched off in Remote Config.`);
   if (getState().settings.hold && !byHand) return say(`${label}. Held until you release the queue.`);
   if (!navigator.onLine) return say(`${label}. No signal.`);
-  inFlight = true;
-  try {
-    const link = await checkLink(setting("link_probe_max_ms"));
-    if (!link.ok) return say(`Link slow or down: ${label}.`);
-    let done = 0;
-    for (const item of awaitingCloud(getState().voyage)) {
-      const blob = await loadPhoto(item.photoSha!);
-      if (!blob) continue;
-      say(`Taking second bearing ${done + 1} of ${count}`, true);
-      const base64 = toBase64(new Uint8Array(await blob.arrayBuffer()));
-      const outcome = await runCloud(item, { base64, sha256: item.photoSha! });
-      if (!outcome.ok) return say(`${outcome.message}. ${count - done} still waiting.`);
-      done++;
-    }
-    say("");
-  } finally {
-    inFlight = false;
+  const link = await checkLink(setting("link_probe_max_ms"));
+  if (!link.ok) return say(`Link slow or down: ${label}.`);
+  let done = 0;
+  for (const item of awaitingCloud(getState().voyage)) {
+    const blob = await loadPhoto(item.photoSha!);
+    if (!blob) continue;
+    say(`Taking second bearing ${done + 1} of ${count}`, true);
+    const base64 = toBase64(new Uint8Array(await blob.arrayBuffer()));
+    const outcome = await runCloud(item, { base64, sha256: item.photoSha! });
+    if (!outcome.ok) return say(`${outcome.message}. ${count - done} still waiting.`);
+    done++;
   }
+  say("");
 }
 
 /** Online events, a one minute tick and the button are the three things that start the queue. */

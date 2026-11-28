@@ -53,6 +53,56 @@ function generatedFacts() {
   };
 }
 
+// Both bearings on the generated images. The scored file must name committed runs.
+function crossFacts() {
+  if (!existsSync("eval/results/generated-cross.json")) return null;
+  const scored = json("eval/results/generated-cross.json");
+  for (const run of [scored.deviceRun, scored.cloudRun]) {
+    if (!existsSync(run)) {
+      console.error(`eval/results/generated-cross.json names a run that is not committed: ${run}`);
+      process.exit(1);
+    }
+  }
+  const meta = json(scored.deviceRun.replace(/\.json$/, ".meta.json"));
+  const device = json(scored.deviceRun).rows;
+  const cost = (c) => scored.cost.find((x) => x.configuration === c);
+  const pick = ({ correct, wrong, missed, rightlyAbstained, failedCalls }) => ({ correct, wrong, missed, rightlyAbstained, failedCalls });
+  const { items, ...app } = scored.app;
+  return {
+    photos: scored.photos,
+    on: scored.ranAt.slice(0, 10),
+    machine: meta.machine,
+    model: meta.model,
+    ...app,
+    actedOn: scored.actedOn,
+    devicePlain: { ...pick(scored.devicePlain), medianMs: cost("nano-plain").medianMs },
+    deviceOurs: { ...pick(scored.deviceOurs), medianMs: cost("nano-crossbearing").medianMs },
+    cloudMedianMs: cost("cloud-crossbearing").medianMs,
+    deviceBytesSent: cost("nano-plain").bytesSent + cost("nano-crossbearing").bytesSent,
+    deviceCalls: device.length,
+    deviceFailedCalls: device.filter((r) => r.error).length,
+    items: items.map((i) => ({ id: i.id, status: i.status, reason: i.reason, device: i.device.replace(/\s+/g, " "), deviceRole: i.deviceRole })),
+  };
+}
+
+// Both models live on the deployed app: counted from the saved record, never typed.
+function liveBothFacts() {
+  const record = json("findings/results/live-2026-11-28.json");
+  const trap = record.judgeWalk.filter((r) => r.case.startsWith("trap"));
+  const items = record.offlineThenOnline.flatMap((run) => run.items);
+  const count = (status) => items.filter((i) => i.online.status === status).length;
+  return {
+    on: record.ranAt.slice(0, 10),
+    trapReads: trap.length,
+    trapBothRight: trap.filter((r) => r.device === "03/2026" && r.cloud === "03/2026").length,
+    offlineItems: items.length,
+    readOffline: items.filter((i) => i.offline.device && !i.offline.cloud).length,
+    fixes: count("FIX"),
+    cockedHats: count("COCKED HAT: LOOK AGAIN"),
+    slowestSecondsAfterReconnect: Math.max(...items.map((i) => i.online.secondsAfterThisStep)),
+  };
+}
+
 const facts = {
   dataset: { photos: licences.length, reviewed: truth.length },
   heldout: heldout ? { photos: heldout.photos, single: heldout.single, cross: heldout.cross } : null,
@@ -80,6 +130,8 @@ const facts = {
     models: live.afterSignInEnabled.cloud.map((m) => ({ model: m.model, ok: m.ok, ms: m.ms })),
   },
   generated: generatedFacts(),
+  cross: crossFacts(),
+  liveBoth: liveBothFacts(),
   tests: {
     vectors: {
       dates: json("spec/vectors/dates.json").length,

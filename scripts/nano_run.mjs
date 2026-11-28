@@ -1,6 +1,7 @@
 // Reads the generated labels with Gemini Nano in Google Chrome, on a Linux Codespace or a desktop.
 //   node scripts/nano_run.mjs              only reports whether the model can run here
 //   node scripts/nano_run.mjs --download   downloads the model if needed, then reads every image
+//   node scripts/nano_run.mjs --open       opens that Chrome on the live app and leaves it open
 // Only the device bearing runs. The cloud bearing for the same images is already committed
 // (eval/runs/generated-cloud-2026-11-28.json), because App Check refuses automated browsers.
 import { spawn } from "node:child_process";
@@ -23,6 +24,10 @@ if (!chromePath) throw new Error("Google Chrome was not found. Set CHROME to its
 
 const profile = join(root, ".chrome-profile", "nano");
 mkdirSync(profile, { recursive: true });
+// Chrome unpacks the model through the temporary folder, so keep that inside the project too.
+const temp = join(root, ".chrome-profile", "tmp");
+mkdirSync(temp, { recursive: true });
+const open = process.argv.includes("--open");
 const chrome = spawn(
   chromePath,
   [
@@ -34,10 +39,16 @@ const chrome = spawn(
     // A Linux container has no usable Chrome sandbox and a small /dev/shm. This browser is
     // disposable and opens only this project's own page.
     ...(process.platform === "linux" ? ["--no-sandbox", "--disable-dev-shm-usage"] : []),
-    "about:blank",
+    open ? "https://crossbearing-46ce2.web.app/judge" : "about:blank",
   ],
-  { stdio: "ignore" },
+  { detached: open, stdio: "ignore", env: { ...process.env, TMP: temp, TEMP: temp, TMPDIR: temp } },
 );
+
+if (open) {
+  chrome.unref();
+  console.log("Chrome with the on-device model is opening on the live app.");
+  process.exit(0);
+}
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function connect() {

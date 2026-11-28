@@ -1,0 +1,10 @@
+{
+  "run": "eval/runs/generated-device-2026-11-28.json",
+  "machine": "Windows laptop, Intel Core i7-8650U, 15.4 GB RAM, Intel UHD Graphics 620",
+  "browser": "Google Chrome 158.0.8127.37",
+  "model": "nano_v3_gpu_component 2025.8.8.1141",
+  "performanceClass": "Low, as chrome://on-device-internals reported it",
+  "flags": "OptimizationGuideOnDeviceModel:BypassPerfRequirement and the Prompt API multimodal features",
+  "interruptions": "The laptop slept during the run. Two readings of Safety_firstaid_box carry that sleep in their time; medians are barely affected.",
+  "saved": "The run script stalled after the sleep, so the finished file was captured from the open page. ranAt is the time of saving."
+}
