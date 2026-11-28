@@ -27,12 +27,14 @@ Anonymous sign in was enabled and verified live the same day. Items 1 to 3 are c
 
 If the probe says `unavailable`, tell the agent. A borrowed machine is then needed for the device runs.
 
-## 5. Phone (10 minutes). Unblocks: Android probe, TEST-MATRIX, video
+## 5. Register the phone's App Check token (2 minutes). Unblocks: the phone's cloud reading
 
-1. On the phone: Settings > About phone > tap **Build number** seven times. Settings > Developer options > **USB debugging** on.
-2. Plug it into the laptop and accept the prompt on the phone.
-3. Say "phone connected". The agent rebuilds the APK with your project, installs it, and reads the probe.
-4. In Firebase console **App Check > Apps >** the Android app **> menu > Manage debug tokens > Add**: paste the token the agent shows you from the phone's log.
+The app is installed on the Galaxy A71 and signs in. It has no on-device model.
+
+1. Open https://console.firebase.google.com/project/crossbearing-46ce2/appcheck/apps
+2. On the **Android** app row, open the three dot menu > **Manage debug tokens** > **Add debug token**.
+3. Name `a71`, paste the token the agent gave you in chat (never commit it), **Save**.
+4. Say "token added".
 
 ## 6. Real photographs and truth review (30 minutes). Unblocks: the headline number
 
