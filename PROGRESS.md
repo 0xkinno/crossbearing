@@ -27,8 +27,11 @@
 ### In progress
 - Evaluation: six photos with draft truth; review page ready.
 
-### Blockers (each needs a person)
-Video; make the repository public; Devpost. Optional: photographs of real labels for the next measurement.
+### Shipped, 29 November
+Demo video published (https://youtu.be/MiD5E8CiYdo), repository public with Apache-2.0 shown, submitted on Devpost.
+
+### Still open
+Optional: photographs of real labels for the next measurement.
 
 ### Self judge, 1 to 5
 | Criterion | Score | What holds it below 5 | Fixed by |

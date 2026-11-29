@@ -2,6 +2,7 @@
 
 [![Live](https://img.shields.io/badge/live-crossbearing--46ce2.web.app-147A82)](https://crossbearing-46ce2.web.app)
 [![Tests](https://github.com/0xkinno/crossbearing/actions/workflows/ci.yml/badge.svg)](https://github.com/0xkinno/crossbearing/actions/workflows/ci.yml)
+[![Demo video](https://img.shields.io/badge/demo%20video-2%3A50-FF5A1F)](https://youtu.be/MiD5E8CiYdo)
 [![License Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-0E1B2B)](LICENSE)
 
 **Two readings of every safety label, one on the device and one in the cloud. Only the date where they cross is trusted.**
@@ -17,9 +18,9 @@ Zero wrong dates came at a price, shown in the second row: a person looks more o
 
 A navigator who takes one bearing knows a line. Two bearings on two landmarks cross at the ship's position, and if they miss, the small triangle between them says: look again. Crossbearing applies that habit to the date on a liferaft, a flare or a fire extinguisher. Gemini Nano reads the label on deck with no signal, Gemini reads the same photograph again when the link returns, and plain code decides whether the two readings meet.
 
-| Open it | Judge walk | Platforms | Built with |
-|---|---|---|---|
-| [crossbearing-46ce2.web.app](https://crossbearing-46ce2.web.app) | [/judge](https://crossbearing-46ce2.web.app/judge), no login | Web (Chrome) and Android ([APK](https://github.com/0xkinno/crossbearing/releases/tag/v1.0.0)) | Firebase AI Logic hybrid inference, App Check, Authentication, Firestore, Remote Config, Hosting |
+| Open it | Watch it | Judge walk | Platforms | Built with |
+|---|---|---|---|---|
+| [crossbearing-46ce2.web.app](https://crossbearing-46ce2.web.app) | [Demo video, 2:50](https://youtu.be/MiD5E8CiYdo) | [/judge](https://crossbearing-46ce2.web.app/judge), no login | Web (Chrome) and Android ([APK](https://github.com/0xkinno/crossbearing/releases/tag/v1.0.0)) | Firebase AI Logic hybrid inference, App Check, Authentication, Firestore, Remote Config, Hosting |
 
 [The problem](#the-problem) · [What happens](#what-happens-on-deck) · [Firebase AI Logic](#firebase-ai-logic-two-modes-one-photograph) · [Measured](#measured) · [Limitations](#limitations) · [Guarantees](#what-it-refuses-to-do) · [For judges](#for-judges) · [Run it](#run-it)
 
@@ -206,6 +207,8 @@ The same comparison on photographs of real labels, with truth reviewed by a pers
 **The risk that remains, stated plainly:** two models can misread the same label the same way. The judge walk has a switch that creates exactly that case and says it cannot be caught. The officer still signs.
 
 ## For judges
+
+**Under three minutes, no setup:** [watch the demo video](https://youtu.be/MiD5E8CiYdo). Both models run on the deployed app.
 
 **Sixty seconds:** open [/judge](https://crossbearing-46ce2.web.app/judge). A voyage is already decided. Press **Try the trap**, then one of the harder labels: a real cloud read runs in front of you.
 

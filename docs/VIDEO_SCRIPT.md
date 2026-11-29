@@ -1,5 +1,7 @@
 # Video script and shot list
 
+Published film: https://youtu.be/MiD5E8CiYdo. The list below was the shot plan written before it; the film's final narration and order differ.
+
 Target 2:50, hard limit 3:00. English, public on YouTube. Everything below has run on the live app.
 
 ## Before recording (10 minutes)

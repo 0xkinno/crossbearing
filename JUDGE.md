@@ -2,6 +2,9 @@
 
 No login and no codes. Hosted: https://crossbearing-46ce2.web.app/judge
 
+## Watch first
+[Demo video, 2:50](https://youtu.be/MiD5E8CiYdo).
+
 ## 60 seconds
 Open `/judge`. Stop 1 shows a voyage of 18 items already decided: two disputes, one expired flare, one liferaft lapsing before arrival. The line under the heading says whether the readings are a recorded model run or written by hand.
 

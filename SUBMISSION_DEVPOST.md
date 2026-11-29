@@ -1,6 +1,6 @@
 # Devpost submission
 
-Written against the standard Devpost fields and the rules. **Match it to the live form before pasting**. Add the video link.
+The project text for Devpost. Submitted on 29 November 2026.
 
 ## Project name
 Crossbearing
@@ -50,7 +50,7 @@ Primary: **Web (Chrome)**. Also: Android.
 ## Links
 - Repository: https://github.com/0xkinno/crossbearing
 - Live app: https://crossbearing-46ce2.web.app
-- Video: PENDING
+- Video: https://youtu.be/MiD5E8CiYdo
 
 ## New or existing
 New project, first commit 27 November 2026. Built with AI coding assistants. No pre-existing code beyond public libraries.
